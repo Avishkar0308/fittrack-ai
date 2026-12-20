@@ -16,8 +16,8 @@
     "build": "vite build",
     "dev": "vite --host 0.0.0.0",
     "preview": "vite preview --host 0.0.0.0",
-    "test": "node --test src/lib/calculations.test.mjs src/lib/nutrition.test.mjs src/lib/workouts.test.mjs src/lib/tracking.test.mjs"
+    "test": "node --test src/lib/calculations.test.mjs src/lib/nutrition.test.mjs src/lib/workouts.test.mjs src/lib/tracking.test.mjs src/lib/progress.test.mjs"
   },
   "type": "module",
-  "version": "0.5.0"
+  "version": "0.6.0"
 }

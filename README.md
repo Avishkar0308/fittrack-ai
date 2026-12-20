@@ -1,12 +1,12 @@
 # FitTrack AI
 
-FitTrack AI is an AI-powered personal fitness and nutrition platform being built phase by phase. This repository currently contains **Phase 1: Project Foundation**, **Phase 2: Calculation Engine**, **Phase 3: Nutrition System**, **Phase 4: Workout System** and **Phase 5: Workout Tracking**.
+FitTrack AI is an AI-powered personal fitness and nutrition platform being built phase by phase. This repository currently contains **Phase 1: Project Foundation**, **Phase 2: Calculation Engine**, **Phase 3: Nutrition System**, **Phase 4: Workout System**, **Phase 5: Workout Tracking** and **Phase 6: Body Progress**.
 
-Phase 1 provides a runnable React frontend, FastAPI service, Supabase Auth integration, profile management, a guided personal fitness assessment, a dashboard foundation, and a PostgreSQL schema with Row Level Security plus foundational tables for later phases. Phase 2 adds BMI, BMR, TDEE/maintenance, safety-capped goal calories, macro targets and weekly weight-change estimates. Phase 3 adds a shared Indian food database, personalised meal plans, substitutions, daily food logging and grocery lists. Phase 4 adds a shared exercise library, a personalised weekly workout generator, exercise substitutions and progressive-overload guidance. Phase 5 adds workout session logging, personal records, strength-progression charts and next-session recommendations from real logged history.
+Phase 1 provides a runnable React frontend, FastAPI service, Supabase Auth integration, profile management, a guided personal fitness assessment, a dashboard foundation, and a PostgreSQL schema with Row Level Security plus foundational tables for later phases. Phase 2 adds BMI, BMR, TDEE/maintenance, safety-capped goal calories, macro targets and weekly weight-change estimates. Phase 3 adds a shared Indian food database, personalised meal plans, substitutions, daily food logging and grocery lists. Phase 4 adds a shared exercise library, a personalised weekly workout generator, exercise substitutions and progressive-overload guidance. Phase 5 adds workout session logging, personal records, strength-progression charts and next-session recommendations from real logged history. Phase 6 adds weekly weigh-ins/measurements, rolling averages, weekly/monthly comparisons, goal-aware progress interpretation with strength/nutrition context, and private progress-photo metadata.
 
-> Later modules — body-progress analytics, supplements and the AI assistant — are planned, not implemented yet.
+> Later modules — supplements and the AI assistant — are planned, not implemented yet.
 
-## Phase 1–5 features
+## Phase 1–6 features
 
 - Registration and login with Supabase Auth when configured
 - Clearly labelled local demo mode when Supabase environment variables are absent
@@ -46,6 +46,11 @@ Phase 1 provides a runnable React frontend, FastAPI service, Supabase Auth integ
 - Strength progression charts (Recharts) with accessible data tables, weekly volume/sessions, muscle-group volume, streaks and adherence vs planned days; no fake data, optional clearly-labelled sample data only on explicit click
 - Next-session recommendations from logged history using Phase 4 progression rules — pain stops progression and suggestions are never applied without user confirmation
 - Tracking page with history, PR board and analytics (localStorage demo mode, plus best-effort Supabase sync to `workout_sessions`/`exercise_sets`/`personal_records` under RLS)
+- Weekly weigh-ins and measurements (weight kg/lb, waist/chest/arm/thigh/hip/neck cm/inches, body-fat % with method, resting heart rate, sleep/energy) with edit/delete, duplicate-date update-or-keep-both choice, assessment/latest prefill, range validation and confirm-before-saving warnings for implausible jumps
+- Rolling 7/28-day weight averages, 7/28-day and since-start comparisons, least-squares trend with uncertainty, waist-to-height ratio, Recharts weight/measurement charts with accessible data tables, and honest insufficient-data states
+- Goal-aware progress interpretation (fat loss, muscle gain, maintain, general fitness) combining waist trend with Phase 5 strength/consistency and Phase 3 nutrition adherence — missing context is reported as missing, never zero; rapid loss/gain flags prompt professional guidance
+- Progress-photo metadata (date/pose/notes) with session-only local image preview and side-by-side comparison; images are never uploaded or persisted in this version, and the private Supabase Storage bucket/policies are designed in the Phase 6 migration
+- Progress page (localStorage demo mode, plus best-effort Supabase sync to `body_measurements`/`progress_photos` metadata under RLS)
 - Supabase/PostgreSQL schema with constraints, indexes, updated-at triggers and owner-only RLS policies
 
 ## Technology
@@ -196,7 +201,7 @@ Security rules:
 
 ## API
 
-See [`docs/API.md`](docs/API.md), [`docs/NUTRITION.md`](docs/NUTRITION.md), [`docs/WORKOUTS.md`](docs/WORKOUTS.md) and [`docs/TRACKING.md`](docs/TRACKING.md).
+See [`docs/API.md`](docs/API.md), [`docs/NUTRITION.md`](docs/NUTRITION.md), [`docs/WORKOUTS.md`](docs/WORKOUTS.md), [`docs/TRACKING.md`](docs/TRACKING.md) and [`docs/PROGRESS.md`](docs/PROGRESS.md).
 
 Current endpoints:
 
@@ -217,6 +222,10 @@ Current endpoints:
 - `POST /api/v1/tracking/exercise-series`
 - `POST /api/v1/tracking/weekly-summary`
 - `POST /api/v1/tracking/next-session`
+- `POST /api/v1/progress/analyse`
+- `POST /api/v1/progress/comparison`
+- `POST /api/v1/progress/series`
+- `POST /api/v1/progress/validate-entry`
 
 Authenticated profile persistence uses Supabase directly from the frontend under RLS. The backend does not handle passwords. Future authenticated backend features should verify Supabase JWTs server-side before accessing user data.
 
@@ -241,7 +250,7 @@ npm run build
 
 See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for the Vercel, Render and Supabase outline.
 
-The GitHub repository contains the Phase 1–5 source code after this phase is pushed. A Supabase project, Vercel project and Render service still require the owner's accounts, credentials and approval.
+The GitHub repository contains the Phase 1–6 source code after this phase is pushed. A Supabase project, Vercel project and Render service still require the owner's accounts, credentials and approval.
 
 ## Known limitations
 
@@ -251,7 +260,7 @@ The GitHub repository contains the Phase 1–5 source code after this phase is p
 - Calculation results are estimates. Activity level, body composition, health, medication and adherence can make real needs differ.
 - Pregnancy calorie additions are not guessed; pregnancy/breastfeeding targets stay at estimated maintenance with professional-guidance warnings.
 - Imperial units can be recorded as a preference; assessment forms collect metric values, while workout weights can be entered in lb and are stored as kg.
-- Progress photos have a database table, but Supabase Storage bucket/policies and upload UI belong to a later phase.
+- Progress-photo images are not uploaded or persisted yet: only metadata syncs, previews are session-only, and the private Storage bucket/policies in the Phase 6 migration await an upload UI. The Phase 6 migration/sync is not yet live-tested.
 - Meal plans are educational estimates, not medical diet prescriptions; supplement content and AI responses are not generated yet.
 - Workout plans are educational starting points, not rehabilitation prescriptions. Demonstration media is planned (written instructions and demo cues only), caution screening is keyword-based, and progression guidance depends on honest RPE/recovery reporting. Estimated 1RM (Epley, 1–12 reps) is a trend estimate, not a tested maximum; the Phase 5 Supabase migration/sync is not yet live-tested.
 
@@ -262,7 +271,7 @@ The GitHub repository contains the Phase 1–5 source code after this phase is p
 3. **Phase 3 — Nutrition:** Indian food database, meal planner, logs, grocery list ✅
 4. **Phase 4 — Workouts:** exercise library and personalised generator ✅
 5. **Phase 5 — Tracking:** sessions, sets, PRs and strength progression ✅
-6. **Phase 6 — Body progress:** weekly measurements and comparisons
+6. **Phase 6 — Body progress:** weekly measurements and comparisons ✅
 7. **Phase 7 — Supplements:** evidence, risks and food alternatives
 8. **Phase 8 — AI assistant:** data-grounded insights and weekly reports
 9. **Phase 9 — Quality:** accessibility, privacy, security and calculation testing

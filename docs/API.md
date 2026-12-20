@@ -1,4 +1,4 @@
-# FitTrack AI API — Phase 5
+# FitTrack AI API — Phase 6
 
 Base URL locally: `http://localhost:8000`
 
@@ -312,3 +312,49 @@ pain}`. Derives the suggestion from the last logged performance of the
 exercise using the Phase 4 progression rules. Pain stops progression;
 `requires_confirmation` is always `true` — loads never increase
 automatically. No history returns `action: "no_history"`.
+
+### Phase 6 progress endpoints (stateless analysis)
+
+Persistence lives in the frontend (localStorage demo mode) or Supabase
+(`body_measurements`, `progress_photos` metadata) under Row Level Security.
+These endpoints store nothing; the client supplies measurement history and
+receives computed analysis. Canonical units: kg, cm. An entry payload is
+`{id, measured_on (YYYY-MM-DD), weight_kg, waist_cm, chest_cm, arm_cm,
+thigh_cm, hip_cm, neck_cm, body_fat_percent, body_fat_method,
+resting_heart_rate_bpm, sleep_score, energy_score, notes}` with at least
+one measurement present. Out-of-range values, bad dates and unknown fields
+return HTTP `422`.
+
+### `POST /api/v1/progress/analyse`
+
+Body: `{entries, goal, height_cm, context}` where `goal` is one of
+`lose_fat`, `gain_muscle`, `maintain`, `general_fitness`, `strength`,
+`mobility`, and `context` optionally carries Phase 5 strength
+(`sessions_last_28_days`, `consistency_percent`, `pr_count`) and Phase 3
+nutrition (`days_logged_last_28_days`, `avg_calories_kcal`, `avg_protein_g`,
+`protein_target_g`) summaries. Returns latest entry, rolling 7/28-day
+weight averages, 7/28-day and since-start comparisons, least-squares trend
+with uncertainty, waist-to-height ratio, duplicate dates and goal-aware
+insights. Absent context is reported as missing, never zero; sparse history
+returns explicit `insufficient_data` states. Rapid loss (>1% body
+weight/week) or gain (>0.75%/week) is flagged with a professional-guidance
+prompt.
+
+### `POST /api/v1/progress/comparison`
+
+Body: `{entries, days_ago}`. Latest weigh-in vs the entry closest to
+`days_ago` earlier (tolerance ±3 days up to 10 days, ±7 days beyond):
+weight change, % change, rate kg/week and per-measurement deltas, or
+`insufficient_data` with a reason.
+
+### `POST /api/v1/progress/series`
+
+Body: `{entries}`. Chart-ready weight points with 7/28-day rolling
+averages, per-measurement series and the weight trend.
+
+### `POST /api/v1/progress/validate-entry`
+
+Body: `{entry, history}`. Range-checks the entry (422 on violation) and
+returns `warnings` for implausible jumps versus the nearest prior entry
+(confirm-before-saving; never blocking) plus `duplicate_date` when another
+entry already exists for that date.

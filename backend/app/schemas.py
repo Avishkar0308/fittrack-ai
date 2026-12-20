@@ -730,3 +730,127 @@ class NextSessionOut(BaseModel):
     warnings: list[str] = Field(default_factory=list)
     based_on: dict | None = None
     requires_confirmation: bool = True
+
+
+# --- Phase 6: body progress ---
+
+class ProgressGoal(StrEnum):
+    lose_fat = "lose_fat"
+    gain_muscle = "gain_muscle"
+    maintain = "maintain"
+    general_fitness = "general_fitness"
+    strength = "strength"
+    mobility = "mobility"
+
+
+class BodyEntryIn(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    id: Annotated[str, Field(min_length=1, max_length=80)]
+    measured_on: date
+    weight_kg: float | None = Field(default=None, ge=25, le=450)
+    waist_cm: float | None = Field(default=None, ge=30, le=300)
+    chest_cm: float | None = Field(default=None, ge=30, le=300)
+    arm_cm: float | None = Field(default=None, ge=10, le=120)
+    thigh_cm: float | None = Field(default=None, ge=20, le=200)
+    hip_cm: float | None = Field(default=None, ge=30, le=300)
+    neck_cm: float | None = Field(default=None, ge=15, le=100)
+    body_fat_percent: float | None = Field(default=None, ge=2, le=75)
+    body_fat_method: str | None = Field(default=None, max_length=80)
+    resting_heart_rate_bpm: int | None = Field(default=None, ge=30, le=220)
+    sleep_score: int | None = Field(default=None, ge=1, le=10)
+    energy_score: int | None = Field(default=None, ge=1, le=10)
+    notes: str | None = Field(default=None, max_length=1000)
+
+    @model_validator(mode="after")
+    def needs_a_measure(self) -> "BodyEntryIn":
+        measured = [self.weight_kg, self.waist_cm, self.chest_cm, self.arm_cm,
+                    self.thigh_cm, self.hip_cm, self.neck_cm,
+                    self.body_fat_percent, self.resting_heart_rate_bpm]
+        if all(value is None for value in measured):
+            raise ValueError(
+                "An entry needs at least one measurement (weight, a "
+                "circumference, body-fat % or resting heart rate).")
+        return self
+
+
+class StrengthContextIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    sessions_last_28_days: int | None = Field(default=None, ge=0, le=200)
+    consistency_percent: int | None = Field(default=None, ge=0, le=100)
+    pr_count: int | None = Field(default=None, ge=0, le=10000)
+
+
+class NutritionContextIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    days_logged_last_28_days: int | None = Field(default=None, ge=0, le=28)
+    avg_calories_kcal: float | None = Field(default=None, ge=0, le=20000)
+    avg_protein_g: float | None = Field(default=None, ge=0, le=1000)
+    protein_target_g: float | None = Field(default=None, ge=0, le=1000)
+
+
+class ProgressContextIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    strength: StrengthContextIn | None = None
+    nutrition: NutritionContextIn | None = None
+
+
+class ProgressHistoryIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    entries: list[BodyEntryIn] = Field(default_factory=list, max_length=2000)
+    goal: ProgressGoal | None = None
+    height_cm: float | None = Field(default=None, ge=90, le=260)
+    context: ProgressContextIn | None = None
+
+
+class ProgressAnalysisOut(BaseModel):
+    entry_count: int
+    weight_entry_count: int
+    span_days: int
+    duplicate_dates: list[str]
+    latest: dict | None = None
+    rolling_averages: dict
+    comparisons: dict
+    trend: dict
+    waist_to_height: dict | None = None
+    context: dict | None = None
+    goal: str | None = None
+    insights: list[dict]
+    note: str
+
+
+class ProgressComparisonIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    entries: list[BodyEntryIn] = Field(default_factory=list, max_length=2000)
+    days_ago: int = Field(default=28, ge=1, le=365)
+
+
+class ProgressComparisonOut(BaseModel):
+    comparison: dict
+    note: str
+
+
+class ProgressSeriesOut(BaseModel):
+    weight_points: list[dict]
+    measurements: dict
+    trend: dict
+    note: str
+
+
+class EntryValidationIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    entry: BodyEntryIn
+    history: list[BodyEntryIn] = Field(default_factory=list, max_length=2000)
+
+
+class EntryValidationOut(BaseModel):
+    valid: bool
+    warnings: list[dict]
+    duplicate_date: bool
+    note: str

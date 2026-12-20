@@ -31,6 +31,7 @@ import { calculateFitnessTargets } from './lib/calculations.js';
 import NutritionPanel from './components/NutritionPanel.jsx';
 import WorkoutPanel from './components/WorkoutPanel.jsx';
 const TrackingPanel = lazy(() => import('./components/TrackingPanel.jsx')); // Recharts loads on demand
+const ProgressPanel = lazy(() => import('./components/ProgressPanel.jsx'));
 
 const DEMO_USERS_KEY = 'fittrack-demo-users-v1';
 const DEMO_SESSION_KEY = 'fittrack-demo-session-v1';
@@ -75,7 +76,6 @@ const equipmentOptions = [
 ];
 
 const upcomingModules = [
-  { icon: HeartPulse, title: 'Body progress', phase: 'Phase 6', text: 'Weekly measurements and rolling-average progress comparisons.' },
   { icon: Pill, title: 'Supplement centre', phase: 'Phase 7', text: 'Evidence, risks, cautions and food alternatives — no automatic prescribing.' },
   { icon: BrainCircuit, title: 'AI fitness assistant', phase: 'Phase 8', text: 'Answers grounded in your authorised fitness history.' },
 ];
@@ -275,7 +275,7 @@ function TargetsPanel({ profile, mode, onCompleteAssessment }) {
     <article className="card targets-card" aria-labelledby="targets-heading">
       <div className="targets-heading">
         <div>
-          <p className="eyebrow"><Calculator aria-hidden="true" /> Phase 5 workout tracking</p>
+          <p className="eyebrow"><Calculator aria-hidden="true" /> Phase 6 body progress</p>
           <h2 id="targets-heading">Your daily targets</h2>
           <p>
             Estimated from your saved assessment. Your calorie target is {adjustmentText}.
@@ -710,7 +710,7 @@ export default function App() {
         {!user ? (
           <section className="auth-layout">
             <div className="hero-copy">
-              <p className="eyebrow"><Sparkles aria-hidden="true" /> Phase 5 workout tracking</p>
+              <p className="eyebrow"><Sparkles aria-hidden="true" /> Phase 6 body progress</p>
               <h1>Your fitness plan should start with <span>you</span>.</h1>
               <p>
                 Create your profile, complete a guided fitness assessment, and get safe calorie and macro targets with a personalised Indian meal plan, food log and grocery list.
@@ -789,6 +789,9 @@ export default function App() {
               <button type="button" className={view === 'tracking' ? 'active' : ''} onClick={() => setView('tracking')}>
                 <ClipboardList aria-hidden="true" /> Tracking
               </button>
+              <button type="button" className={view === 'progress' ? 'active' : ''} onClick={() => setView('progress')}>
+                <HeartPulse aria-hidden="true" /> Progress
+              </button>
               <button type="button" className={view === 'assessment' ? 'active' : ''} onClick={() => { setAssessment(profile || emptyProfile); setStep(0); setView('assessment'); }}>
                 <ClipboardList aria-hidden="true" /> Assessment
               </button>
@@ -862,6 +865,14 @@ export default function App() {
                   <p>Log sets, reps and load from your plan or a custom session — PRs, streaks, weekly volume and next-session suggestions update from your real history.</p>
                   <button className="primary-button compact" type="button" onClick={() => setView('tracking')}>
                     Open tracking
+                  </button>
+                </article>
+
+                <article className="card guidance-card">
+                  <h2>See progress beyond the scale</h2>
+                  <p>Log weekly weigh-ins and measurements, then compare rolling averages, waist trend, strength and nutrition — not single weigh-ins.</p>
+                  <button className="primary-button compact" type="button" onClick={() => setView('progress')}>
+                    Open progress
                   </button>
                 </article>
 
@@ -944,6 +955,17 @@ export default function App() {
                 mode={mode}
                 user={user}
                 onOpenWorkouts={() => setView('workouts')}
+              />
+              </Suspense>
+            ) : null}
+
+            {view === 'progress' ? (
+              <Suspense fallback={<p className="muted">Loading progress…</p>}>
+              <ProgressPanel
+                profile={profile}
+                mode={mode}
+                user={user}
+                onCompleteAssessment={() => { setAssessment(profile || emptyProfile); setStep(0); setView('assessment'); }}
               />
               </Suspense>
             ) : null}
@@ -1179,7 +1201,7 @@ export default function App() {
       </main>
 
       <footer>
-        <span>FitTrack AI · Phase 5</span>
+        <span>FitTrack AI · Phase 6</span>
         <span>Health information is educational and does not replace medical advice.</span>
       </footer>
     </div>

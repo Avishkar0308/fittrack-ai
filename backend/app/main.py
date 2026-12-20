@@ -30,6 +30,13 @@ from .tracking import (
     session_summary,
     weekly_summary,
 )
+from .progress import (
+    PROGRESS_SOURCE_NOTE,
+    analyse_progress,
+    entry_warnings,
+    period_comparison,
+    progress_series,
+)
 from .schemas import (
     AssessmentIn,
     AssessmentValidationOut,
@@ -61,24 +68,33 @@ from .schemas import (
     TrackingHistoryIn,
     WeeklySummaryIn,
     WeeklySummaryOut,
+    EntryValidationIn,
+    EntryValidationOut,
+    ProgressAnalysisOut,
+    ProgressComparisonIn,
+    ProgressComparisonOut,
+    ProgressHistoryIn,
+    ProgressSeriesOut,
 )
 
 load_dotenv()
 
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 
 app = FastAPI(
     title="FitTrack AI API",
     version=VERSION,
     description=(
-        "Phase 5 API: health, product metadata, fitness-assessment "
+        "Phase 6 API: health, product metadata, fitness-assessment "
         "validation, BMI/BMR/TDEE/calorie/macro targets, Indian food "
         "database, personalised meal plans, substitutions, grocery lists, "
         "exercise library, personalised workout plans, exercise "
         "substitutions, progressive-overload guidance and stateless "
         "workout-tracking analysis (session validation, personal records, "
         "strength progression series, weekly summaries and next-session "
-        "recommendations over client-supplied history). "
+        "recommendations over client-supplied history) and stateless "
+        "body-progress analysis (rolling averages, weekly/monthly "
+        "comparisons, trend and goal-aware summary). "
         "Authenticated profile persistence is handled by the "
         "frontend through Supabase Auth + Row Level Security."
     ),
@@ -103,14 +119,14 @@ app.add_middleware(
 
 @app.get("/health", response_model=HealthOut, tags=["system"])
 def health() -> HealthOut:
-    return HealthOut(status="ok", service="fittrack-ai-api", version=VERSION, phase=5)
+    return HealthOut(status="ok", service="fittrack-ai-api", version=VERSION, phase=6)
 
 
 @app.get("/api/v1/meta", response_model=MetaOut, tags=["system"])
 def meta() -> MetaOut:
     return MetaOut(
         name="FitTrack AI",
-        phase=5,
+        phase=6,
         implemented=[
             "Supabase Auth integration in the frontend",
             "Local demo mode when Supabase is not configured",
@@ -133,9 +149,12 @@ def meta() -> MetaOut:
             "Personal records recomputed from history (no stale PRs)",
             "Strength progression charts, weekly volume and consistency analytics",
             "Next-session recommendations from logged history (confirmation required)",
+            "Weekly weigh-ins and body measurements with unit conversion",
+            "Rolling 7/28-day weight averages and weekly/monthly comparisons",
+            "Goal-aware body-progress summary with strength/nutrition context",
+            "Progress-photo metadata with private, local-only image preview",
         ],
         upcoming=[
-            "Body-progress analytics",
             "Supplement centre",
             "AI fitness assistant",
         ],
@@ -490,3 +509,58 @@ def tracking_next_session(payload: NextSessionIn) -> NextSessionOut:
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     return NextSessionOut(**result)
+
+
+# --- Phase 6: body progress (stateless analysis over supplied history) ---
+
+def _entry_dicts(entries) -> list[dict]:
+    return [entry.model_dump(mode="json") for entry in entries]
+
+
+@app.post("/api/v1/progress/analyse", response_model=ProgressAnalysisOut,
+          tags=["progress"])
+def progress_analyse(payload: ProgressHistoryIn) -> ProgressAnalysisOut:
+    """Rolling averages, comparisons, trend and goal-aware summary.
+
+    Strength/nutrition context is optional; when absent it is reported as
+    missing, never as zero.
+    """
+    result = analyse_progress(
+        _entry_dicts(payload.entries),
+        goal=payload.goal.value if payload.goal else None,
+        height_cm=payload.height_cm,
+        context=payload.context.model_dump() if payload.context else None,
+    )
+    return ProgressAnalysisOut(**result)
+
+
+@app.post("/api/v1/progress/comparison", response_model=ProgressComparisonOut,
+          tags=["progress"])
+def progress_comparison(payload: ProgressComparisonIn) -> ProgressComparisonOut:
+    return ProgressComparisonOut(
+        comparison=period_comparison(_entry_dicts(payload.entries), payload.days_ago),
+        note=PROGRESS_SOURCE_NOTE,
+    )
+
+
+@app.post("/api/v1/progress/series", response_model=ProgressSeriesOut,
+          tags=["progress"])
+def progress_chart_series(payload: ProgressHistoryIn) -> ProgressSeriesOut:
+    return ProgressSeriesOut(**progress_series(_entry_dicts(payload.entries)))
+
+
+@app.post("/api/v1/progress/validate-entry", response_model=EntryValidationOut,
+          tags=["progress"])
+def progress_validate_entry(payload: EntryValidationIn) -> EntryValidationOut:
+    """Range-check an entry and warn (never block) on implausible jumps."""
+    entry = payload.entry.model_dump(mode="json")
+    history = _entry_dicts(payload.history)
+    duplicate = any(
+        item["measured_on"] == entry["measured_on"] and item["id"] != entry["id"]
+        for item in history)
+    return EntryValidationOut(
+        valid=True,
+        warnings=entry_warnings(entry, history),
+        duplicate_date=duplicate,
+        note=PROGRESS_SOURCE_NOTE,
+    )
