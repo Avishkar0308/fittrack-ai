@@ -18,6 +18,7 @@ import {
   LockKeyhole,
   LogOut,
   Moon,
+  MoreHorizontal,
   Pill,
   Salad,
   Scale,
@@ -30,6 +31,8 @@ import {
 import { isSupabaseConfigured, supabase } from './lib/supabase.js';
 import { calculateFitnessTargets } from './lib/calculations.js';
 import { collectLocalExport, deleteAllLocalData } from './lib/privacy.js';
+import { FOOD_STRIP, IMAGES } from './lib/images.js';
+import TodayHub from './components/TodayHub.jsx';
 // Phase 9: every panel is lazy so the initial bundle stays small.
 const NutritionPanel = lazy(() => import('./components/NutritionPanel.jsx'));
 const WorkoutPanel = lazy(() => import('./components/WorkoutPanel.jsx'));
@@ -570,6 +573,7 @@ export default function App() {
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
+  const [moreOpen, setMoreOpen] = useState(false);
 
   const mode = profile?.experience_mode || assessment.experience_mode || 'beginner';
   const score = useMemo(() => completeness(profile), [profile]);
@@ -948,6 +952,10 @@ export default function App() {
                 a workout week and a coach that tracks your progress — built around your body,
                 your food and your budget.
               </p>
+              <figure className="hero-photo">
+                <img src={IMAGES.curryBowls.src} alt={IMAGES.curryBowls.alt} loading="eager" />
+                <figcaption>Real Indian food. No boiled-chicken-and-broccoli plans.</figcaption>
+              </figure>
               <GoalPreview />
               <ul className="check-list">
                 <li><CheckCircle2 aria-hidden="true" /> Indian food, veg or non-veg, budget-aware</li>
@@ -1041,6 +1049,43 @@ export default function App() {
               </p>
             </form>
           </section>
+          <section className="food-strip-section" aria-labelledby="food-strip-heading">
+            <h2 id="food-strip-heading">Food you already eat, planned properly</h2>
+            <div className="food-strip">
+              {FOOD_STRIP.map((item) => (
+                <figure className="food-strip-item" key={item.label}>
+                  <img src={item.src} alt={item.alt} loading="lazy" />
+                  <figcaption>{item.label}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+          <section className="use-cases" aria-labelledby="use-cases-heading">
+            <h2 id="use-cases-heading">Built for how India actually eats and trains</h2>
+            <div className="use-case-grid">
+              <article className="card use-case">
+                <img src={IMAGES.pavBhaji.src} alt={IMAGES.pavBhaji.alt} loading="lazy" />
+                <h3>Hostel / PG, tight budget</h3>
+                <p>Set ₹200 a day and the plan leans on dal, eggs, soy chunks, curd and seasonal sabzi — protein targets without whey maths.</p>
+              </article>
+              <article className="card use-case">
+                <img src={IMAGES.thali.src} alt={IMAGES.thali.alt} loading="lazy" />
+                <h3>Office dabba, sorted</h3>
+                <p>Your lunch box is already dal-roti-sabzi. FitTrack portions it, adds a protein anchor, and plans the 4 pm snack so the canteen samosa loses.</p>
+              </article>
+              <article className="card use-case">
+                <img src={IMAGES.homeWorkout.src} alt={IMAGES.homeWorkout.alt} loading="lazy" />
+                <h3>No gym? No problem</h3>
+                <p>Bodyweight and dumbbell weeks for a 6×6 room, monsoon-proof walks, and progressions when push-ups get easy.</p>
+              </article>
+              <article className="card use-case">
+                <img src={IMAGES.paneer.src} alt={IMAGES.paneer.alt} loading="lazy" />
+                <h3>Aai’s cooking, veg protein</h3>
+                <p>Pure-veg plans that respect the house menu — paneer, chana, rajma, sprouts and curd doing the heavy lifting.</p>
+              </article>
+            </div>
+            <p className="muted">Illustrative examples of how people use FitTrack — your plan is built from your own assessment.</p>
+          </section>
           <FeatureCards />
           </>
         ) : (
@@ -1084,13 +1129,17 @@ export default function App() {
                     <p>
                       {needsAssessment
                         ? 'Complete your assessment so your plan can personalise safely.'
-                        : 'Your profile now powers calorie/macro targets, a personalised Indian meal plan, a weekly workout routine, PR tracking, body progress, food-first supplement guidance and a data-grounded AI assistant.'}
+                        : 'Here is today at a glance — your targets, your thali, your training week.'}
                     </p>
                   </div>
                   <button className="primary-button compact" type="button" onClick={() => { setAssessment(profile || emptyProfile); setStep(0); setView('assessment'); }}>
                     {needsAssessment ? 'Start assessment' : 'Review assessment'}
                   </button>
                 </div>
+
+                {!needsAssessment ? (
+                  <TodayHub profile={profile} user={user} onNavigate={setView} />
+                ) : null}
 
                 <div className="summary-grid">
                   <article className="card summary-card accent">
@@ -1160,7 +1209,7 @@ export default function App() {
                 </article>
 
                 <article className="card guidance-card">
-                  <h2>Your weekly AI report is ready</h2>
+                  <h2>Your weekly coach report</h2>
                   <p>Wins, watch-outs and three prioritised actions from your logged food, training, measurements and recovery — with missing data called out, never guessed.</p>
                   <button className="primary-button compact" type="button" onClick={() => setView('assistant')}>
                     Open assistant
@@ -1202,16 +1251,6 @@ export default function App() {
                   </article>
                 )}
 
-                <div className="module-grid">
-                  {upcomingModules.map(({ icon: Icon, title, phase, text }) => (
-                    <article className="card module-card" key={title}>
-                      <div className="module-top"><Icon aria-hidden="true" /><span>{phase}</span></div>
-                      <h3>{title}</h3>
-                      <p>{text}</p>
-                      <small>Planned — not active yet</small>
-                    </article>
-                  ))}
-                </div>
               </section>
             ) : null}
 
@@ -1435,11 +1474,11 @@ export default function App() {
                       <ChevronLeft aria-hidden="true" /> Back
                     </button>
                     {step < 3 ? (
-                      <button className="primary-button compact" type="button" onClick={() => setStep(step + 1)}>
+                      <button key="continue" className="primary-button compact" type="button" onClick={() => setStep(step + 1)}>
                         Continue <ChevronRight aria-hidden="true" />
                       </button>
                     ) : (
-                      <button className="primary-button compact" type="submit" disabled={saving}>
+                      <button key="save" className="primary-button compact" type="submit" disabled={saving}>
                         {saving ? 'Saving…' : 'Save assessment'}
                       </button>
                     )}
@@ -1495,7 +1534,7 @@ export default function App() {
                   </div>
                   <p className="muted">Use the Assessment tab to edit allergies, equipment, measurements and health or mobility considerations.</p>
                   <div className="form-actions end">
-                    <button className="primary-button compact" type="submit" disabled={saving}>
+                    <button key="save" className="primary-button compact" type="submit" disabled={saving}>
                       {saving ? 'Saving…' : 'Save profile'}
                     </button>
                   </div>
@@ -1527,6 +1566,53 @@ export default function App() {
           </>
         )}
       </main>
+
+
+      {user ? (
+        <>
+          {moreOpen ? (
+            <div className="more-sheet" role="menu" aria-label="More sections">
+              {[
+                ['tracking', ClipboardList, 'Tracking & PRs'],
+                ['supplements', Pill, 'Supplements'],
+                ['assessment', Target, 'Assessment'],
+                ['profile', UserRound, 'Profile'],
+              ].map(([target, Icon, text]) => (
+                <button key={target} type="button" role="menuitem"
+                  className={view === target ? 'active' : ''}
+                  onClick={() => {
+                    if (target === 'assessment') { setAssessment(profile || emptyProfile); setStep(0); }
+                    if (target === 'profile') setAssessment(profile || emptyProfile);
+                    setView(target); setMoreOpen(false);
+                  }}>
+                  <Icon aria-hidden="true" /> {text}
+                </button>
+              ))}
+            </div>
+          ) : null}
+          <nav className="bottom-nav" aria-label="Main">
+            {[
+              ['dashboard', Home, 'Today'],
+              ['nutrition', Salad, 'Food'],
+              ['workouts', Dumbbell, 'Workout'],
+              ['progress', HeartPulse, 'Progress'],
+              ['assistant', BrainCircuit, 'Coach'],
+            ].map(([target, Icon, text]) => (
+              <button key={target} type="button"
+                className={view === target ? 'active' : ''}
+                aria-current={view === target ? 'page' : undefined}
+                onClick={() => { setView(target); setMoreOpen(false); }}>
+                <Icon aria-hidden="true" /><span>{text}</span>
+              </button>
+            ))}
+            <button type="button" className={moreOpen ? 'active' : ''}
+              aria-expanded={moreOpen} aria-haspopup="menu"
+              onClick={() => setMoreOpen(!moreOpen)}>
+              <MoreHorizontal aria-hidden="true" /><span>More</span>
+            </button>
+          </nav>
+        </>
+      ) : null}
 
       <footer>
         <span>FitTrack AI · Your data stays private to your account.</span>

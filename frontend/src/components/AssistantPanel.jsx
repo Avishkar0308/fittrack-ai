@@ -152,7 +152,7 @@ export default function AssistantPanel({ profile, mode, user, onNavigate }) {
         <div className="card-heading">
           <BrainCircuit aria-hidden="true" />
           <div>
-            <h1>AI assistant — grounded in your data</h1>
+            <h1>Your coach — based on your actual logs</h1>
             <p>{ASSISTANT_SOURCE_NOTE}</p>
             <p className="muted">{syncNote}</p>
           </div>

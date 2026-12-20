@@ -9,6 +9,7 @@ import {
   progressionRecommendation,
 } from '../lib/workouts.js';
 import { isSupabaseConfigured, supabase } from '../lib/supabase.js';
+import { IMAGES } from '../lib/images.js';
 
 const EQUIPMENT_OPTIONS = [
   'Dumbbells', 'Resistance bands', 'Pull-up bar', 'Bench',
@@ -233,6 +234,10 @@ export default function WorkoutPanel({ profile, mode, user, onCompleteAssessment
 
   return (
     <section className="workout-stack">
+      <figure className="panel-hero">
+        <img src={IMAGES.gym.src} alt={IMAGES.gym.alt} loading="lazy" />
+        <figcaption>Gym, home or a park bench — your week adapts to what you have.</figcaption>
+      </figure>
       <div className="section-heading">
         <div>
           <p className="eyebrow"><Dumbbell aria-hidden="true" /> Workouts</p>

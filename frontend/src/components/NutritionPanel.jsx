@@ -9,6 +9,7 @@ import {
   generateMealPlan, makePlanItem, summariseFoodLog, totalsForItems,
 } from '../lib/nutrition.js';
 import { isSupabaseConfigured, supabase } from '../lib/supabase.js';
+import { MEAL_IMAGES, foodImage } from '../lib/images.js';
 
 const MEALS = ['breakfast', 'lunch', 'snack', 'dinner'];
 const label = (value) => (!value ? 'Not set' : String(value).replaceAll('_', ' ').replace(/\b\w/g, (c) => c.toUpperCase()));
@@ -25,7 +26,7 @@ export default function NutritionPanel({ profile, mode, user, onCompleteAssessme
   const targets = useMemo(() => calculateFitnessTargets(profile || {}), [profile]);
   const allergies = useMemo(() => allergiesFromProfile(profile), [profile]);
   const budget = profile?.food_budget_inr_per_day ? Number(profile.food_budget_inr_per_day) : null;
-  const signature = targets.status === 'complete'
+  const signature = targets.status !== 'missing_data'
     ? [targets.calorie_target_kcal_per_day, targets.protein_g_per_day, profile?.dietary_preference,
       allergies.join('|'), budget, profile?.goal].join(':')
     : 'missing';
@@ -59,7 +60,7 @@ export default function NutritionPanel({ profile, mode, user, onCompleteAssessme
   const grocery = useMemo(() => (plan ? buildGroceryList(plan, groceryDays) : null), [plan, groceryDays]);
 
   function createPlan(nextSeed) {
-    if (targets.status !== 'complete') return null;
+    if (targets.status === 'missing_data') return null;
     try {
       const nextPlan = generateMealPlan({
         calorieTargetKcal: targets.calorie_target_kcal_per_day,
@@ -79,7 +80,7 @@ export default function NutritionPanel({ profile, mode, user, onCompleteAssessme
   }
 
   useEffect(() => {
-    if (targets.status === 'complete' && (!plan || readJson(planKey, {}).signature !== signature)) createPlan(seed);
+    if (targets.status !== 'missing_data' && (!plan || readJson(planKey, {}).signature !== signature)) createPlan(seed);
     // Regenerate only when personalisation inputs change.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [signature]);
@@ -114,7 +115,7 @@ export default function NutritionPanel({ profile, mode, user, onCompleteAssessme
     return () => { cancelled = true; };
   }, [logDate, user?.id]);
 
-  if (targets.status !== 'complete') {
+  if (targets.status === 'missing_data') {
     return (
       <article className="card nutrition-card">
         <div className="card-heading"><Salad aria-hidden="true" /><div>
@@ -241,6 +242,8 @@ export default function NutritionPanel({ profile, mode, user, onCompleteAssessme
         <div className="meal-grid">
           {plan.meals.map((meal) => (
             <article className="card meal-card" key={meal.meal_type}>
+              <img className="meal-photo" src={(MEAL_IMAGES[meal.meal_type] || MEAL_IMAGES.lunch).src}
+                alt={(MEAL_IMAGES[meal.meal_type] || MEAL_IMAGES.lunch).alt} loading="lazy" />
               <div className="meal-card-heading"><h2>{label(meal.meal_type)}</h2>
                 <strong>{Math.round(meal.totals.calories_kcal)} kcal</strong></div>
               <p className="muted">{Math.round(meal.totals.protein_g)} g protein
@@ -300,6 +303,7 @@ export default function NutritionPanel({ profile, mode, user, onCompleteAssessme
         <div className="food-results" aria-live="polite">
           {searchResults.length ? searchResults.map((food) => (
             <div className="food-result" key={food.id}>
+              <img className="food-thumb" src={foodImage(food).src} alt="" loading="lazy" />
               <div><strong>{food.name}</strong>
                 <span>{food.serving_description} · {food.calories_kcal} kcal · {food.protein_g} g protein</span>
                 {mode === 'advanced' ? <small>{food.carbohydrate_g} g carbs · {food.fat_g} g fat · {food.budget_tier} budget · est. ₹{food.estimated_cost_inr}
