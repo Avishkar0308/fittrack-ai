@@ -1,0 +1,955 @@
+import { useEffect, useMemo, useState } from 'react';
+import {
+  Activity,
+  Apple,
+  BarChart3,
+  BrainCircuit,
+  CalendarDays,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  ClipboardList,
+  Dumbbell,
+  HeartPulse,
+  Home,
+  LockKeyhole,
+  LogOut,
+  Moon,
+  Pill,
+  Salad,
+  Settings,
+  ShieldCheck,
+  Sparkles,
+  Sun,
+  Target,
+  UserRound,
+} from 'lucide-react';
+import { isSupabaseConfigured, supabase } from './lib/supabase.js';
+
+const DEMO_USERS_KEY = 'fittrack-demo-users-v1';
+const DEMO_SESSION_KEY = 'fittrack-demo-session-v1';
+const DEMO_PROFILES_KEY = 'fittrack-demo-profiles-v1';
+
+const emptyProfile = {
+  full_name: '',
+  date_of_birth: '',
+  age_years: '',
+  height_cm: '',
+  current_weight_kg: '',
+  sex: '',
+  goal: 'general_fitness',
+  activity_level: 'lightly_active',
+  experience: 'beginner',
+  workout_location: 'both',
+  available_days_per_week: '3',
+  dietary_preference: 'vegetarian',
+  food_allergies: '',
+  food_budget_inr_per_day: '',
+  equipment: [],
+  waist_cm: '',
+  chest_cm: '',
+  arm_cm: '',
+  thigh_cm: '',
+  health_considerations: '',
+  mobility_considerations: '',
+  experience_mode: 'beginner',
+  unit_system: 'metric',
+  onboarding_completed_at: null,
+};
+
+const equipmentOptions = [
+  'Dumbbells',
+  'Resistance bands',
+  'Pull-up bar',
+  'Bench',
+  'Kettlebell',
+  'Yoga mat',
+  'Stationary cycle',
+  'Full gym access',
+];
+
+const upcomingModules = [
+  { icon: BarChart3, title: 'Calculation engine', phase: 'Phase 2', text: 'BMI, BMR, TDEE, calorie and macro targets with safety limits.' },
+  { icon: Salad, title: 'Indian meal planner', phase: 'Phase 3', text: 'Personalised meals, substitutions, food logs and grocery lists.' },
+  { icon: Dumbbell, title: 'Workout generator', phase: 'Phase 4', text: 'Routines matched to goal, experience, equipment and schedule.' },
+  { icon: ClipboardList, title: 'Workout & PR tracker', phase: 'Phase 5', text: 'Sets, reps, load, consistency and personal records.' },
+  { icon: HeartPulse, title: 'Body progress', phase: 'Phase 6', text: 'Weekly measurements and rolling-average progress comparisons.' },
+  { icon: Pill, title: 'Supplement centre', phase: 'Phase 7', text: 'Evidence, risks, cautions and food alternatives — no automatic prescribing.' },
+  { icon: BrainCircuit, title: 'AI fitness assistant', phase: 'Phase 8', text: 'Answers grounded in your authorised fitness history.' },
+];
+
+function readJson(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeJson(key, value) {
+  localStorage.setItem(key, JSON.stringify(value));
+}
+
+async function hashText(text) {
+  const bytes = new TextEncoder().encode(text);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+function profileFromRow(row, goal) {
+  if (!row) return { ...emptyProfile };
+  const next = { ...emptyProfile };
+  Object.keys(emptyProfile).forEach((key) => {
+    if (row[key] !== undefined && row[key] !== null) next[key] = row[key];
+  });
+  next.food_allergies = Array.isArray(row.food_allergies)
+    ? row.food_allergies.join(', ')
+    : row.food_allergies || '';
+  next.equipment = Array.isArray(row.equipment) ? row.equipment : [];
+  next.goal = goal || row.goal || emptyProfile.goal;
+  ['age_years', 'height_cm', 'current_weight_kg', 'available_days_per_week',
+    'food_budget_inr_per_day', 'waist_cm', 'chest_cm', 'arm_cm', 'thigh_cm']
+    .forEach((key) => {
+      if (next[key] !== null && next[key] !== undefined) next[key] = String(next[key]);
+    });
+  return next;
+}
+
+function nullableNumber(value) {
+  if (value === '' || value === null || value === undefined) return null;
+  const number = Number(value);
+  return Number.isFinite(number) ? number : null;
+}
+
+function profilePayload(profile, userId) {
+  return {
+    id: userId,
+    full_name: profile.full_name.trim(),
+    date_of_birth: profile.date_of_birth || null,
+    age_years: nullableNumber(profile.age_years),
+    height_cm: nullableNumber(profile.height_cm),
+    current_weight_kg: nullableNumber(profile.current_weight_kg),
+    sex: profile.sex || null,
+    activity_level: profile.activity_level,
+    experience: profile.experience,
+    workout_location: profile.workout_location,
+    available_days_per_week: nullableNumber(profile.available_days_per_week),
+    dietary_preference: profile.dietary_preference,
+    food_allergies: profile.food_allergies
+      .split(',')
+      .map((item) => item.trim())
+      .filter(Boolean),
+    food_budget_inr_per_day: nullableNumber(profile.food_budget_inr_per_day),
+    equipment: profile.equipment,
+    waist_cm: nullableNumber(profile.waist_cm),
+    chest_cm: nullableNumber(profile.chest_cm),
+    arm_cm: nullableNumber(profile.arm_cm),
+    thigh_cm: nullableNumber(profile.thigh_cm),
+    health_considerations: profile.health_considerations.trim() || null,
+    mobility_considerations: profile.mobility_considerations.trim() || null,
+    experience_mode: profile.experience_mode,
+    unit_system: profile.unit_system,
+    onboarding_completed_at: new Date().toISOString(),
+  };
+}
+
+function completeness(profile) {
+  if (!profile) return 0;
+  const required = [
+    profile.full_name,
+    profile.date_of_birth || profile.age_years,
+    profile.height_cm,
+    profile.current_weight_kg,
+    profile.goal,
+    profile.activity_level,
+    profile.experience,
+    profile.workout_location,
+    profile.available_days_per_week,
+    profile.dietary_preference,
+  ];
+  const optional = [
+    profile.sex,
+    profile.food_budget_inr_per_day,
+    profile.equipment?.length,
+    profile.waist_cm,
+    profile.chest_cm,
+    profile.arm_cm,
+    profile.thigh_cm,
+    profile.health_considerations,
+    profile.mobility_considerations,
+  ];
+  const requiredScore = required.filter(Boolean).length / required.length;
+  const optionalScore = optional.filter(Boolean).length / optional.length;
+  return Math.round(requiredScore * 70 + optionalScore * 30);
+}
+
+function label(value) {
+  if (!value) return 'Not set';
+  return String(value).replaceAll('_', ' ').replace(/\b\w/g, (char) => char.toUpperCase());
+}
+
+function Field({ id, labelText, hint, children }) {
+  return (
+    <div className="field">
+      <label htmlFor={id}>{labelText}</label>
+      {children}
+      {hint ? <small>{hint}</small> : null}
+    </div>
+  );
+}
+
+function TextInput({ id, value, onChange, ...props }) {
+  return (
+    <input
+      id={id}
+      value={value}
+      onChange={(event) => onChange(event.target.value)}
+      {...props}
+    />
+  );
+}
+
+function SelectInput({ id, value, onChange, options }) {
+  return (
+    <select id={id} value={value} onChange={(event) => onChange(event.target.value)}>
+      {options.map(([optionValue, optionLabel]) => (
+        <option key={optionValue} value={optionValue}>{optionLabel}</option>
+      ))}
+    </select>
+  );
+}
+
+export default function App() {
+  const [theme, setTheme] = useState(() => localStorage.getItem('fittrack-theme') || 'light');
+  const [user, setUser] = useState(null);
+  const [profile, setProfile] = useState(null);
+  const [view, setView] = useState('dashboard');
+  const [authMode, setAuthMode] = useState('login');
+  const [authForm, setAuthForm] = useState({ name: '', email: '', password: '' });
+  const [assessment, setAssessment] = useState({ ...emptyProfile });
+  const [step, setStep] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [notice, setNotice] = useState('');
+  const [error, setError] = useState('');
+
+  const mode = profile?.experience_mode || assessment.experience_mode || 'beginner';
+  const score = useMemo(() => completeness(profile), [profile]);
+  const needsAssessment = Boolean(user && !profile?.onboarding_completed_at);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('fittrack-theme', theme);
+  }, [theme]);
+
+  async function loadSupabaseProfile(authUser) {
+    if (!authUser) {
+      setUser(null);
+      setProfile(null);
+      setLoading(false);
+      return;
+    }
+    const [{ data: row, error: profileError }, { data: goalRow }] = await Promise.all([
+      supabase.from('profiles').select('*').eq('id', authUser.id).maybeSingle(),
+      supabase
+        .from('fitness_goals')
+        .select('goal')
+        .eq('user_id', authUser.id)
+        .eq('is_active', true)
+        .maybeSingle(),
+    ]);
+    if (profileError) setError(profileError.message);
+    const loaded = profileFromRow(row, goalRow?.goal);
+    if (!loaded.full_name) loaded.full_name = authUser.user_metadata?.full_name || '';
+    setUser({ id: authUser.id, email: authUser.email });
+    setProfile(loaded);
+    setAssessment(loaded);
+    setView(loaded.onboarding_completed_at ? 'dashboard' : 'assessment');
+    setLoading(false);
+  }
+
+  useEffect(() => {
+    let subscription;
+    async function initialise() {
+      if (isSupabaseConfigured) {
+        const { data, error: sessionError } = await supabase.auth.getSession();
+        if (sessionError) setError(sessionError.message);
+        await loadSupabaseProfile(data.session?.user || null);
+        const listener = supabase.auth.onAuthStateChange((_event, session) => {
+          loadSupabaseProfile(session?.user || null);
+        });
+        subscription = listener.data.subscription;
+      } else {
+        const session = readJson(DEMO_SESSION_KEY, null);
+        if (session?.id) {
+          const profiles = readJson(DEMO_PROFILES_KEY, {});
+          const loaded = profiles[session.id]
+            ? profileFromRow(profiles[session.id], profiles[session.id].goal)
+            : { ...emptyProfile, full_name: session.name || '' };
+          setUser(session);
+          setProfile(loaded);
+          setAssessment(loaded);
+          setView(loaded.onboarding_completed_at ? 'dashboard' : 'assessment');
+        }
+        setLoading(false);
+      }
+    }
+    initialise();
+    return () => subscription?.unsubscribe();
+    // Initialisation intentionally runs once; auth changes are handled by listener.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  function updateAssessment(key, value) {
+    setAssessment((current) => ({ ...current, [key]: value }));
+  }
+
+  function toggleEquipment(item) {
+    setAssessment((current) => ({
+      ...current,
+      equipment: current.equipment.includes(item)
+        ? current.equipment.filter((entry) => entry !== item)
+        : [...current.equipment, item],
+    }));
+  }
+
+  async function handleAuth(event) {
+    event.preventDefault();
+    setError('');
+    setNotice('');
+    setSaving(true);
+    try {
+      const email = authForm.email.trim().toLowerCase();
+      if (isSupabaseConfigured) {
+        if (authMode === 'register') {
+          const { data, error: signUpError } = await supabase.auth.signUp({
+            email,
+            password: authForm.password,
+            options: {
+              data: { full_name: authForm.name.trim() },
+              emailRedirectTo: window.location.origin,
+            },
+          });
+          if (signUpError) throw signUpError;
+          if (!data.session) {
+            setNotice('Account created. Check your email to confirm it, then sign in.');
+            setAuthMode('login');
+          }
+        } else {
+          const { error: signInError } = await supabase.auth.signInWithPassword({
+            email,
+            password: authForm.password,
+          });
+          if (signInError) throw signInError;
+        }
+      } else {
+        const users = readJson(DEMO_USERS_KEY, []);
+        const passwordHash = await hashText(authForm.password);
+        if (authMode === 'register') {
+          if (users.some((entry) => entry.email === email)) {
+            throw new Error('A local demo account with this email already exists.');
+          }
+          const demoUser = {
+            id: crypto.randomUUID(),
+            name: authForm.name.trim(),
+            email,
+            passwordHash,
+          };
+          writeJson(DEMO_USERS_KEY, [...users, demoUser]);
+          const session = { id: demoUser.id, name: demoUser.name, email };
+          writeJson(DEMO_SESSION_KEY, session);
+          const loaded = { ...emptyProfile, full_name: demoUser.name };
+          setUser(session);
+          setProfile(loaded);
+          setAssessment(loaded);
+          setView('assessment');
+        } else {
+          const demoUser = users.find(
+            (entry) => entry.email === email && entry.passwordHash === passwordHash,
+          );
+          if (!demoUser) throw new Error('Invalid demo email or password.');
+          const session = { id: demoUser.id, name: demoUser.name, email };
+          writeJson(DEMO_SESSION_KEY, session);
+          const profiles = readJson(DEMO_PROFILES_KEY, {});
+          const loaded = profiles[demoUser.id]
+            ? profileFromRow(profiles[demoUser.id], profiles[demoUser.id].goal)
+            : { ...emptyProfile, full_name: demoUser.name };
+          setUser(session);
+          setProfile(loaded);
+          setAssessment(loaded);
+          setView(loaded.onboarding_completed_at ? 'dashboard' : 'assessment');
+        }
+      }
+    } catch (authError) {
+      setError(authError.message || 'Authentication failed.');
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function signOut() {
+    setError('');
+    if (isSupabaseConfigured) {
+      const { error: signOutError } = await supabase.auth.signOut();
+      if (signOutError) setError(signOutError.message);
+    } else {
+      localStorage.removeItem(DEMO_SESSION_KEY);
+      setUser(null);
+      setProfile(null);
+      setView('dashboard');
+    }
+  }
+
+  function validateAssessment() {
+    if (!assessment.full_name.trim()) return 'Please enter your name.';
+    if (!assessment.date_of_birth && !assessment.age_years) {
+      return 'Please enter your date of birth or age.';
+    }
+    const height = Number(assessment.height_cm);
+    const weight = Number(assessment.current_weight_kg);
+    if (!height || height < 90 || height > 260) return 'Height must be between 90 and 260 cm.';
+    if (!weight || weight < 25 || weight > 450) return 'Weight must be between 25 and 450 kg.';
+    const days = Number(assessment.available_days_per_week);
+    if (!days || days < 1 || days > 7) return 'Workout days must be between 1 and 7.';
+    return '';
+  }
+
+  async function saveAssessment(event) {
+    event.preventDefault();
+    const validationError = validateAssessment();
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
+    setError('');
+    setNotice('');
+    setSaving(true);
+    try {
+      const payload = profilePayload(assessment, user.id);
+      if (isSupabaseConfigured) {
+        const { error: profileError } = await supabase
+          .from('profiles')
+          .upsert(payload, { onConflict: 'id' });
+        if (profileError) throw profileError;
+
+        const { error: deactivateError } = await supabase
+          .from('fitness_goals')
+          .update({ is_active: false })
+          .eq('user_id', user.id)
+          .eq('is_active', true);
+        if (deactivateError) throw deactivateError;
+
+        const { error: goalError } = await supabase.from('fitness_goals').insert({
+          user_id: user.id,
+          goal: assessment.goal,
+          is_active: true,
+        });
+        if (goalError) throw goalError;
+      } else {
+        const profiles = readJson(DEMO_PROFILES_KEY, {});
+        profiles[user.id] = { ...payload, goal: assessment.goal };
+        writeJson(DEMO_PROFILES_KEY, profiles);
+      }
+      const saved = profileFromRow(payload, assessment.goal);
+      setProfile(saved);
+      setAssessment(saved);
+      setNotice('Your fitness profile has been saved.');
+      setView('dashboard');
+    } catch (saveError) {
+      setError(saveError.message || 'Could not save your profile.');
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function changeMode(nextMode) {
+    const nextAssessment = { ...assessment, experience_mode: nextMode };
+    setAssessment(nextAssessment);
+    if (!user || !profile?.onboarding_completed_at) return;
+    const nextProfile = { ...profile, experience_mode: nextMode };
+    setProfile(nextProfile);
+    if (isSupabaseConfigured) {
+      const { error: modeError } = await supabase
+        .from('profiles')
+        .update({ experience_mode: nextMode })
+        .eq('id', user.id);
+      if (modeError) setError(modeError.message);
+    } else {
+      const profiles = readJson(DEMO_PROFILES_KEY, {});
+      if (profiles[user.id]) {
+        profiles[user.id].experience_mode = nextMode;
+        writeJson(DEMO_PROFILES_KEY, profiles);
+      }
+    }
+  }
+
+  if (loading) {
+    return (
+      <main className="loading-screen" aria-busy="true">
+        <Activity aria-hidden="true" />
+        <p>Loading FitTrack AI…</p>
+      </main>
+    );
+  }
+
+  return (
+    <div className={`app mode-${mode}`}>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
+      <header className="topbar">
+        <button className="brand" type="button" onClick={() => user && setView('dashboard')}>
+          <span className="brand-mark"><Activity aria-hidden="true" /></span>
+          <span>FitTrack <strong>AI</strong></span>
+        </button>
+        <div className="topbar-actions">
+          <div className="segmented" aria-label="Experience mode">
+            <button
+              type="button"
+              className={mode === 'beginner' ? 'active' : ''}
+              onClick={() => changeMode('beginner')}
+              aria-pressed={mode === 'beginner'}
+            >
+              Beginner
+            </button>
+            <button
+              type="button"
+              className={mode === 'advanced' ? 'active' : ''}
+              onClick={() => changeMode('advanced')}
+              aria-pressed={mode === 'advanced'}
+            >
+              Advanced
+            </button>
+          </div>
+          <button
+            className="icon-button"
+            type="button"
+            onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+          >
+            {theme === 'light' ? <Moon aria-hidden="true" /> : <Sun aria-hidden="true" />}
+          </button>
+          {user ? (
+            <button className="icon-button" type="button" onClick={signOut} aria-label="Sign out">
+              <LogOut aria-hidden="true" />
+            </button>
+          ) : null}
+        </div>
+      </header>
+
+      <div className={`mode-banner ${isSupabaseConfigured ? 'connected' : 'demo'}`} role="status">
+        <ShieldCheck aria-hidden="true" />
+        {isSupabaseConfigured
+          ? 'Supabase mode: authentication and profile data use your configured project with Row Level Security.'
+          : 'Local demo mode: Supabase is not configured, so accounts and profiles stay only in this browser.'}
+      </div>
+
+      <main id="main-content" className="page">
+        {error ? <div className="alert error" role="alert">{error}</div> : null}
+        {notice ? <div className="alert success" role="status">{notice}</div> : null}
+
+        {!user ? (
+          <section className="auth-layout">
+            <div className="hero-copy">
+              <p className="eyebrow"><Sparkles aria-hidden="true" /> Phase 1 foundation</p>
+              <h1>Your fitness plan should start with <span>you</span>.</h1>
+              <p>
+                Create your profile, complete a guided fitness assessment, and prepare
+                for personalised nutrition, workouts and progress tracking.
+              </p>
+              <ul className="check-list">
+                <li><CheckCircle2 aria-hidden="true" /> Indian food and budget-aware planning foundation</li>
+                <li><CheckCircle2 aria-hidden="true" /> Gym, home and older-adult-friendly pathways</li>
+                <li><CheckCircle2 aria-hidden="true" /> Private by design with Supabase Row Level Security</li>
+              </ul>
+            </div>
+
+            <form className="card auth-card" onSubmit={handleAuth}>
+              <div className="card-heading">
+                <LockKeyhole aria-hidden="true" />
+                <div>
+                  <h2>{authMode === 'register' ? 'Create account' : 'Welcome back'}</h2>
+                  <p>{authMode === 'register' ? 'Start with your fitness assessment.' : 'Sign in to continue.'}</p>
+                </div>
+              </div>
+              {authMode === 'register' ? (
+                <Field id="auth-name" labelText="Full name">
+                  <TextInput
+                    id="auth-name"
+                    autoComplete="name"
+                    required
+                    value={authForm.name}
+                    onChange={(value) => setAuthForm({ ...authForm, name: value })}
+                  />
+                </Field>
+              ) : null}
+              <Field id="auth-email" labelText="Email">
+                <TextInput
+                  id="auth-email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  value={authForm.email}
+                  onChange={(value) => setAuthForm({ ...authForm, email: value })}
+                />
+              </Field>
+              <Field id="auth-password" labelText="Password" hint="Use at least 8 characters.">
+                <TextInput
+                  id="auth-password"
+                  type="password"
+                  autoComplete={authMode === 'register' ? 'new-password' : 'current-password'}
+                  minLength="8"
+                  required
+                  value={authForm.password}
+                  onChange={(value) => setAuthForm({ ...authForm, password: value })}
+                />
+              </Field>
+              <button className="primary-button" type="submit" disabled={saving}>
+                {saving ? 'Please wait…' : authMode === 'register' ? 'Create account' : 'Sign in'}
+              </button>
+              <button
+                className="text-button"
+                type="button"
+                onClick={() => setAuthMode(authMode === 'register' ? 'login' : 'register')}
+              >
+                {authMode === 'register' ? 'Already have an account? Sign in' : 'New here? Create an account'}
+              </button>
+            </form>
+          </section>
+        ) : (
+          <>
+            <nav className="app-nav" aria-label="FitTrack sections">
+              <button type="button" className={view === 'dashboard' ? 'active' : ''} onClick={() => setView('dashboard')}>
+                <Home aria-hidden="true" /> Dashboard
+              </button>
+              <button type="button" className={view === 'assessment' ? 'active' : ''} onClick={() => { setAssessment(profile || emptyProfile); setStep(0); setView('assessment'); }}>
+                <ClipboardList aria-hidden="true" /> Assessment
+              </button>
+              <button type="button" className={view === 'profile' ? 'active' : ''} onClick={() => { setAssessment(profile || emptyProfile); setView('profile'); }}>
+                <UserRound aria-hidden="true" /> Profile
+              </button>
+            </nav>
+
+            {view === 'dashboard' ? (
+              <section>
+                <div className="section-heading">
+                  <div>
+                    <p className="eyebrow">Dashboard</p>
+                    <h1>{profile?.full_name ? `Hello, ${profile.full_name.split(' ')[0]}` : 'Your fitness foundation'}</h1>
+                    <p>
+                      {needsAssessment
+                        ? 'Complete your assessment so later phases can personalise safely.'
+                        : 'Your Phase 1 profile is ready for the calculation and planning modules.'}
+                    </p>
+                  </div>
+                  <button className="primary-button compact" type="button" onClick={() => { setAssessment(profile || emptyProfile); setStep(0); setView('assessment'); }}>
+                    {needsAssessment ? 'Start assessment' : 'Review assessment'}
+                  </button>
+                </div>
+
+                <div className="summary-grid">
+                  <article className="card summary-card accent">
+                    <Target aria-hidden="true" />
+                    <span>Primary goal</span>
+                    <strong>{label(profile?.goal)}</strong>
+                    <small>{label(profile?.experience)} · {profile?.available_days_per_week || '—'} days/week</small>
+                  </article>
+                  <article className="card summary-card">
+                    <UserRound aria-hidden="true" />
+                    <span>Profile completeness</span>
+                    <strong>{score}%</strong>
+                    <div className="progress" aria-label={`Profile ${score}% complete`}>
+                      <span style={{ width: `${score}%` }} />
+                    </div>
+                  </article>
+                  <article className="card summary-card">
+                    <Apple aria-hidden="true" />
+                    <span>Nutrition preference</span>
+                    <strong>{label(profile?.dietary_preference)}</strong>
+                    <small>{profile?.food_budget_inr_per_day ? `₹${profile.food_budget_inr_per_day}/day budget` : 'Budget not set'}</small>
+                  </article>
+                  <article className="card summary-card">
+                    <CalendarDays aria-hidden="true" />
+                    <span>Training setup</span>
+                    <strong>{label(profile?.workout_location)}</strong>
+                    <small>{profile?.equipment?.length ? profile.equipment.join(', ') : 'Bodyweight assumed until equipment is added'}</small>
+                  </article>
+                </div>
+
+                {mode === 'beginner' ? (
+                  <article className="card guidance-card">
+                    <h2>Your next simple step</h2>
+                    <p>
+                      {needsAssessment
+                        ? 'Answer the guided questions. Optional health and measurement questions can be skipped.'
+                        : 'Keep your profile current when your goal, schedule, equipment or dietary needs change.'}
+                    </p>
+                    <button className="secondary-button" type="button" onClick={() => setView(needsAssessment ? 'assessment' : 'profile')}>
+                      {needsAssessment ? 'Continue setup' : 'Edit profile'}
+                    </button>
+                  </article>
+                ) : (
+                  <article className="card">
+                    <h2>Assessment detail</h2>
+                    <dl className="detail-grid">
+                      <div><dt>Height</dt><dd>{profile?.height_cm || '—'} cm</dd></div>
+                      <div><dt>Weight</dt><dd>{profile?.current_weight_kg || '—'} kg</dd></div>
+                      <div><dt>Activity</dt><dd>{label(profile?.activity_level)}</dd></div>
+                      <div><dt>Allergies</dt><dd>{profile?.food_allergies || 'None recorded'}</dd></div>
+                      <div><dt>Waist</dt><dd>{profile?.waist_cm || '—'} cm</dd></div>
+                      <div><dt>Units</dt><dd>{label(profile?.unit_system)}</dd></div>
+                    </dl>
+                    <p className="muted">Calories, macros and charts are intentionally not shown until their calculation and tracking phases are implemented.</p>
+                  </article>
+                )}
+
+                <div className="section-heading smaller">
+                  <div>
+                    <p className="eyebrow">Roadmap</p>
+                    <h2>Coming next</h2>
+                  </div>
+                </div>
+                <div className="module-grid">
+                  {upcomingModules.map(({ icon: Icon, title, phase, text }) => (
+                    <article className="card module-card" key={title}>
+                      <div className="module-top"><Icon aria-hidden="true" /><span>{phase}</span></div>
+                      <h3>{title}</h3>
+                      <p>{text}</p>
+                      <small>Planned — not active in Phase 1</small>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+
+            {view === 'assessment' ? (
+              <section className="form-shell">
+                <div className="section-heading">
+                  <div>
+                    <p className="eyebrow">Personal fitness assessment</p>
+                    <h1>Tell FitTrack about you</h1>
+                    <p>Required fields personalise later phases. Optional fields can be skipped.</p>
+                  </div>
+                  <span className="step-pill">Step {step + 1} of 4</span>
+                </div>
+                <div className="progress large" aria-label={`Assessment step ${step + 1} of 4`}>
+                  <span style={{ width: `${((step + 1) / 4) * 100}%` }} />
+                </div>
+
+                <form className="card assessment-card" onSubmit={saveAssessment}>
+                  {step === 0 ? (
+                    <fieldset>
+                      <legend>About you</legend>
+                      <div className="form-grid">
+                        <Field id="full-name" labelText="Full name *">
+                          <TextInput id="full-name" required autoComplete="name" value={assessment.full_name} onChange={(v) => updateAssessment('full_name', v)} />
+                        </Field>
+                        <Field id="dob" labelText="Date of birth" hint="Or enter age instead.">
+                          <TextInput id="dob" type="date" value={assessment.date_of_birth || ''} onChange={(v) => updateAssessment('date_of_birth', v)} />
+                        </Field>
+                        <Field id="age" labelText="Age (years)">
+                          <TextInput id="age" type="number" min="13" max="110" value={assessment.age_years} onChange={(v) => updateAssessment('age_years', v)} />
+                        </Field>
+                        <Field id="sex" labelText="Sex for metabolic estimates (optional)">
+                          <SelectInput id="sex" value={assessment.sex} onChange={(v) => updateAssessment('sex', v)} options={[
+                            ['', 'Prefer not to provide'], ['female', 'Female'], ['male', 'Male'],
+                            ['intersex', 'Intersex'], ['prefer_not_to_say', 'Prefer not to say'],
+                          ]} />
+                        </Field>
+                        <Field id="height" labelText="Height (cm) *">
+                          <TextInput id="height" type="number" min="90" max="260" step="0.1" required value={assessment.height_cm} onChange={(v) => updateAssessment('height_cm', v)} />
+                        </Field>
+                        <Field id="weight" labelText="Current weight (kg) *">
+                          <TextInput id="weight" type="number" min="25" max="450" step="0.1" required value={assessment.current_weight_kg} onChange={(v) => updateAssessment('current_weight_kg', v)} />
+                        </Field>
+                      </div>
+                    </fieldset>
+                  ) : null}
+
+                  {step === 1 ? (
+                    <fieldset>
+                      <legend>Goal and routine</legend>
+                      <div className="form-grid">
+                        <Field id="goal" labelText="Fitness goal *">
+                          <SelectInput id="goal" value={assessment.goal} onChange={(v) => updateAssessment('goal', v)} options={[
+                            ['lose_fat', 'Lose fat'], ['gain_muscle', 'Gain muscle'],
+                            ['maintain', 'Maintain weight'], ['general_fitness', 'General fitness'],
+                          ]} />
+                        </Field>
+                        <Field id="activity" labelText="Daily activity level *">
+                          <SelectInput id="activity" value={assessment.activity_level} onChange={(v) => updateAssessment('activity_level', v)} options={[
+                            ['sedentary', 'Sedentary'], ['lightly_active', 'Lightly active'],
+                            ['moderately_active', 'Moderately active'], ['very_active', 'Very active'],
+                            ['athlete', 'Athlete / physical job'],
+                          ]} />
+                        </Field>
+                        <Field id="experience" labelText="Fitness experience *">
+                          <SelectInput id="experience" value={assessment.experience} onChange={(v) => updateAssessment('experience', v)} options={[
+                            ['beginner', 'Beginner'], ['intermediate', 'Intermediate'], ['advanced', 'Advanced'],
+                          ]} />
+                        </Field>
+                        <Field id="location" labelText="Workout location *">
+                          <SelectInput id="location" value={assessment.workout_location} onChange={(v) => updateAssessment('workout_location', v)} options={[
+                            ['gym', 'Gym'], ['home', 'Home'], ['both', 'Both'],
+                          ]} />
+                        </Field>
+                        <Field id="days" labelText="Available workout days per week *">
+                          <TextInput id="days" type="number" min="1" max="7" required value={assessment.available_days_per_week} onChange={(v) => updateAssessment('available_days_per_week', v)} />
+                        </Field>
+                        <Field id="mode" labelText="Experience mode">
+                          <SelectInput id="mode" value={assessment.experience_mode} onChange={(v) => updateAssessment('experience_mode', v)} options={[
+                            ['beginner', 'Beginner — simpler guidance'], ['advanced', 'Advanced — more detail'],
+                          ]} />
+                        </Field>
+                      </div>
+                      <div className="field">
+                        <span className="field-label">Available equipment (optional)</span>
+                        <div className="chip-grid">
+                          {equipmentOptions.map((item) => (
+                            <label className="chip" key={item}>
+                              <input
+                                type="checkbox"
+                                checked={assessment.equipment.includes(item)}
+                                onChange={() => toggleEquipment(item)}
+                              />
+                              {item}
+                            </label>
+                          ))}
+                        </div>
+                      </div>
+                    </fieldset>
+                  ) : null}
+
+                  {step === 2 ? (
+                    <fieldset>
+                      <legend>Food preferences</legend>
+                      <div className="form-grid">
+                        <Field id="diet" labelText="Dietary preference *">
+                          <SelectInput id="diet" value={assessment.dietary_preference} onChange={(v) => updateAssessment('dietary_preference', v)} options={[
+                            ['vegetarian', 'Vegetarian'], ['eggetarian', 'Eggetarian'],
+                            ['non_vegetarian', 'Non-vegetarian'], ['vegan', 'Vegan'],
+                          ]} />
+                        </Field>
+                        <Field id="budget" labelText="Food budget (₹ per day, optional)">
+                          <TextInput id="budget" type="number" min="0" max="100000" value={assessment.food_budget_inr_per_day} onChange={(v) => updateAssessment('food_budget_inr_per_day', v)} />
+                        </Field>
+                        <Field id="allergies" labelText="Food allergies (optional)" hint="Separate multiple allergies with commas.">
+                          <TextInput id="allergies" placeholder="Peanut, shellfish" value={assessment.food_allergies} onChange={(v) => updateAssessment('food_allergies', v)} />
+                        </Field>
+                        <Field id="units" labelText="Preferred units">
+                          <SelectInput id="units" value={assessment.unit_system} onChange={(v) => updateAssessment('unit_system', v)} options={[
+                            ['metric', 'Metric (kg, cm)'], ['imperial', 'Imperial (lb, in)'],
+                          ]} />
+                        </Field>
+                      </div>
+                      <p className="muted">Phase 1 records these preferences only. Meal generation begins in Phase 3.</p>
+                    </fieldset>
+                  ) : null}
+
+                  {step === 3 ? (
+                    <fieldset>
+                      <legend>Optional measurements and considerations</legend>
+                      <p className="muted">Skip anything you do not know or do not wish to share.</p>
+                      <div className="form-grid">
+                        {[
+                          ['waist_cm', 'Waist (cm)'],
+                          ['chest_cm', 'Chest (cm)'],
+                          ['arm_cm', 'Arm (cm)'],
+                          ['thigh_cm', 'Thigh (cm)'],
+                        ].map(([key, text]) => (
+                          <Field id={key} labelText={text} key={key}>
+                            <TextInput id={key} type="number" min="0" step="0.1" value={assessment[key]} onChange={(v) => updateAssessment(key, v)} />
+                          </Field>
+                        ))}
+                        <Field id="health" labelText="Health considerations (optional)" hint="This is not a medical diagnosis or clearance.">
+                          <textarea id="health" rows="4" value={assessment.health_considerations} onChange={(e) => updateAssessment('health_considerations', e.target.value)} />
+                        </Field>
+                        <Field id="mobility" labelText="Mobility considerations (optional)">
+                          <textarea id="mobility" rows="4" value={assessment.mobility_considerations} onChange={(e) => updateAssessment('mobility_considerations', e.target.value)} />
+                        </Field>
+                      </div>
+                    </fieldset>
+                  ) : null}
+
+                  <div className="form-actions">
+                    <button className="secondary-button" type="button" disabled={step === 0} onClick={() => setStep(step - 1)}>
+                      <ChevronLeft aria-hidden="true" /> Back
+                    </button>
+                    {step < 3 ? (
+                      <button className="primary-button compact" type="button" onClick={() => setStep(step + 1)}>
+                        Continue <ChevronRight aria-hidden="true" />
+                      </button>
+                    ) : (
+                      <button className="primary-button compact" type="submit" disabled={saving}>
+                        {saving ? 'Saving…' : 'Save assessment'}
+                      </button>
+                    )}
+                  </div>
+                </form>
+              </section>
+            ) : null}
+
+            {view === 'profile' ? (
+              <section className="form-shell">
+                <div className="section-heading">
+                  <div>
+                    <p className="eyebrow">Account settings</p>
+                    <h1>Your profile</h1>
+                    <p>Signed in as {user.email}. Update the information used for personalisation.</p>
+                  </div>
+                  <Settings aria-hidden="true" className="heading-icon" />
+                </div>
+                <form className="card assessment-card" onSubmit={saveAssessment}>
+                  <div className="form-grid">
+                    <Field id="profile-name" labelText="Full name *">
+                      <TextInput id="profile-name" required value={assessment.full_name} onChange={(v) => updateAssessment('full_name', v)} />
+                    </Field>
+                    <Field id="profile-age" labelText="Age (years)">
+                      <TextInput id="profile-age" type="number" min="13" max="110" value={assessment.age_years} onChange={(v) => updateAssessment('age_years', v)} />
+                    </Field>
+                    <Field id="profile-height" labelText="Height (cm) *">
+                      <TextInput id="profile-height" type="number" min="90" max="260" step="0.1" required value={assessment.height_cm} onChange={(v) => updateAssessment('height_cm', v)} />
+                    </Field>
+                    <Field id="profile-weight" labelText="Current weight (kg) *">
+                      <TextInput id="profile-weight" type="number" min="25" max="450" step="0.1" required value={assessment.current_weight_kg} onChange={(v) => updateAssessment('current_weight_kg', v)} />
+                    </Field>
+                    <Field id="profile-goal" labelText="Fitness goal *">
+                      <SelectInput id="profile-goal" value={assessment.goal} onChange={(v) => updateAssessment('goal', v)} options={[
+                        ['lose_fat', 'Lose fat'], ['gain_muscle', 'Gain muscle'],
+                        ['maintain', 'Maintain weight'], ['general_fitness', 'General fitness'],
+                      ]} />
+                    </Field>
+                    <Field id="profile-diet" labelText="Dietary preference *">
+                      <SelectInput id="profile-diet" value={assessment.dietary_preference} onChange={(v) => updateAssessment('dietary_preference', v)} options={[
+                        ['vegetarian', 'Vegetarian'], ['eggetarian', 'Eggetarian'],
+                        ['non_vegetarian', 'Non-vegetarian'], ['vegan', 'Vegan'],
+                      ]} />
+                    </Field>
+                    <Field id="profile-days" labelText="Workout days per week *">
+                      <TextInput id="profile-days" type="number" min="1" max="7" required value={assessment.available_days_per_week} onChange={(v) => updateAssessment('available_days_per_week', v)} />
+                    </Field>
+                    <Field id="profile-location" labelText="Workout location *">
+                      <SelectInput id="profile-location" value={assessment.workout_location} onChange={(v) => updateAssessment('workout_location', v)} options={[
+                        ['gym', 'Gym'], ['home', 'Home'], ['both', 'Both'],
+                      ]} />
+                    </Field>
+                  </div>
+                  <p className="muted">Use the Assessment tab to edit allergies, equipment, measurements and health or mobility considerations.</p>
+                  <div className="form-actions end">
+                    <button className="primary-button compact" type="submit" disabled={saving}>
+                      {saving ? 'Saving…' : 'Save profile'}
+                    </button>
+                  </div>
+                </form>
+              </section>
+            ) : null}
+          </>
+        )}
+      </main>
+
+      <footer>
+        <span>FitTrack AI · Phase 1</span>
+        <span>Health information is educational and does not replace medical advice.</span>
+      </footer>
+    </div>
+  );
+}
