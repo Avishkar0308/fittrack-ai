@@ -278,7 +278,7 @@ export default function SupplementPanel({ profile, mode, user, onCompleteAssessm
           <div key={key}>
             <h3>{title}</h3>
             <p className="muted">{blurb}</p>
-            <ul className="check-list">
+            <ul className="check-list bucket-list">
               {guidance[key].map((item) => (
                 <li key={`${key}-${item.supplement_id || item.title}`}>
                   <strong>{item.title}</strong>
@@ -592,7 +592,7 @@ export default function SupplementPanel({ profile, mode, user, onCompleteAssessm
           </div>
           <AlertOctagon aria-hidden="true" className="heading-icon" />
         </div>
-        <ul className="check-list">
+        <ul className="check-list bucket-list">
           {HIGH_RISK.map((item) => (
             <li key={item.id}>
               <strong>{item.name}</strong>

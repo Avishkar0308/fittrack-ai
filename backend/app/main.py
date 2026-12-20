@@ -1,10 +1,15 @@
 from __future__ import annotations
 
 import os
+import time
+from collections import defaultdict, deque
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from starlette.middleware.base import BaseHTTPMiddleware
 
 from .calculations import CalculationInput, calculate_fitness_targets
 from .nutrition import (
@@ -106,13 +111,13 @@ from .schemas import (
 
 load_dotenv()
 
-VERSION = "0.8.0"
+VERSION = "0.9.0"
 
 app = FastAPI(
     title="FitTrack AI API",
     version=VERSION,
     description=(
-        "Phase 8 API: health, product metadata, fitness-assessment "
+        "Phase 9 API: health, product metadata, fitness-assessment "
         "validation, BMI/BMR/TDEE/calorie/macro targets, Indian food "
         "database, personalised meal plans, substitutions, grocery lists, "
         "exercise library, personalised workout plans, exercise "
@@ -133,13 +138,81 @@ app = FastAPI(
     ),
 )
 
+# Phase 9 hardening: a wildcard origin must never be combined with
+# credentialed CORS, so "*" entries are dropped rather than honoured.
 cors_origins = [
     origin.strip()
     for origin in os.getenv(
         "CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
     ).split(",")
-    if origin.strip()
+    if origin.strip() and origin.strip() != "*"
 ]
+
+MAX_REQUEST_BODY_BYTES = 1_000_000  # histories are small JSON payloads
+_rate_buckets: dict[str, deque] = defaultdict(deque)
+
+
+class SecurityMiddleware(BaseHTTPMiddleware):
+    """Security headers, request-size cap and a basic per-IP rate limit.
+
+    The rate limit is intentionally generous (default 1000 requests/minute,
+    ``RATE_LIMIT_PER_MINUTE=0`` disables it) — it blunts abuse of the
+    stateless analysis endpoints without affecting normal app use. Behind a
+    reverse proxy, enforce real limits at the proxy as well.
+    """
+
+    async def dispatch(self, request: Request, call_next):
+        content_length = request.headers.get("content-length")
+        if content_length and content_length.isdigit() and int(content_length) > MAX_REQUEST_BODY_BYTES:
+            return JSONResponse(status_code=413, content={"detail": "Request body too large."})
+        limit = int(os.getenv("RATE_LIMIT_PER_MINUTE", "1000") or 0)
+        if limit > 0:
+            client = request.client.host if request.client else "unknown"
+            now = time.monotonic()
+            bucket = _rate_buckets[client]
+            while bucket and bucket[0] < now - 60:
+                bucket.popleft()
+            if len(bucket) >= limit:
+                return JSONResponse(
+                    status_code=429,
+                    content={"detail": "Too many requests. Please retry shortly."},
+                    headers={"Retry-After": "60"},
+                )
+            bucket.append(now)
+        response = await call_next(request)
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "no-referrer")
+        response.headers.setdefault(
+            "Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'"
+        )
+        response.headers.setdefault(
+            "Permissions-Policy", "camera=(), microphone=(), geolocation=()"
+        )
+        if os.getenv("APP_ENV", "development") == "production":
+            response.headers.setdefault(
+                "Strict-Transport-Security", "max-age=31536000; includeSubDomains"
+            )
+        return response
+
+
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error_handler(request: Request, exc: RequestValidationError):
+    # Phase 9: never echo submitted values back — payloads can contain
+    # health notes and other private free text.
+    errors = [
+        {"loc": list(error.get("loc", [])), "msg": error.get("msg", ""), "type": error.get("type", "")}
+        for error in exc.errors()
+    ]
+    return JSONResponse(status_code=422, content={"detail": errors})
+
+
+@app.exception_handler(Exception)
+async def unhandled_error_handler(request: Request, exc: Exception):
+    # Generic response; details belong in server logs, not the API surface.
+    return JSONResponse(status_code=500, content={"detail": "Internal server error."})
 
 app.add_middleware(
     CORSMiddleware,
@@ -148,18 +221,20 @@ app.add_middleware(
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type"],
 )
+# Added last so it is outermost: headers/rate-limit also cover CORS responses.
+app.add_middleware(SecurityMiddleware)
 
 
 @app.get("/health", response_model=HealthOut, tags=["system"])
 def health() -> HealthOut:
-    return HealthOut(status="ok", service="fittrack-ai-api", version=VERSION, phase=8)
+    return HealthOut(status="ok", service="fittrack-ai-api", version=VERSION, phase=9)
 
 
 @app.get("/api/v1/meta", response_model=MetaOut, tags=["system"])
 def meta() -> MetaOut:
     return MetaOut(
         name="FitTrack AI",
-        phase=8,
+        phase=9,
         implemented=[
             "Supabase Auth integration in the frontend",
             "Local demo mode when Supabase is not configured",
@@ -193,9 +268,10 @@ def meta() -> MetaOut:
             "Data-grounded local AI assistant (insights, weekly report, chat)",
             "Assistant safety redirects (urgent symptoms, pain, eating-disorder signals, high-risk products)",
             "Optional server-side external AI adapter (OpenAI-compatible/Ollama, disabled by default, local fallback)",
+            "Quality, accessibility, privacy and security hardening (Phase 9)",
+            "Export and delete local data controls in the frontend",
         ],
         upcoming=[
-            "Quality, accessibility and privacy hardening",
             "Production deployment",
         ],
     )

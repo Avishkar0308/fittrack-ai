@@ -1,4 +1,4 @@
-# FitTrack AI API — Phase 8
+# FitTrack AI API — Phase 9
 
 Base URL locally: `http://localhost:8000`
 
@@ -12,7 +12,7 @@ Returns service status, version and implemented phase.
 
 ### `GET /api/v1/meta`
 
-Returns implemented Phase 1–8 capabilities and explicitly lists later-phase modules as upcoming.
+Returns implemented Phase 1–9 capabilities and explicitly lists later-phase modules as upcoming.
 
 ### `POST /api/v1/assessment/validate`
 
@@ -448,3 +448,15 @@ Body: `{message, context, mode, use_external}`. Returns `intent`,
 `external_used` (plus `external_fallback_reason` when an external attempt
 failed validation), `data_used`, `uncertainty`, `missing_data` and
 `suggested_questions`. Empty messages and unknown fields return HTTP `422`.
+
+## Phase 9 hardening (all endpoints)
+
+- Security headers on every response (`nosniff`, frame denial, no-referrer,
+  restrictive CSP/Permissions-Policy; HSTS in production).
+- Request bodies over 1 MB are rejected with `413`.
+- Per-IP rate limit (default 1000 requests/minute, `RATE_LIMIT_PER_MINUTE`
+  env; `0` disables) returns `429` with `Retry-After`.
+- CORS origins are allow-listed via `CORS_ORIGINS`; `*` is never honoured
+  with credentials.
+- `422` validation errors list locations/messages only — submitted values
+  are never echoed back. Unhandled errors return a generic `500`.

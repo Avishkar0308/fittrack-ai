@@ -28,8 +28,10 @@ import {
 } from 'lucide-react';
 import { isSupabaseConfigured, supabase } from './lib/supabase.js';
 import { calculateFitnessTargets } from './lib/calculations.js';
-import NutritionPanel from './components/NutritionPanel.jsx';
-import WorkoutPanel from './components/WorkoutPanel.jsx';
+import { collectLocalExport, deleteAllLocalData } from './lib/privacy.js';
+// Phase 9: every panel is lazy so the initial bundle stays small.
+const NutritionPanel = lazy(() => import('./components/NutritionPanel.jsx'));
+const WorkoutPanel = lazy(() => import('./components/WorkoutPanel.jsx'));
 const TrackingPanel = lazy(() => import('./components/TrackingPanel.jsx')); // Recharts loads on demand
 const ProgressPanel = lazy(() => import('./components/ProgressPanel.jsx'));
 const SupplementPanel = lazy(() => import('./components/SupplementPanel.jsx'));
@@ -78,7 +80,6 @@ const equipmentOptions = [
 ];
 
 const upcomingModules = [
-  { icon: ShieldCheck, title: 'Quality hardening', phase: 'Phase 9', text: 'Accessibility, privacy, security and calculation testing.' },
   { icon: Sparkles, title: 'Production deployment', phase: 'Phase 10', text: 'GitHub, Vercel, Render and Supabase production setup.' },
 ];
 
@@ -563,6 +564,33 @@ export default function App() {
     }
   }
 
+  function exportLocalData() {
+    const payload = collectLocalExport(localStorage);
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'fittrack-local-data-export.json';
+    link.click();
+    URL.revokeObjectURL(url);
+    setNotice('Your local FitTrack data export has downloaded.');
+  }
+
+  async function deleteLocalData() {
+    const confirmed = window.confirm(
+      'Delete all FitTrack data stored in this browser? This includes demo '
+      + 'accounts, profiles, logs and plans on this device and cannot be undone. '
+      + 'Supabase server-side data is not deleted by this action.',
+    );
+    if (!confirmed) return;
+    if (isSupabaseConfigured) await supabase.auth.signOut();
+    deleteAllLocalData(localStorage);
+    setUser(null);
+    setProfile(null);
+    setView('dashboard');
+    setNotice('All FitTrack data on this device has been deleted.');
+  }
+
   function validateAssessment() {
     if (!assessment.full_name.trim()) return 'Please enter your name.';
     if (!assessment.date_of_birth && !assessment.age_years) {
@@ -779,31 +807,31 @@ export default function App() {
         ) : (
           <>
             <nav className="app-nav" aria-label="FitTrack sections">
-              <button type="button" className={view === 'dashboard' ? 'active' : ''} onClick={() => setView('dashboard')}>
+              <button type="button" className={view === 'dashboard' ? 'active' : ''} aria-current={view === 'dashboard' ? 'page' : undefined} onClick={() => setView('dashboard')}>
                 <Home aria-hidden="true" /> Dashboard
               </button>
-              <button type="button" className={view === 'nutrition' ? 'active' : ''} onClick={() => setView('nutrition')}>
+              <button type="button" className={view === 'nutrition' ? 'active' : ''} aria-current={view === 'nutrition' ? 'page' : undefined} onClick={() => setView('nutrition')}>
                 <Salad aria-hidden="true" /> Nutrition
               </button>
-              <button type="button" className={view === 'workouts' ? 'active' : ''} onClick={() => setView('workouts')}>
+              <button type="button" className={view === 'workouts' ? 'active' : ''} aria-current={view === 'workouts' ? 'page' : undefined} onClick={() => setView('workouts')}>
                 <Dumbbell aria-hidden="true" /> Workouts
               </button>
-              <button type="button" className={view === 'tracking' ? 'active' : ''} onClick={() => setView('tracking')}>
+              <button type="button" className={view === 'tracking' ? 'active' : ''} aria-current={view === 'tracking' ? 'page' : undefined} onClick={() => setView('tracking')}>
                 <ClipboardList aria-hidden="true" /> Tracking
               </button>
-              <button type="button" className={view === 'progress' ? 'active' : ''} onClick={() => setView('progress')}>
+              <button type="button" className={view === 'progress' ? 'active' : ''} aria-current={view === 'progress' ? 'page' : undefined} onClick={() => setView('progress')}>
                 <HeartPulse aria-hidden="true" /> Progress
               </button>
-              <button type="button" className={view === 'supplements' ? 'active' : ''} onClick={() => setView('supplements')}>
+              <button type="button" className={view === 'supplements' ? 'active' : ''} aria-current={view === 'supplements' ? 'page' : undefined} onClick={() => setView('supplements')}>
                 <Pill aria-hidden="true" /> Supplements
               </button>
-              <button type="button" className={view === 'assistant' ? 'active' : ''} onClick={() => setView('assistant')}>
+              <button type="button" className={view === 'assistant' ? 'active' : ''} aria-current={view === 'assistant' ? 'page' : undefined} onClick={() => setView('assistant')}>
                 <BrainCircuit aria-hidden="true" /> Assistant
               </button>
-              <button type="button" className={view === 'assessment' ? 'active' : ''} onClick={() => { setAssessment(profile || emptyProfile); setStep(0); setView('assessment'); }}>
+              <button type="button" className={view === 'assessment' ? 'active' : ''} aria-current={view === 'assessment' ? 'page' : undefined} onClick={() => { setAssessment(profile || emptyProfile); setStep(0); setView('assessment'); }}>
                 <ClipboardList aria-hidden="true" /> Assessment
               </button>
-              <button type="button" className={view === 'profile' ? 'active' : ''} onClick={() => { setAssessment(profile || emptyProfile); setView('profile'); }}>
+              <button type="button" className={view === 'profile' ? 'active' : ''} aria-current={view === 'profile' ? 'page' : undefined} onClick={() => { setAssessment(profile || emptyProfile); setView('profile'); }}>
                 <UserRound aria-hidden="true" /> Profile
               </button>
             </nav>
@@ -955,21 +983,25 @@ export default function App() {
             ) : null}
 
             {view === 'nutrition' ? (
+              <Suspense fallback={<p className="muted">Loading nutrition…</p>}>
               <NutritionPanel
                 profile={profile}
                 mode={mode}
                 user={user}
                 onCompleteAssessment={() => { setAssessment(profile || emptyProfile); setStep(0); setView('assessment'); }}
               />
+              </Suspense>
             ) : null}
 
             {view === 'workouts' ? (
+              <Suspense fallback={<p className="muted">Loading workouts…</p>}>
               <WorkoutPanel
                 profile={profile}
                 mode={mode}
                 user={user}
                 onCompleteAssessment={() => { setAssessment(profile || emptyProfile); setStep(0); setView('assessment'); }}
               />
+              </Suspense>
             ) : null}
 
             {view === 'tracking' ? (
@@ -1240,6 +1272,24 @@ export default function App() {
                   mode={mode}
                   onCompleteAssessment={() => { setAssessment(profile || emptyProfile); setStep(0); setView('assessment'); }}
                 />
+                <article className="card" aria-labelledby="privacy-heading">
+                  <h2 id="privacy-heading">Your data on this device</h2>
+                  <p className="muted">
+                    Export downloads the FitTrack data stored in this browser as JSON
+                    (demo password hashes are never included). Deleting removes all
+                    FitTrack data from this browser, including demo accounts, and signs
+                    you out here. It does not delete a Supabase account or server-side
+                    rows — see the privacy documentation in the repository.
+                  </p>
+                  <div className="form-actions">
+                    <button className="secondary-button" type="button" onClick={exportLocalData}>
+                      Export my local data
+                    </button>
+                    <button className="danger-button" type="button" onClick={deleteLocalData}>
+                      Delete my local data
+                    </button>
+                  </div>
+                </article>
               </section>
             ) : null}
           </>
@@ -1247,7 +1297,7 @@ export default function App() {
       </main>
 
       <footer>
-        <span>FitTrack AI · Phase 8</span>
+        <span>FitTrack AI · Phase 9</span>
         <span>Health information is educational and does not replace medical advice.</span>
       </footer>
     </div>
