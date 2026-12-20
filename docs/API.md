@@ -1,4 +1,4 @@
-# FitTrack AI API — Phase 6
+# FitTrack AI API — Phase 7
 
 Base URL locally: `http://localhost:8000`
 
@@ -12,7 +12,7 @@ Returns service status, version and implemented phase.
 
 ### `GET /api/v1/meta`
 
-Returns implemented Phase 1–5 capabilities and explicitly lists later-phase modules as upcoming.
+Returns implemented Phase 1–7 capabilities and explicitly lists later-phase modules as upcoming.
 
 ### `POST /api/v1/assessment/validate`
 
@@ -358,3 +358,52 @@ Body: `{entry, history}`. Range-checks the entry (422 on violation) and
 returns `warnings` for implausible jumps versus the nearest prior entry
 (confirm-before-saving; never blocking) plus `duplicate_date` when another
 entry already exists for that date.
+
+### Phase 7 supplement endpoints (educational only)
+
+Supplement content is educational and never prescriptive: responses contain
+food-first guidance buckets and safety flags, not personal dose
+recommendations. See [`SUPPLEMENTS.md`](SUPPLEMENTS.md) for the evidence
+approach and safety boundaries. Persistence lives in the frontend
+(localStorage demo mode) or Supabase (`supplements` reference seed,
+`supplement_logs` user stack) under Row Level Security.
+
+### `GET /api/v1/supplements`
+
+Query parameters: `query`, `category`, `evidence_level`
+(`strong|moderate|limited|mixed`), `dietary_preference`
+(`vegetarian|eggetarian|non_vegetarian|vegan`), `cost_tier`
+(`low|medium|high`), `max_caution` (`standard|caution`). Returns the
+filtered educational library (20 supplements) plus the `high_risk`
+avoid/high-risk education section and source/safety notes. Invalid filter
+values return HTTP `422`.
+
+### `POST /api/v1/supplements/guidance`
+
+Body: `{goal, dietary_preference, age_years, health_considerations,
+mobility_considerations, is_pregnant_or_breastfeeding,
+has_medical_condition, takes_medication, protein_target_g,
+average_protein_intake_g, food_budget_inr_per_day}` (all optional).
+Returns `groups` (caution-group detection), `protein_gap_g_per_day`
+(`null` when intake is unknown — missing is never treated as zero),
+`performance_suggestions_suppressed`, `warnings`, and four buckets:
+`food_first`, `may_be_worth_discussing`, `usually_unnecessary` and
+`avoid_or_seek_professional_advice`. Performance-supplement suggestions
+are suppressed for under-18s, older adults, pregnancy/breastfeeding,
+medical conditions and medication use; iron, vitamin D and B12 are
+test-first. Output is checked against a banned prescriptive-phrase list.
+
+### `POST /api/v1/supplements/safety-check`
+
+Body: `{entries, goal, dietary_preference, age_years,
+health_considerations, mobility_considerations,
+is_pregnant_or_breastfeeding, has_medical_condition, takes_medication}`
+where each entry is `{id, supplement_id, name, dose_amount, dose_unit,
+dose_text, timing, frequency, start_date, notes, perceived_effects,
+side_effects, discussed_with_professional, active, taken_dates}`.
+Returns `flags` (high-risk products, duplicate ingredients such as
+caffeine across coffee/pre-workout/energy drinks, caution items without a
+recorded professional discussion, general dose sanity thresholds,
+proprietary blends, logged side effects and urgent-symptom prompts) with
+severity counts. Flags prompt a clinician/pharmacist check; they do not
+diagnose interactions. Invalid payloads return HTTP `422`.

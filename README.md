@@ -1,12 +1,12 @@
 # FitTrack AI
 
-FitTrack AI is an AI-powered personal fitness and nutrition platform being built phase by phase. This repository currently contains **Phase 1: Project Foundation**, **Phase 2: Calculation Engine**, **Phase 3: Nutrition System**, **Phase 4: Workout System**, **Phase 5: Workout Tracking** and **Phase 6: Body Progress**.
+FitTrack AI is an AI-powered personal fitness and nutrition platform being built phase by phase. This repository currently contains **Phase 1: Project Foundation**, **Phase 2: Calculation Engine**, **Phase 3: Nutrition System**, **Phase 4: Workout System**, **Phase 5: Workout Tracking**, **Phase 6: Body Progress** and **Phase 7: Supplement Education Centre**.
 
-Phase 1 provides a runnable React frontend, FastAPI service, Supabase Auth integration, profile management, a guided personal fitness assessment, a dashboard foundation, and a PostgreSQL schema with Row Level Security plus foundational tables for later phases. Phase 2 adds BMI, BMR, TDEE/maintenance, safety-capped goal calories, macro targets and weekly weight-change estimates. Phase 3 adds a shared Indian food database, personalised meal plans, substitutions, daily food logging and grocery lists. Phase 4 adds a shared exercise library, a personalised weekly workout generator, exercise substitutions and progressive-overload guidance. Phase 5 adds workout session logging, personal records, strength-progression charts and next-session recommendations from real logged history. Phase 6 adds weekly weigh-ins/measurements, rolling averages, weekly/monthly comparisons, goal-aware progress interpretation with strength/nutrition context, and private progress-photo metadata.
+Phase 1 provides a runnable React frontend, FastAPI service, Supabase Auth integration, profile management, a guided personal fitness assessment, a dashboard foundation, and a PostgreSQL schema with Row Level Security plus foundational tables for later phases. Phase 2 adds BMI, BMR, TDEE/maintenance, safety-capped goal calories, macro targets and weekly weight-change estimates. Phase 3 adds a shared Indian food database, personalised meal plans, substitutions, daily food logging and grocery lists. Phase 4 adds a shared exercise library, a personalised weekly workout generator, exercise substitutions and progressive-overload guidance. Phase 5 adds workout session logging, personal records, strength-progression charts and next-session recommendations from real logged history. Phase 6 adds weekly weigh-ins/measurements, rolling averages, weekly/monthly comparisons, goal-aware progress interpretation with strength/nutrition context, and private progress-photo metadata. Phase 7 adds an evidence-based supplement education centre: a 20-supplement library with Indian food alternatives, food-first personalised guidance buckets, stack logging with safety flags, and a high-risk/avoid section — educational only, never prescribing.
 
-> Later modules — supplements and the AI assistant — are planned, not implemented yet.
+> The AI assistant module is planned, not implemented yet.
 
-## Phase 1–6 features
+## Phase 1–7 features
 
 - Registration and login with Supabase Auth when configured
 - Clearly labelled local demo mode when Supabase environment variables are absent
@@ -51,6 +51,11 @@ Phase 1 provides a runnable React frontend, FastAPI service, Supabase Auth integ
 - Goal-aware progress interpretation (fat loss, muscle gain, maintain, general fitness) combining waist trend with Phase 5 strength/consistency and Phase 3 nutrition adherence — missing context is reported as missing, never zero; rapid loss/gain flags prompt professional guidance
 - Progress-photo metadata (date/pose/notes) with session-only local image preview and side-by-side comparison; images are never uploaded or persisted in this version, and the private Supabase Storage bucket/policies are designed in the Phase 6 migration
 - Progress page (localStorage demo mode, plus best-effort Supabase sync to `body_measurements`/`progress_photos` metadata under RLS)
+- Shared supplement database (20 supplements) used by backend, frontend and Supabase seed: evidence levels, studied dose ranges as general information, Indian food alternatives, cautions, interactions, dietary suitability, cost tiers, quality/anti-doping notes
+- Personalised supplement guidance in food-first / may-be-worth-discussing / usually-unnecessary / avoid buckets from goal, diet, age, health notes, pregnancy/medication flags, protein gap and budget — performance suggestions suppressed for under-18s, older adults, pregnancy/breastfeeding, medical conditions and medication use; iron/vitamin D/B12 are test-first; output machine-checked against prescriptive language
+- Supplement stack logging (dose, timing, frequency, start date, effects/side effects, professional-discussion flag) with daily check-in, 7-day adherence and safety flags for high-risk products, duplicate ingredients (for example caffeine across coffee/pre-workout/energy drinks) and missing professional discussion
+- High-risk/avoid education for steroids, SARMs/prohormones, dangerous fat burners, extreme weight-loss products, hormone misuse and proprietary-blend test boosters — no instructions for use
+- Supplements page in Beginner and Advanced modes (localStorage demo mode, plus best-effort Supabase sync to `supplement_logs` under RLS)
 - Supabase/PostgreSQL schema with constraints, indexes, updated-at triggers and owner-only RLS policies
 
 ## Technology
@@ -71,10 +76,14 @@ fittrack-ai/
 │   │   ├── components/NutritionPanel.jsx
 │   │   ├── components/WorkoutPanel.jsx
 │   │   ├── components/TrackingPanel.jsx
+│   │   ├── components/ProgressPanel.jsx
+│   │   ├── components/SupplementPanel.jsx
 │   │   ├── lib/calculations.js
 │   │   ├── lib/nutrition.js
 │   │   ├── lib/workouts.js
 │   │   ├── lib/tracking.js
+│   │   ├── lib/progress.js
+│   │   ├── lib/supplements.js
 │   │   ├── lib/supabase.js
 │   │   ├── App.jsx
 │   │   ├── main.jsx
@@ -89,6 +98,8 @@ fittrack-ai/
 │   │   ├── nutrition.py
 │   │   ├── workouts.py
 │   │   ├── tracking.py
+│   │   ├── progress.py
+│   │   ├── supplements.py
 │   │   ├── main.py
 │   │   └── schemas.py
 │   ├── tests/test_api.py
@@ -100,21 +111,27 @@ fittrack-ai/
 │       ├── 202612200001_phase1_foundation.sql
 │       ├── 202612200002_phase3_nutrition.sql
 │       ├── 202612200003_phase4_workouts.sql
-│       └── 202612200004_phase5_tracking.sql
+│       ├── 202612200004_phase5_tracking.sql
+│       ├── 202612200005_phase6_progress.sql
+│       └── 202612200006_phase7_supplements.sql
 ├── docs/
 │   ├── API.md
 │   ├── CALCULATIONS.md
 │   ├── NUTRITION.md
 │   ├── WORKOUTS.md
 │   ├── TRACKING.md
+│   ├── PROGRESS.md
+│   ├── SUPPLEMENTS.md
 │   └── DEPLOYMENT.md
 ├── scripts/
 │   ├── generate_food_seed.py
-│   └── generate_exercise_seed.py
+│   ├── generate_exercise_seed.py
+│   └── generate_supplement_seed.py
 ├── shared/
 │   ├── calculation-fixtures.json
 │   ├── indian-foods.json
-│   └── exercises.json
+│   ├── exercises.json
+│   └── supplements.json
 ├── .gitignore
 └── README.md
 ```
@@ -159,6 +176,8 @@ Open:
    supabase/migrations/202612200002_phase3_nutrition.sql
    supabase/migrations/202612200003_phase4_workouts.sql
    supabase/migrations/202612200004_phase5_tracking.sql
+   supabase/migrations/202612200005_phase6_progress.sql
+   supabase/migrations/202612200006_phase7_supplements.sql
    ```
 
 4. Copy the frontend environment example:
@@ -201,7 +220,7 @@ Security rules:
 
 ## API
 
-See [`docs/API.md`](docs/API.md), [`docs/NUTRITION.md`](docs/NUTRITION.md), [`docs/WORKOUTS.md`](docs/WORKOUTS.md), [`docs/TRACKING.md`](docs/TRACKING.md) and [`docs/PROGRESS.md`](docs/PROGRESS.md).
+See [`docs/API.md`](docs/API.md), [`docs/NUTRITION.md`](docs/NUTRITION.md), [`docs/WORKOUTS.md`](docs/WORKOUTS.md), [`docs/TRACKING.md`](docs/TRACKING.md), [`docs/PROGRESS.md`](docs/PROGRESS.md) and [`docs/SUPPLEMENTS.md`](docs/SUPPLEMENTS.md).
 
 Current endpoints:
 
@@ -226,6 +245,9 @@ Current endpoints:
 - `POST /api/v1/progress/comparison`
 - `POST /api/v1/progress/series`
 - `POST /api/v1/progress/validate-entry`
+- `GET /api/v1/supplements`
+- `POST /api/v1/supplements/guidance`
+- `POST /api/v1/supplements/safety-check`
 
 Authenticated profile persistence uses Supabase directly from the frontend under RLS. The backend does not handle passwords. Future authenticated backend features should verify Supabase JWTs server-side before accessing user data.
 
@@ -250,7 +272,7 @@ npm run build
 
 See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for the Vercel, Render and Supabase outline.
 
-The GitHub repository contains the Phase 1–6 source code after this phase is pushed. A Supabase project, Vercel project and Render service still require the owner's accounts, credentials and approval.
+The GitHub repository contains the Phase 1–7 source code after this phase is pushed. A Supabase project, Vercel project and Render service still require the owner's accounts, credentials and approval.
 
 ## Known limitations
 
@@ -261,7 +283,7 @@ The GitHub repository contains the Phase 1–6 source code after this phase is p
 - Pregnancy calorie additions are not guessed; pregnancy/breastfeeding targets stay at estimated maintenance with professional-guidance warnings.
 - Imperial units can be recorded as a preference; assessment forms collect metric values, while workout weights can be entered in lb and are stored as kg.
 - Progress-photo images are not uploaded or persisted yet: only metadata syncs, previews are session-only, and the private Storage bucket/policies in the Phase 6 migration await an upload UI. The Phase 6 migration/sync is not yet live-tested.
-- Meal plans are educational estimates, not medical diet prescriptions; supplement content and AI responses are not generated yet.
+- Meal plans are educational estimates, not medical diet prescriptions. Supplement content is educational only and never prescriptive (see `docs/SUPPLEMENTS.md`); the Phase 7 migration/sync is not yet live-tested. AI responses are not generated yet.
 - Workout plans are educational starting points, not rehabilitation prescriptions. Demonstration media is planned (written instructions and demo cues only), caution screening is keyword-based, and progression guidance depends on honest RPE/recovery reporting. Estimated 1RM (Epley, 1–12 reps) is a trend estimate, not a tested maximum; the Phase 5 Supabase migration/sync is not yet live-tested.
 
 ## Roadmap
@@ -272,7 +294,7 @@ The GitHub repository contains the Phase 1–6 source code after this phase is p
 4. **Phase 4 — Workouts:** exercise library and personalised generator ✅
 5. **Phase 5 — Tracking:** sessions, sets, PRs and strength progression ✅
 6. **Phase 6 — Body progress:** weekly measurements and comparisons ✅
-7. **Phase 7 — Supplements:** evidence, risks and food alternatives
+7. **Phase 7 — Supplements:** evidence, risks and food alternatives ✅
 8. **Phase 8 — AI assistant:** data-grounded insights and weekly reports
 9. **Phase 9 — Quality:** accessibility, privacy, security and calculation testing
 10. **Phase 10 — Deployment:** GitHub, Vercel, Render, Supabase production setup

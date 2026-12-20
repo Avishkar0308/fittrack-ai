@@ -32,6 +32,7 @@ import NutritionPanel from './components/NutritionPanel.jsx';
 import WorkoutPanel from './components/WorkoutPanel.jsx';
 const TrackingPanel = lazy(() => import('./components/TrackingPanel.jsx')); // Recharts loads on demand
 const ProgressPanel = lazy(() => import('./components/ProgressPanel.jsx'));
+const SupplementPanel = lazy(() => import('./components/SupplementPanel.jsx'));
 
 const DEMO_USERS_KEY = 'fittrack-demo-users-v1';
 const DEMO_SESSION_KEY = 'fittrack-demo-session-v1';
@@ -76,7 +77,6 @@ const equipmentOptions = [
 ];
 
 const upcomingModules = [
-  { icon: Pill, title: 'Supplement centre', phase: 'Phase 7', text: 'Evidence, risks, cautions and food alternatives — no automatic prescribing.' },
   { icon: BrainCircuit, title: 'AI fitness assistant', phase: 'Phase 8', text: 'Answers grounded in your authorised fitness history.' },
 ];
 
@@ -792,6 +792,9 @@ export default function App() {
               <button type="button" className={view === 'progress' ? 'active' : ''} onClick={() => setView('progress')}>
                 <HeartPulse aria-hidden="true" /> Progress
               </button>
+              <button type="button" className={view === 'supplements' ? 'active' : ''} onClick={() => setView('supplements')}>
+                <Pill aria-hidden="true" /> Supplements
+              </button>
               <button type="button" className={view === 'assessment' ? 'active' : ''} onClick={() => { setAssessment(profile || emptyProfile); setStep(0); setView('assessment'); }}>
                 <ClipboardList aria-hidden="true" /> Assessment
               </button>
@@ -809,7 +812,7 @@ export default function App() {
                     <p>
                       {needsAssessment
                         ? 'Complete your assessment so later phases can personalise safely.'
-                        : 'Your profile now powers calorie/macro targets, a personalised Indian meal plan, a weekly workout routine and PR tracking.'}
+                        : 'Your profile now powers calorie/macro targets, a personalised Indian meal plan, a weekly workout routine, PR tracking, body progress and food-first supplement guidance.'}
                     </p>
                   </div>
                   <button className="primary-button compact" type="button" onClick={() => { setAssessment(profile || emptyProfile); setStep(0); setView('assessment'); }}>
@@ -873,6 +876,14 @@ export default function App() {
                   <p>Log weekly weigh-ins and measurements, then compare rolling averages, waist trend, strength and nutrition — not single weigh-ins.</p>
                   <button className="primary-button compact" type="button" onClick={() => setView('progress')}>
                     Open progress
+                  </button>
+                </article>
+
+                <article className="card guidance-card">
+                  <h2>Supplements: food first, evidence always</h2>
+                  <p>Evidence levels, Indian food alternatives, personalised food-first guidance and a safety-checked log of what you already take — never automatic prescribing.</p>
+                  <button className="primary-button compact" type="button" onClick={() => setView('supplements')}>
+                    Open supplements
                   </button>
                 </article>
 
@@ -962,6 +973,17 @@ export default function App() {
             {view === 'progress' ? (
               <Suspense fallback={<p className="muted">Loading progress…</p>}>
               <ProgressPanel
+                profile={profile}
+                mode={mode}
+                user={user}
+                onCompleteAssessment={() => { setAssessment(profile || emptyProfile); setStep(0); setView('assessment'); }}
+              />
+              </Suspense>
+            ) : null}
+
+            {view === 'supplements' ? (
+              <Suspense fallback={<p className="muted">Loading supplements…</p>}>
+              <SupplementPanel
                 profile={profile}
                 mode={mode}
                 user={user}

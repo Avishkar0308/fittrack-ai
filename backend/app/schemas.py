@@ -854,3 +854,95 @@ class EntryValidationOut(BaseModel):
     warnings: list[dict]
     duplicate_date: bool
     note: str
+
+
+# --- Phase 7: supplement education centre (educational only) ---
+
+class SupplementGoal(StrEnum):
+    lose_fat = "lose_fat"
+    gain_muscle = "gain_muscle"
+    maintain = "maintain"
+    general_fitness = "general_fitness"
+    strength = "strength"
+    mobility = "mobility"
+
+
+class SupplementListOut(BaseModel):
+    count: int
+    source_note: str
+    safety_note: str
+    supplements: list[dict]
+    high_risk: list[dict]
+    high_risk_intro: str
+
+
+class SupplementGuidanceIn(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    goal: SupplementGoal | None = None
+    dietary_preference: DietaryPreference | None = None
+    age_years: float | None = Field(default=None, ge=5, le=110)
+    health_considerations: str | None = Field(default=None, max_length=1000)
+    mobility_considerations: str | None = Field(default=None, max_length=1000)
+    is_pregnant_or_breastfeeding: bool = False
+    has_medical_condition: bool = False
+    takes_medication: bool = False
+    protein_target_g: float | None = Field(default=None, ge=0, le=500)
+    average_protein_intake_g: float | None = Field(default=None, ge=0, le=500)
+    food_budget_inr_per_day: float | None = Field(default=None, ge=0, le=100000)
+
+
+class SupplementGuidanceOut(BaseModel):
+    groups: dict
+    protein_gap_g_per_day: float | None = None
+    performance_suggestions_suppressed: bool
+    warnings: list[dict]
+    food_first: list[dict]
+    may_be_worth_discussing: list[dict]
+    usually_unnecessary: list[dict]
+    avoid_or_seek_professional_advice: list[dict]
+    disclaimer: str
+    note: str
+
+
+class SupplementLogEntryIn(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    id: Annotated[str, Field(min_length=1, max_length=80)]
+    supplement_id: str | None = Field(default=None, max_length=80)
+    name: Annotated[str, Field(min_length=1, max_length=160)]
+    dose_amount: float | None = Field(default=None, ge=0, le=100000)
+    dose_unit: str | None = Field(default=None, max_length=20)
+    dose_text: str | None = Field(default=None, max_length=160)
+    timing: str | None = Field(default=None, max_length=120)
+    frequency: str | None = Field(default=None, max_length=120)
+    start_date: date | None = None
+    notes: str | None = Field(default=None, max_length=1000)
+    perceived_effects: str | None = Field(default=None, max_length=1000)
+    side_effects: str | None = Field(default=None, max_length=1000)
+    discussed_with_professional: bool = False
+    active: bool = True
+    taken_dates: list[date] = Field(default_factory=list, max_length=366)
+
+
+class SupplementSafetyCheckIn(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    entries: list[SupplementLogEntryIn] = Field(default_factory=list, max_length=200)
+    goal: SupplementGoal | None = None
+    dietary_preference: DietaryPreference | None = None
+    age_years: float | None = Field(default=None, ge=5, le=110)
+    health_considerations: str | None = Field(default=None, max_length=1000)
+    mobility_considerations: str | None = Field(default=None, max_length=1000)
+    is_pregnant_or_breastfeeding: bool = False
+    has_medical_condition: bool = False
+    takes_medication: bool = False
+
+
+class SupplementSafetyCheckOut(BaseModel):
+    entry_count: int
+    groups: dict
+    flags: list[dict]
+    high_flag_count: int
+    caution_flag_count: int
+    note: str

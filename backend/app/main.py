@@ -30,6 +30,15 @@ from .tracking import (
     session_summary,
     weekly_summary,
 )
+from .supplements import (
+    HIGH_RISK,
+    HIGH_RISK_INTRO,
+    SUPPLEMENT_SAFETY_NOTE,
+    SUPPLEMENT_SOURCE_NOTE,
+    educational_guidance,
+    filter_supplements,
+    safety_check_stack,
+)
 from .progress import (
     PROGRESS_SOURCE_NOTE,
     analyse_progress,
@@ -75,17 +84,22 @@ from .schemas import (
     ProgressComparisonOut,
     ProgressHistoryIn,
     ProgressSeriesOut,
+    SupplementGuidanceIn,
+    SupplementGuidanceOut,
+    SupplementListOut,
+    SupplementSafetyCheckIn,
+    SupplementSafetyCheckOut,
 )
 
 load_dotenv()
 
-VERSION = "0.6.0"
+VERSION = "0.7.0"
 
 app = FastAPI(
     title="FitTrack AI API",
     version=VERSION,
     description=(
-        "Phase 6 API: health, product metadata, fitness-assessment "
+        "Phase 7 API: health, product metadata, fitness-assessment "
         "validation, BMI/BMR/TDEE/calorie/macro targets, Indian food "
         "database, personalised meal plans, substitutions, grocery lists, "
         "exercise library, personalised workout plans, exercise "
@@ -94,7 +108,9 @@ app = FastAPI(
         "strength progression series, weekly summaries and next-session "
         "recommendations over client-supplied history) and stateless "
         "body-progress analysis (rolling averages, weekly/monthly "
-        "comparisons, trend and goal-aware summary). "
+        "comparisons, trend and goal-aware summary) and supplement "
+        "education (evidence library, food-first guidance buckets and "
+        "stack safety flags; educational only, never prescribing). "
         "Authenticated profile persistence is handled by the "
         "frontend through Supabase Auth + Row Level Security."
     ),
@@ -119,14 +135,14 @@ app.add_middleware(
 
 @app.get("/health", response_model=HealthOut, tags=["system"])
 def health() -> HealthOut:
-    return HealthOut(status="ok", service="fittrack-ai-api", version=VERSION, phase=6)
+    return HealthOut(status="ok", service="fittrack-ai-api", version=VERSION, phase=7)
 
 
 @app.get("/api/v1/meta", response_model=MetaOut, tags=["system"])
 def meta() -> MetaOut:
     return MetaOut(
         name="FitTrack AI",
-        phase=6,
+        phase=7,
         implemented=[
             "Supabase Auth integration in the frontend",
             "Local demo mode when Supabase is not configured",
@@ -153,9 +169,12 @@ def meta() -> MetaOut:
             "Rolling 7/28-day weight averages and weekly/monthly comparisons",
             "Goal-aware body-progress summary with strength/nutrition context",
             "Progress-photo metadata with private, local-only image preview",
+            "Supplement education library with evidence levels and food alternatives",
+            "Food-first supplement guidance buckets (never prescribing)",
+            "Supplement stack logging with duplicate/high-risk safety flags",
+            "High-risk product education (steroids, SARMs, dangerous fat burners)",
         ],
         upcoming=[
-            "Supplement centre",
             "AI fitness assistant",
         ],
     )
@@ -564,3 +583,73 @@ def progress_validate_entry(payload: EntryValidationIn) -> EntryValidationOut:
         duplicate_date=duplicate,
         note=PROGRESS_SOURCE_NOTE,
     )
+
+
+# --- Phase 7: supplement education (educational only, never prescribing) ---
+
+@app.get("/api/v1/supplements", response_model=SupplementListOut,
+         tags=["supplements"])
+def list_supplements(
+    query: str | None = Query(default=None, max_length=120),
+    category: str | None = Query(default=None, max_length=60),
+    evidence_level: str | None = Query(
+        default=None, pattern="^(strong|moderate|limited|mixed)$"),
+    dietary_preference: str | None = Query(
+        default=None,
+        pattern="^(vegetarian|eggetarian|non_vegetarian|vegan)$"),
+    cost_tier: str | None = Query(default=None, pattern="^(low|medium|high)$"),
+    max_caution: str | None = Query(default=None, pattern="^(standard|caution)$"),
+) -> SupplementListOut:
+    supplements = filter_supplements(
+        query=query, category=category, evidence_level=evidence_level,
+        dietary_preference=dietary_preference, cost_tier=cost_tier,
+        max_caution=max_caution)
+    return SupplementListOut(
+        count=len(supplements), source_note=SUPPLEMENT_SOURCE_NOTE,
+        safety_note=SUPPLEMENT_SAFETY_NOTE, supplements=supplements,
+        high_risk=HIGH_RISK, high_risk_intro=HIGH_RISK_INTRO)
+
+
+@app.post("/api/v1/supplements/guidance",
+          response_model=SupplementGuidanceOut, tags=["supplements"])
+def supplement_guidance(payload: SupplementGuidanceIn) -> SupplementGuidanceOut:
+    """Food-first educational buckets; never a personal prescription."""
+    result = educational_guidance(
+        goal=payload.goal.value if payload.goal else None,
+        dietary_preference=(payload.dietary_preference.value
+                            if payload.dietary_preference else None),
+        age_years=payload.age_years,
+        health_considerations=payload.health_considerations,
+        mobility_considerations=payload.mobility_considerations,
+        is_pregnant_or_breastfeeding=payload.is_pregnant_or_breastfeeding,
+        has_medical_condition=payload.has_medical_condition,
+        takes_medication=payload.takes_medication,
+        protein_target_g=payload.protein_target_g,
+        average_protein_intake_g=payload.average_protein_intake_g,
+        food_budget_inr_per_day=payload.food_budget_inr_per_day,
+    )
+    return SupplementGuidanceOut(**result)
+
+
+@app.post("/api/v1/supplements/safety-check",
+          response_model=SupplementSafetyCheckOut, tags=["supplements"])
+def supplement_safety_check(
+        payload: SupplementSafetyCheckIn) -> SupplementSafetyCheckOut:
+    """Flag duplicate/high-risk/caution items in a logged stack.
+
+    Flags prompt a clinician/pharmacist check; they do not diagnose
+    interactions.
+    """
+    result = safety_check_stack(
+        [entry.model_dump(mode="json") for entry in payload.entries],
+        goal=payload.goal.value if payload.goal else None,
+        dietary_preference=(payload.dietary_preference.value
+                            if payload.dietary_preference else None),
+        age_years=payload.age_years,
+        health_considerations=payload.health_considerations,
+        mobility_considerations=payload.mobility_considerations,
+        is_pregnant_or_breastfeeding=payload.is_pregnant_or_breastfeeding,
+        has_medical_condition=payload.has_medical_condition,
+        takes_medication=payload.takes_medication,
+    )
+    return SupplementSafetyCheckOut(**result)
