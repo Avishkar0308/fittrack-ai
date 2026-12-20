@@ -1,4 +1,4 @@
-# FitTrack AI API — Phase 4
+# FitTrack AI API — Phase 5
 
 Base URL locally: `http://localhost:8000`
 
@@ -12,7 +12,7 @@ Returns service status, version and implemented phase.
 
 ### `GET /api/v1/meta`
 
-Returns implemented Phase 1–4 capabilities and explicitly lists later-phase modules as upcoming.
+Returns implemented Phase 1–5 capabilities and explicitly lists later-phase modules as upcoming.
 
 ### `POST /api/v1/assessment/validate`
 
@@ -243,8 +243,9 @@ Unknown `exercise_id` returns HTTP `404`.
 
 ### `POST /api/v1/workouts/progression`
 
-Progressive-overload guidance from perceived difficulty and recovery
-(Phase 5 history tracking is not built yet). Pain always stops progression.
+Progressive-overload guidance from perceived difficulty and recovery.
+Pain always stops progression. For history-driven suggestions see
+`POST /api/v1/tracking/next-session` below.
 
 ```json
 {
@@ -263,3 +264,51 @@ Actions: `stop_and_seek_guidance`, `deload`,
 `consider_small_load_increase`, `consider_rep_or_variation_progression`,
 `add_reps`, `maintain`. Load changes are suggestions only, never automatic.
 Unknown `exercise_id` returns HTTP `404`; out-of-range values return `422`.
+
+### Phase 5 tracking endpoints (stateless analysis)
+
+Persistence lives in the frontend (localStorage demo mode) or Supabase
+(`workout_sessions`, `exercise_sets`, `personal_records`) under Row Level
+Security. These endpoints store nothing; the client supplies session
+history and receives computed analysis. Canonical units: kg, km, seconds.
+A session payload is `{id, title, started_at (ISO-8601), duration_minutes,
+notes, pain, recovery_score, energy_score, sleep_score, exercises:
+[{exercise_id, exercise_name, sets: [{weight_kg, reps, duration_seconds,
+distance_km, rpe, completed, is_warmup, notes}]}]}`. Invalid payloads
+(empty set, unparseable date, out-of-range values) return HTTP `422`.
+
+### `POST /api/v1/tracking/sessions/analyse`
+
+Body: `{session, history}`. Validates the session, returns its summary
+(working sets, reps, volume) plus `new_prs` it would set against history
+and `baselines` for first-ever exercise logs. Ties are not PRs.
+
+### `POST /api/v1/tracking/personal-records`
+
+Body: `{sessions}`. Recomputes all PRs from scratch (completed,
+non-warm-up sets only): max weight, max reps at max weight, max reps,
+estimated 1RM (Epley, 1–12 reps), best set/session volume, longest
+duration/distance. Editing or deleting history therefore never leaves
+stale PRs.
+
+### `POST /api/v1/tracking/exercise-series`
+
+Body: `{exercise_key, sessions}` where `exercise_key` is the library
+exercise id or the lower-cased custom name. Returns per-session points:
+best weight, best reps, best estimated 1RM, volume, working sets, total
+reps, longest duration/distance.
+
+### `POST /api/v1/tracking/weekly-summary`
+
+Body: `{sessions, planned_days_per_week, weeks, reference_date}`. Returns
+Monday-start weekly buckets (sessions, volume, duration, working sets,
+reps, muscle-group volume split evenly across primary muscles, adherence
+vs planned days), current/longest weekly streaks and 4-week consistency.
+
+### `POST /api/v1/tracking/next-session`
+
+Body: `{exercise_key, sessions, target_reps, target_sets, recovery_score,
+pain}`. Derives the suggestion from the last logged performance of the
+exercise using the Phase 4 progression rules. Pain stops progression;
+`requires_confirmation` is always `true` — loads never increase
+automatically. No history returns `action: "no_history"`.

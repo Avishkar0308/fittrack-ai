@@ -586,3 +586,147 @@ class ProgressionOut(BaseModel):
     rep_guidance: str
     rationale: str
     warnings: list[str]
+
+
+# --- Phase 5: workout tracking ---
+
+class TrackedSetIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: str | None = Field(default=None, max_length=80)
+    weight_kg: float | None = Field(default=None, ge=0, le=1000)
+    reps: int | None = Field(default=None, ge=0, le=1000)
+    duration_seconds: int | None = Field(default=None, ge=0, le=86400)
+    distance_km: float | None = Field(default=None, ge=0, le=1000)
+    rpe: float | None = Field(default=None, ge=1, le=10)
+    completed: bool = True
+    is_warmup: bool = False
+    notes: str | None = Field(default=None, max_length=500)
+
+    @model_validator(mode="after")
+    def needs_a_measure(self) -> "TrackedSetIn":
+        if not any([self.weight_kg, self.reps, self.duration_seconds, self.distance_km]):
+            raise ValueError("A set needs weight/reps, duration, or distance.")
+        return self
+
+
+class TrackedExerciseIn(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    exercise_id: str | None = Field(default=None, max_length=120)
+    exercise_name: Annotated[str, Field(min_length=1, max_length=160)]
+    sets: list[TrackedSetIn] = Field(min_length=1, max_length=30)
+
+
+class TrackedSessionIn(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    id: Annotated[str, Field(min_length=1, max_length=80)]
+    title: Annotated[str, Field(min_length=1, max_length=160)]
+    started_at: str = Field(min_length=10, max_length=40)
+    duration_minutes: int | None = Field(default=None, ge=0, le=1440)
+    notes: str | None = Field(default=None, max_length=2000)
+    pain: bool = False
+    pain_severity: int | None = Field(default=None, ge=0, le=10)
+    recovery_score: int | None = Field(default=None, ge=1, le=10)
+    energy_score: int | None = Field(default=None, ge=1, le=10)
+    sleep_score: int | None = Field(default=None, ge=1, le=10)
+    planned_day: str | None = Field(default=None, max_length=40)
+    exercises: list[TrackedExerciseIn] = Field(min_length=1, max_length=40)
+
+    @field_validator("started_at")
+    @classmethod
+    def parseable_datetime(cls, value: str) -> str:
+        from datetime import datetime
+
+        try:
+            datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except ValueError as exc:
+            raise ValueError("started_at must be an ISO-8601 datetime.") from exc
+        return value
+
+
+class TrackingHistoryIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    sessions: list[TrackedSessionIn] = Field(default_factory=list, max_length=1000)
+
+
+class SessionAnalysisIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    session: TrackedSessionIn
+    history: list[TrackedSessionIn] = Field(default_factory=list, max_length=1000)
+
+
+class SessionAnalysisOut(BaseModel):
+    valid: bool
+    summary: dict
+    new_prs: list[dict]
+    baselines: list[dict]
+    is_first_log: bool
+    note: str
+
+
+class PersonalRecordsOut(BaseModel):
+    exercises: list[dict]
+    note: str
+
+
+class ExerciseSeriesIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    exercise_key: Annotated[str, Field(min_length=1, max_length=160)]
+    sessions: list[TrackedSessionIn] = Field(default_factory=list, max_length=1000)
+
+
+class ExerciseSeriesOut(BaseModel):
+    exercise_key: str
+    exercise_name: str | None = None
+    points: list[dict]
+    note: str
+
+
+class WeeklySummaryIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    sessions: list[TrackedSessionIn] = Field(default_factory=list, max_length=1000)
+    planned_days_per_week: int | None = Field(default=None, ge=1, le=7)
+    weeks: int = Field(default=8, ge=1, le=52)
+    reference_date: date | None = None
+
+
+class WeeklySummaryOut(BaseModel):
+    weeks: list[dict]
+    planned_days_per_week: int | None = None
+    current_week_streak: int
+    longest_week_streak: int
+    consistency_last_4_weeks_percent: int | None = None
+    total_sessions: int
+    note: str
+
+
+class NextSessionIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    exercise_key: Annotated[str, Field(min_length=1, max_length=160)]
+    sessions: list[TrackedSessionIn] = Field(default_factory=list, max_length=1000)
+    target_reps: int | None = Field(default=None, ge=1, le=200)
+    target_sets: int | None = Field(default=None, ge=1, le=20)
+    recovery_score: int | None = Field(default=None, ge=1, le=10)
+    pain: bool = False
+
+
+class NextSessionOut(BaseModel):
+    exercise_key: str
+    exercise_name: str | None = None
+    action: str
+    load_change_percent: float | None = None
+    suggested_load_kg: float | None = None
+    suggested_sets: int | None = None
+    suggested_reps: int | None = None
+    rep_guidance: str | None = None
+    rationale: str
+    warnings: list[str] = Field(default_factory=list)
+    based_on: dict | None = None
+    requires_confirmation: bool = True

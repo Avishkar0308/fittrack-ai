@@ -21,6 +21,15 @@ from .workouts import (
     generate_workout_plan,
     progression_recommendation,
 )
+from .tracking import (
+    TRACKING_SOURCE_NOTE,
+    compute_prs,
+    detect_new_prs,
+    exercise_series,
+    next_session_recommendation,
+    session_summary,
+    weekly_summary,
+)
 from .schemas import (
     AssessmentIn,
     AssessmentValidationOut,
@@ -42,21 +51,34 @@ from .schemas import (
     ProgressionOut,
     WorkoutPlanIn,
     WorkoutPlanOut,
+    ExerciseSeriesIn,
+    ExerciseSeriesOut,
+    NextSessionIn,
+    NextSessionOut,
+    PersonalRecordsOut,
+    SessionAnalysisIn,
+    SessionAnalysisOut,
+    TrackingHistoryIn,
+    WeeklySummaryIn,
+    WeeklySummaryOut,
 )
 
 load_dotenv()
 
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 
 app = FastAPI(
     title="FitTrack AI API",
     version=VERSION,
     description=(
-        "Phase 4 API: health, product metadata, fitness-assessment "
+        "Phase 5 API: health, product metadata, fitness-assessment "
         "validation, BMI/BMR/TDEE/calorie/macro targets, Indian food "
         "database, personalised meal plans, substitutions, grocery lists, "
         "exercise library, personalised workout plans, exercise "
-        "substitutions and progressive-overload guidance. "
+        "substitutions, progressive-overload guidance and stateless "
+        "workout-tracking analysis (session validation, personal records, "
+        "strength progression series, weekly summaries and next-session "
+        "recommendations over client-supplied history). "
         "Authenticated profile persistence is handled by the "
         "frontend through Supabase Auth + Row Level Security."
     ),
@@ -81,14 +103,14 @@ app.add_middleware(
 
 @app.get("/health", response_model=HealthOut, tags=["system"])
 def health() -> HealthOut:
-    return HealthOut(status="ok", service="fittrack-ai-api", version=VERSION, phase=4)
+    return HealthOut(status="ok", service="fittrack-ai-api", version=VERSION, phase=5)
 
 
 @app.get("/api/v1/meta", response_model=MetaOut, tags=["system"])
 def meta() -> MetaOut:
     return MetaOut(
         name="FitTrack AI",
-        phase=4,
+        phase=5,
         implemented=[
             "Supabase Auth integration in the frontend",
             "Local demo mode when Supabase is not configured",
@@ -107,9 +129,12 @@ def meta() -> MetaOut:
             "Exercise substitutions respecting equipment and cautions",
             "Progressive-overload guidance from RPE, reps, recovery and pain",
             "Workout plan saving in the frontend (local + Supabase best-effort)",
+            "Workout session logging with sets, reps, load, RPE, pain and readiness",
+            "Personal records recomputed from history (no stale PRs)",
+            "Strength progression charts, weekly volume and consistency analytics",
+            "Next-session recommendations from logged history (confirmation required)",
         ],
         upcoming=[
-            "Workout tracking and PR tracking",
             "Body-progress analytics",
             "Supplement centre",
             "AI fitness assistant",
@@ -382,3 +407,86 @@ def progression(payload: ProgressionIn) -> ProgressionOut:
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     return ProgressionOut(**result)
+
+
+# --- Phase 5: workout tracking (stateless analysis over supplied history) ---
+
+def _session_dicts(sessions) -> list[dict]:
+    return [session.model_dump() for session in sessions]
+
+
+@app.post(
+    "/api/v1/tracking/sessions/analyse",
+    response_model=SessionAnalysisOut,
+    tags=["tracking"],
+)
+def analyse_session(payload: SessionAnalysisIn) -> SessionAnalysisOut:
+    """Validate a session and report PRs it would set against history."""
+    candidate = payload.session.model_dump()
+    history = [s for s in _session_dicts(payload.history) if s["id"] != candidate["id"]]
+    result = detect_new_prs(history, candidate)
+    return SessionAnalysisOut(
+        valid=True,
+        summary=session_summary(candidate),
+        new_prs=result["new_prs"],
+        baselines=result["baselines"],
+        is_first_log=result["is_first_log"],
+        note=TRACKING_SOURCE_NOTE,
+    )
+
+
+@app.post(
+    "/api/v1/tracking/personal-records",
+    response_model=PersonalRecordsOut,
+    tags=["tracking"],
+)
+def personal_records(payload: TrackingHistoryIn) -> PersonalRecordsOut:
+    return PersonalRecordsOut(
+        exercises=compute_prs(_session_dicts(payload.sessions)),
+        note=TRACKING_SOURCE_NOTE,
+    )
+
+
+@app.post(
+    "/api/v1/tracking/exercise-series",
+    response_model=ExerciseSeriesOut,
+    tags=["tracking"],
+)
+def tracking_exercise_series(payload: ExerciseSeriesIn) -> ExerciseSeriesOut:
+    result = exercise_series(_session_dicts(payload.sessions), payload.exercise_key)
+    return ExerciseSeriesOut(**result, note=TRACKING_SOURCE_NOTE)
+
+
+@app.post(
+    "/api/v1/tracking/weekly-summary",
+    response_model=WeeklySummaryOut,
+    tags=["tracking"],
+)
+def tracking_weekly_summary(payload: WeeklySummaryIn) -> WeeklySummaryOut:
+    result = weekly_summary(
+        _session_dicts(payload.sessions),
+        planned_days_per_week=payload.planned_days_per_week,
+        weeks=payload.weeks,
+        reference_date=payload.reference_date,
+    )
+    return WeeklySummaryOut(**result)
+
+
+@app.post(
+    "/api/v1/tracking/next-session",
+    response_model=NextSessionOut,
+    tags=["tracking"],
+)
+def tracking_next_session(payload: NextSessionIn) -> NextSessionOut:
+    try:
+        result = next_session_recommendation(
+            _session_dicts(payload.sessions),
+            payload.exercise_key,
+            target_reps=payload.target_reps,
+            target_sets=payload.target_sets,
+            recovery_score=payload.recovery_score,
+            pain=payload.pain,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return NextSessionOut(**result)

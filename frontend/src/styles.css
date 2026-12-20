@@ -628,3 +628,29 @@ button.week-day { cursor: pointer; }
   .planned-exercise-heading { flex-direction: column; }
   .planned-exercise-heading .secondary-button { width: 100%; }
 }
+
+/* Phase 5 tracking */
+.button-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+.button-row input { flex: 1 1 14rem; }
+.pr-celebration { display: flex; gap: 0.8rem; align-items: flex-start; }
+.pr-celebration ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
+.tracking-form { display: grid; gap: 1.1rem; margin-bottom: 1rem; }
+.track-exercise { border: 1px solid var(--border); border-radius: 0.9rem; padding: 1rem; display: grid; gap: 0.8rem; }
+.track-exercise legend { font-weight: 850; padding: 0 0.4rem; }
+.table-scroll { overflow-x: auto; }
+.track-table { border-collapse: collapse; width: 100%; min-width: 34rem; }
+.track-table th, .track-table td { padding: 0.45rem 0.5rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.track-table input[type="number"] { width: 6.2rem; }
+.pr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+.pr-card { border: 1px solid var(--border); border-radius: 0.9rem; padding: 1rem; }
+.pr-card h3 { margin-bottom: 0.2rem; }
+.pr-card ul { list-style: none; padding: 0; margin: 0.8rem 0 0; display: grid; gap: 0.55rem; }
+.pr-card li { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 0.8rem; }
+.pr-card li small { grid-column: 1 / -1; color: var(--muted); }
+.chart-box { width: 100%; margin: 1rem 0; }
+.recommendation { border-top: 1px solid var(--border); margin-top: 1.2rem; padding-top: 1rem; display: grid; gap: 0.5rem; justify-items: start; }
+.muscle-list { list-style: none; padding: 0; display: grid; gap: 0.45rem; max-width: 28rem; }
+.muscle-list li { display: flex; justify-content: space-between; gap: 1rem; }
+.history-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.9rem; }
+.history-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem; border-bottom: 1px solid var(--border); padding-bottom: 0.9rem; }
+.history-list small { display: block; color: var(--muted); margin-top: 0.2rem; }
