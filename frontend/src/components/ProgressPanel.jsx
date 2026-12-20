@@ -107,7 +107,7 @@ export default function ProgressPanel({ profile, mode, user, onCompleteAssessmen
   // --- Supabase best-effort sync (local copy is always kept) ---
   async function syncEntry(entry, deletedId = null) {
     if (!isSupabaseConfigured || !supabase || !user?.id) {
-      setSyncNote('Saved on this device (demo/local mode).');
+      setSyncNote('Saved on this device.');
       return;
     }
     try {
@@ -130,10 +130,9 @@ export default function ProgressPanel({ profile, mode, user, onCompleteAssessmen
         }, { onConflict: 'user_id,client_id' });
         if (upsertError) throw upsertError;
       }
-      setSyncNote('Saved locally and synced to Supabase body_measurements.');
+      setSyncNote('Measurements saved to your account.');
     } catch {
-      setSyncNote('Saved on this device. Supabase sync did not complete (the Phase 6 '
-        + 'migration may not be applied yet); your local log is still available.');
+      setSyncNote('Saved on this device. Cloud sync did not complete; your log is still available here.');
     }
   }
 
@@ -299,7 +298,7 @@ export default function ProgressPanel({ profile, mode, user, onCompleteAssessmen
     <section>
       <div className="section-heading">
         <div>
-          <p className="eyebrow"><HeartPulse aria-hidden="true" /> Phase 6 body progress</p>
+          <p className="eyebrow"><HeartPulse aria-hidden="true" /> Body progress</p>
           <h1>Progress beyond the scale</h1>
           <p>
             Weekly weigh-ins, measurements and rolling averages — interpreted with your
@@ -722,11 +721,10 @@ export default function ProgressPanel({ profile, mode, user, onCompleteAssessmen
         <h2><Camera aria-hidden="true" /> Progress photos (private)</h2>
         <p className="muted">
           Photo records (date, pose, notes) are saved
-          {isSupabaseConfigured ? ' locally and synced as metadata to Supabase' : ' only in this browser'}.
+          {isSupabaseConfigured ? ' to your account' : ' only on this device'}.
           Images are <strong>never uploaded or stored</strong> in this version: attaching a
           photo shows a preview for this session only, and it disappears on refresh.
-          Keep originals in your own gallery. The private Supabase Storage design is
-          documented in docs/PROGRESS.md.
+          Keep originals in your own gallery — they stay private to you.
         </p>
         <form onSubmit={addPhoto}>
           <div className="form-grid">

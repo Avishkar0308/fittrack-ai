@@ -10,6 +10,8 @@ import {
   ChevronRight,
   ClipboardList,
   Dumbbell,
+  Eye,
+  EyeOff,
   Flame,
   HeartPulse,
   Home,
@@ -20,14 +22,12 @@ import {
   Salad,
   Scale,
   Settings,
-  ShieldCheck,
   Sparkles,
   Sun,
   Target,
   UserRound,
 } from 'lucide-react';
 import { isSupabaseConfigured, supabase } from './lib/supabase.js';
-import { fetchApiHealth, isApiConfigured } from './lib/api.js';
 import { calculateFitnessTargets } from './lib/calculations.js';
 import { collectLocalExport, deleteAllLocalData } from './lib/privacy.js';
 // Phase 9: every panel is lazy so the initial bundle stays small.
@@ -78,10 +78,6 @@ const equipmentOptions = [
   'Yoga mat',
   'Stationary cycle',
   'Full gym access',
-];
-
-const upcomingModules = [
-  { icon: Sparkles, title: 'Production deployment', phase: 'Phase 10', text: 'GitHub, Vercel, Render and Supabase production setup.' },
 ];
 
 function readJson(key, fallback) {
@@ -279,7 +275,7 @@ function TargetsPanel({ profile, mode, onCompleteAssessment }) {
     <article className="card targets-card" aria-labelledby="targets-heading">
       <div className="targets-heading">
         <div>
-          <p className="eyebrow"><Calculator aria-hidden="true" /> Phase 8 AI assistant</p>
+          <p className="eyebrow"><Calculator aria-hidden="true" /> Daily targets</p>
           <h2 id="targets-heading">Your daily targets</h2>
           <p>
             Estimated from your saved assessment. Your calorie target is {adjustmentText}.
@@ -384,12 +380,189 @@ function TargetsPanel({ profile, mode, onCompleteAssessment }) {
   );
 }
 
+
+const goalPreviews = [
+  {
+    id: 'lose_fat', icon: Flame, label: 'Lose fat', tagline: 'Steady, sustainable fat loss',
+    calories: '1,850 kcal', protein: '150 g protein', ring: 72,
+    split: '4 days · Upper / Lower + walks',
+    meal: 'Moong dal chilla + curd, grilled paneer bowl, soup + sabzi dinner',
+    bars: [['Protein', 86], ['Steps & cardio', 74], ['Sleep', 65]],
+  },
+  {
+    id: 'build_muscle', icon: Dumbbell, label: 'Build muscle', tagline: 'Progressive training + enough fuel',
+    calories: '2,750 kcal', protein: '165 g protein', ring: 84,
+    split: '5 days · Push / Pull / Legs + Upper',
+    meal: 'Eggs or paneer bhurji, rice + rajma + chicken/soy, banana shake',
+    bars: [['Protein', 92], ['Training volume', 88], ['Recovery', 70]],
+  },
+  {
+    id: 'stay_fit', icon: HeartPulse, label: 'Stay fit & strong', tagline: 'Energy, mobility and consistency',
+    calories: '2,200 kcal', protein: '120 g protein', ring: 66,
+    split: '3 days · Full body + mobility',
+    meal: 'Poha + sprouts, dal-rice-sabzi thali, light khichdi dinner',
+    bars: [['Consistency', 80], ['Mobility', 76], ['Protein', 68]],
+  },
+];
+
+const landingFeatures = [
+  { icon: Salad, title: 'Indian meal plans that fit your budget',
+    text: 'Breakfast, lunch, snacks and dinner from 57 Indian foods — veg, egg or non-veg, with swaps, a food log and a grocery list.' },
+  { icon: Dumbbell, title: 'Workouts for gym, home or no equipment',
+    text: '106 exercises with form cues and alternatives. Your week adapts to your goal, schedule, equipment and experience.' },
+  { icon: Scale, title: 'Progress beyond the scale',
+    text: 'Weekly weigh-ins, waist and measurements, rolling averages and PRs — so one heavy dinner never ruins your graph.' },
+  { icon: BrainCircuit, title: 'A coach that reads your data',
+    text: 'Weekly wins, watch-outs and three clear next actions from your logged food, training and recovery. Missing data is called out, never guessed.' },
+];
+
+function AnimatedCounter({ value, label: counterLabel }) {
+  const [shown, setShown] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setShown(value);
+      return undefined;
+    }
+    let frame;
+    const start = performance.now();
+    const tick = (now) => {
+      const progress = Math.min(1, (now - start) / 1100);
+      setShown(Math.round(value * (1 - (1 - progress) ** 3)));
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [value]);
+  return (
+    <div className="counter">
+      <strong>{shown}</strong>
+      <span>{counterLabel}</span>
+    </div>
+  );
+}
+
+function GoalPreview() {
+  const [goalId, setGoalId] = useState('lose_fat');
+  const goal = goalPreviews.find((entry) => entry.id === goalId) || goalPreviews[0];
+  const circumference = 2 * Math.PI * 34;
+  return (
+    <div className="goal-preview">
+      <p className="goal-preview-label" id="goal-picker-label">Tap your goal — see your starting point</p>
+      <div className="goal-picker" role="group" aria-labelledby="goal-picker-label">
+        {goalPreviews.map(({ id, icon: Icon, label: goalLabel }) => (
+          <button
+            key={id}
+            type="button"
+            className={goalId === id ? 'goal-chip active' : 'goal-chip'}
+            aria-pressed={goalId === id}
+            onClick={() => setGoalId(id)}
+          >
+            <Icon aria-hidden="true" /> {goalLabel}
+          </button>
+        ))}
+      </div>
+      <article className="preview-card" aria-live="polite">
+        <div className="preview-ring" aria-hidden="true">
+          <svg viewBox="0 0 84 84" width="84" height="84">
+            <circle className="ring-track" cx="42" cy="42" r="34" />
+            <circle
+              className="ring-value" cx="42" cy="42" r="34"
+              strokeDasharray={circumference}
+              strokeDashoffset={circumference * (1 - goal.ring / 100)}
+            />
+          </svg>
+          <span>{goal.ring}%</span>
+        </div>
+        <div className="preview-body">
+          <h2>{goal.label}</h2>
+          <p className="preview-tagline">{goal.tagline}</p>
+          <p className="preview-targets"><strong>{goal.calories}</strong> · {goal.protein} a day</p>
+          <p><Dumbbell aria-hidden="true" /> {goal.split}</p>
+          <p><Salad aria-hidden="true" /> {goal.meal}</p>
+          <div className="preview-bars">
+            {goal.bars.map(([barLabel, pct]) => (
+              <div className="preview-bar" key={barLabel}>
+                <span>{barLabel}</span>
+                <div className="progress" aria-hidden="true">
+                  <span style={{ width: `${pct}%` }} />
+                </div>
+              </div>
+            ))}
+          </div>
+          <small>Sample starting point — your real targets come from your assessment.</small>
+        </div>
+      </article>
+    </div>
+  );
+}
+
+function FeatureCards() {
+  const [open, setOpen] = useState(0);
+  return (
+    <section className="feature-section" aria-labelledby="features-heading">
+      <h2 id="features-heading">Everything in one place</h2>
+      <div className="counter-row">
+        <AnimatedCounter value={57} label="Indian foods" />
+        <AnimatedCounter value={106} label="exercises" />
+        <AnimatedCounter value={20} label="supplements explained" />
+      </div>
+      <div className="feature-grid">
+        {landingFeatures.map(({ icon: Icon, title, text }, index) => (
+          <article className={open === index ? 'card feature-card open' : 'card feature-card'} key={title}>
+            <button
+              type="button"
+              className="feature-toggle"
+              aria-expanded={open === index}
+              onClick={() => setOpen(open === index ? -1 : index)}
+            >
+              <Icon aria-hidden="true" />
+              <span>{title}</span>
+              <ChevronRight aria-hidden="true" className="feature-chevron" />
+            </button>
+            {open === index ? <p>{text}</p> : null}
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function friendlyAuthError(authError, mode) {
+  const message = (authError?.message || '').toLowerCase();
+  if (message.includes('invalid login credentials')) {
+    return 'That email and password don’t match. Check both and try again — or create an account if you’re new here.';
+  }
+  if (message.includes('email not confirmed')) {
+    return 'Your email isn’t confirmed yet. Tap “Resend confirmation email” below, open the link we send, then sign in.';
+  }
+  if (message.includes('already registered') || message.includes('already exists')) {
+    return 'An account with this email already exists — switch to Sign in above.';
+  }
+  if (message.includes('password') && (message.includes('weak') || message.includes('at least') || message.includes('characters'))) {
+    return 'That password is too weak. Use at least 8 characters, ideally with numbers or symbols.';
+  }
+  if (message.includes('invalid email') || message.includes('unable to validate email')) {
+    return 'That email address doesn’t look right. Please check it and try again.';
+  }
+  if (message.includes('rate limit') || message.includes('too many')) {
+    return 'Too many attempts for now. Wait a minute and try again.';
+  }
+  if (message.includes('fetch') || message.includes('network')) {
+    return 'Connection problem — check your internet and try again.';
+  }
+  return mode === 'register'
+    ? 'We couldn’t create your account. Please check your details and try again.'
+    : 'We couldn’t sign you in. Please check your details and try again.';
+}
+
 export default function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem('fittrack-theme') || 'light');
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
   const [view, setView] = useState('dashboard');
-  const [authMode, setAuthMode] = useState('login');
+  const [authMode, setAuthMode] = useState('register');
+  const [showPassword, setShowPassword] = useState(false);
+  const [needsConfirmation, setNeedsConfirmation] = useState(false);
   const [authForm, setAuthForm] = useState({ name: '', email: '', password: '' });
   const [assessment, setAssessment] = useState({ ...emptyProfile });
   const [step, setStep] = useState(0);
@@ -397,24 +570,11 @@ export default function App() {
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
-  const [apiStatus, setApiStatus] = useState('');
 
   const mode = profile?.experience_mode || assessment.experience_mode || 'beginner';
   const score = useMemo(() => completeness(profile), [profile]);
   const needsAssessment = Boolean(user && !profile?.onboarding_completed_at);
 
-  // Phase 10: show backend reachability only when VITE_API_BASE_URL is
-  // configured; the app itself works fully without the API.
-  useEffect(() => {
-    if (!isApiConfigured) return undefined;
-    let cancelled = false;
-    fetchApiHealth().then((health) => {
-      if (!cancelled) {
-        setApiStatus(health ? `API v${health.version} online` : 'API unreachable (app still works locally)');
-      }
-    });
-    return () => { cancelled = true; };
-  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -492,10 +652,30 @@ export default function App() {
     }));
   }
 
+  async function resendConfirmation() {
+    const email = authForm.email.trim().toLowerCase();
+    if (!email) {
+      setError('Enter your email above first, then tap resend.');
+      return;
+    }
+    setError('');
+    const { error: resendError } = await supabase.auth.resend({
+      type: 'signup',
+      email,
+      options: { emailRedirectTo: window.location.origin },
+    });
+    if (resendError) {
+      setError(friendlyAuthError(resendError, 'login'));
+    } else {
+      setNotice(`Confirmation email sent to ${email}. Open the link in it, then sign in here.`);
+    }
+  }
+
   async function handleAuth(event) {
     event.preventDefault();
     setError('');
     setNotice('');
+    setNeedsConfirmation(false);
     setSaving(true);
     try {
       const email = authForm.email.trim().toLowerCase();
@@ -510,9 +690,15 @@ export default function App() {
             },
           });
           if (signUpError) throw signUpError;
-          if (!data.session) {
-            setNotice('Account created. Check your email to confirm it, then sign in.');
+          if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
             setAuthMode('login');
+            setNotice('An account with this email already exists — sign in below.');
+          } else if (!data.session) {
+            setNeedsConfirmation(true);
+            setAuthMode('login');
+            setNotice('Account created! Confirm your email using the link we sent, then sign in below.');
+          } else {
+            setNotice('Welcome to FitTrack AI! Let’s set up your plan.');
           }
         } else {
           const { error: signInError } = await supabase.auth.signInWithPassword({
@@ -526,7 +712,7 @@ export default function App() {
         const passwordHash = await hashText(authForm.password);
         if (authMode === 'register') {
           if (users.some((entry) => entry.email === email)) {
-            throw new Error('A local demo account with this email already exists.');
+            throw new Error('An account with this email already exists.');
           }
           const demoUser = {
             id: crypto.randomUUID(),
@@ -546,7 +732,7 @@ export default function App() {
           const demoUser = users.find(
             (entry) => entry.email === email && entry.passwordHash === passwordHash,
           );
-          if (!demoUser) throw new Error('Invalid demo email or password.');
+          if (!demoUser) throw new Error('Invalid login credentials.');
           const session = { id: demoUser.id, name: demoUser.name, email };
           writeJson(DEMO_SESSION_KEY, session);
           const profiles = readJson(DEMO_PROFILES_KEY, {});
@@ -560,7 +746,13 @@ export default function App() {
         }
       }
     } catch (authError) {
-      setError(authError.message || 'Authentication failed.');
+      if ((authError?.message || '').toLowerCase().includes('email not confirmed')) {
+        setNeedsConfirmation(true);
+      }
+      if ((authError?.message || '').toLowerCase().includes('already registered')) {
+        setAuthMode('login');
+      }
+      setError(friendlyAuthError(authError, authMode));
     } finally {
       setSaving(false);
     }
@@ -595,7 +787,7 @@ export default function App() {
     const confirmed = window.confirm(
       'Delete all FitTrack data stored in this browser? This includes demo '
       + 'accounts, profiles, logs and plans on this device and cannot be undone. '
-      + 'Supabase server-side data is not deleted by this action.',
+      + 'Your account data stays private to you and is not deleted by this action.',
     );
     if (!confirmed) return;
     if (isSupabaseConfigured) await supabase.auth.signOut();
@@ -741,38 +933,53 @@ export default function App() {
         </div>
       </header>
 
-      <div className={`mode-banner ${isSupabaseConfigured ? 'connected' : 'demo'}`} role="status">
-        <ShieldCheck aria-hidden="true" />
-        {isSupabaseConfigured
-          ? 'Supabase mode: authentication and profile data use your configured project with Row Level Security.'
-          : 'Local demo mode: Supabase is not configured, so accounts and profiles stay only in this browser.'}
-      </div>
-
       <main id="main-content" className="page">
         {error ? <div className="alert error" role="alert">{error}</div> : null}
         {notice ? <div className="alert success" role="status">{notice}</div> : null}
 
         {!user ? (
+          <>
           <section className="auth-layout">
             <div className="hero-copy">
-              <p className="eyebrow"><Sparkles aria-hidden="true" /> Phase 8 AI assistant</p>
+              <p className="eyebrow"><Sparkles aria-hidden="true" /> Your personal fitness coach</p>
               <h1>Your fitness plan should start with <span>you</span>.</h1>
               <p>
-                Create your profile, complete a guided fitness assessment, and get safe calorie and macro targets with a personalised Indian meal plan, food log and grocery list.
+                Answer a few questions and get safe calorie targets, an Indian meal plan,
+                a workout week and a coach that tracks your progress — built around your body,
+                your food and your budget.
               </p>
+              <GoalPreview />
               <ul className="check-list">
-                <li><CheckCircle2 aria-hidden="true" /> Indian food and budget-aware planning foundation</li>
+                <li><CheckCircle2 aria-hidden="true" /> Indian food, veg or non-veg, budget-aware</li>
                 <li><CheckCircle2 aria-hidden="true" /> Gym, home and older-adult-friendly pathways</li>
-                <li><CheckCircle2 aria-hidden="true" /> Private by design with Supabase Row Level Security</li>
+                <li><CheckCircle2 aria-hidden="true" /> Your data stays private to your account</li>
               </ul>
             </div>
 
-            <form className="card auth-card" onSubmit={handleAuth}>
+            <form className="card auth-card" onSubmit={handleAuth} aria-busy={saving}>
+              <div className="auth-tabs" role="group" aria-label="Create account or sign in">
+                <button
+                  type="button"
+                  className={authMode === 'register' ? 'active' : ''}
+                  aria-pressed={authMode === 'register'}
+                  onClick={() => { setAuthMode('register'); setError(''); }}
+                >
+                  Create account
+                </button>
+                <button
+                  type="button"
+                  className={authMode === 'login' ? 'active' : ''}
+                  aria-pressed={authMode === 'login'}
+                  onClick={() => { setAuthMode('login'); setError(''); }}
+                >
+                  Sign in
+                </button>
+              </div>
               <div className="card-heading">
                 <LockKeyhole aria-hidden="true" />
                 <div>
-                  <h2>{authMode === 'register' ? 'Create account' : 'Welcome back'}</h2>
-                  <p>{authMode === 'register' ? 'Start with your fitness assessment.' : 'Sign in to continue.'}</p>
+                  <h2>{authMode === 'register' ? 'Start your plan — it’s free' : 'Welcome back'}</h2>
+                  <p>{authMode === 'register' ? 'Create your account, then answer a few quick questions.' : 'Sign in to continue where you left off.'}</p>
                 </div>
               </div>
               {authMode === 'register' ? (
@@ -797,28 +1004,45 @@ export default function App() {
                 />
               </Field>
               <Field id="auth-password" labelText="Password" hint="Use at least 8 characters.">
-                <TextInput
-                  id="auth-password"
-                  type="password"
-                  autoComplete={authMode === 'register' ? 'new-password' : 'current-password'}
-                  minLength="8"
-                  required
-                  value={authForm.password}
-                  onChange={(value) => setAuthForm({ ...authForm, password: value })}
-                />
+                <div className="password-wrap">
+                  <TextInput
+                    id="auth-password"
+                    type={showPassword ? 'text' : 'password'}
+                    autoComplete={authMode === 'register' ? 'new-password' : 'current-password'}
+                    minLength="8"
+                    required
+                    value={authForm.password}
+                    onChange={(value) => setAuthForm({ ...authForm, password: value })}
+                  />
+                  <button
+                    type="button"
+                    className="password-toggle"
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    aria-pressed={showPassword}
+                    onClick={() => setShowPassword(!showPassword)}
+                  >
+                    {showPassword ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
+                  </button>
+                </div>
               </Field>
-              <button className="primary-button" type="submit" disabled={saving}>
-                {saving ? 'Please wait…' : authMode === 'register' ? 'Create account' : 'Sign in'}
+              <button className="primary-button auth-submit" type="submit" disabled={saving}>
+                {saving
+                  ? (authMode === 'register' ? 'Creating your account…' : 'Signing you in…')
+                  : authMode === 'register' ? 'Create my free account' : 'Sign in'}
               </button>
-              <button
-                className="text-button"
-                type="button"
-                onClick={() => setAuthMode(authMode === 'register' ? 'login' : 'register')}
-              >
-                {authMode === 'register' ? 'Already have an account? Sign in' : 'New here? Create an account'}
-              </button>
+              {needsConfirmation && isSupabaseConfigured ? (
+                <button className="secondary-button" type="button" onClick={resendConfirmation}>
+                  Resend confirmation email
+                </button>
+              ) : null}
+              <p className="auth-privacy">
+                <LockKeyhole aria-hidden="true" /> Your data stays private to your account.
+                {!isSupabaseConfigured ? ' Preview mode: your account stays on this device.' : ''}
+              </p>
             </form>
           </section>
+          <FeatureCards />
+          </>
         ) : (
           <>
             <nav className="app-nav" aria-label="FitTrack sections">
@@ -859,7 +1083,7 @@ export default function App() {
                     <h1>{profile?.full_name ? `Hello, ${profile.full_name.split(' ')[0]}` : 'Your fitness foundation'}</h1>
                     <p>
                       {needsAssessment
-                        ? 'Complete your assessment so later phases can personalise safely.'
+                        ? 'Complete your assessment so your plan can personalise safely.'
                         : 'Your profile now powers calorie/macro targets, a personalised Indian meal plan, a weekly workout routine, PR tracking, body progress, food-first supplement guidance and a data-grounded AI assistant.'}
                     </p>
                   </div>
@@ -978,12 +1202,6 @@ export default function App() {
                   </article>
                 )}
 
-                <div className="section-heading smaller">
-                  <div>
-                    <p className="eyebrow">Roadmap</p>
-                    <h2>Coming next</h2>
-                  </div>
-                </div>
                 <div className="module-grid">
                   {upcomingModules.map(({ icon: Icon, title, phase, text }) => (
                     <article className="card module-card" key={title}>
@@ -1069,7 +1287,7 @@ export default function App() {
                   <div>
                     <p className="eyebrow">Personal fitness assessment</p>
                     <h1>Tell FitTrack about you</h1>
-                    <p>Required fields personalise later phases. Optional fields can be skipped.</p>
+                    <p>Required fields personalise your plan. Optional fields can be skipped.</p>
                   </div>
                   <span className="step-pill">Step {step + 1} of 4</span>
                 </div>
@@ -1183,7 +1401,7 @@ export default function App() {
                           ]} />
                         </Field>
                       </div>
-                      <p className="muted">These preferences personalise the Phase 3 Indian meal planner, substitutions and grocery list.</p>
+                      <p className="muted">These preferences personalise your Indian meal planner, substitutions and grocery list.</p>
                     </fieldset>
                   ) : null}
 
@@ -1290,11 +1508,10 @@ export default function App() {
                 <article className="card" aria-labelledby="privacy-heading">
                   <h2 id="privacy-heading">Your data on this device</h2>
                   <p className="muted">
-                    Export downloads the FitTrack data stored in this browser as JSON
-                    (demo password hashes are never included). Deleting removes all
-                    FitTrack data from this browser, including demo accounts, and signs
-                    you out here. It does not delete a Supabase account or server-side
-                    rows — see the privacy documentation in the repository.
+                    Export downloads the FitTrack data stored on this device as JSON
+                    (passwords are never included). Deleting removes all FitTrack
+                    data from this device and signs you out here. Your account data
+                    stays private to your account and is not deleted by this action.
                   </p>
                   <div className="form-actions">
                     <button className="secondary-button" type="button" onClick={exportLocalData}>
@@ -1312,7 +1529,7 @@ export default function App() {
       </main>
 
       <footer>
-        <span>FitTrack AI · v1.0.0{apiStatus ? ` · ${apiStatus}` : ''}</span>
+        <span>FitTrack AI · Your data stays private to your account.</span>
         <span>Health information is educational and does not replace medical advice.</span>
       </footer>
     </div>

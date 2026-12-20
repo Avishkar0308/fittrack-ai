@@ -94,7 +94,7 @@ export default function NutritionPanel({ profile, mode, user, onCompleteAssessme
         .order('logged_at', { ascending: true });
       if (cancelled) return;
       if (error) {
-        setSyncNote(`Food log is saved in this browser; Supabase sync could not load (${error.message}).`);
+        setSyncNote('Food log is saved on this device; cloud sync could not load right now.');
         return;
       }
       const remote = (data || []).map((row) => {
@@ -108,7 +108,7 @@ export default function NutritionPanel({ profile, mode, user, onCompleteAssessme
         };
       });
       setLogs((current) => [...current.filter((entry) => entry.logged_date !== logDate), ...remote]);
-      setSyncNote('Food log synced with Supabase meal_logs under Row Level Security.');
+      setSyncNote('Food log saved to your account.');
     }
     loadRemoteLogs();
     return () => { cancelled = true; };
@@ -168,10 +168,10 @@ export default function NutritionPanel({ profile, mode, user, onCompleteAssessme
         calories_kcal: item.calories_kcal, protein_g: item.protein_g,
         carbohydrates_g: item.carbohydrate_g, fat_g: item.fat_g, logged_at: `${logDate}T12:00:00`,
       }).select('id').single();
-      if (error) setSyncNote(`Saved in this browser; Supabase sync failed (${error.message}).`);
+      if (error) setSyncNote('Saved on this device; cloud sync did not complete.');
       else {
         setLogs((current) => current.map((row) => (row.id === entry.id ? { ...row, id: data.id, remote_id: data.id } : row)));
-        setSyncNote('Food log synced with Supabase meal_logs under Row Level Security.');
+        setSyncNote('Food log saved to your account.');
       }
     }
   }
@@ -180,7 +180,7 @@ export default function NutritionPanel({ profile, mode, user, onCompleteAssessme
     setLogs((current) => current.filter((row) => row.id !== entry.id));
     if (isSupabaseConfigured && entry.remote_id) {
       const { error } = await supabase.from('meal_logs').delete().eq('id', entry.remote_id);
-      if (error) setSyncNote(`Removed in this browser; Supabase delete failed (${error.message}).`);
+      if (error) setSyncNote('Removed on this device; cloud sync did not complete.');
     }
   }
 
@@ -213,7 +213,7 @@ export default function NutritionPanel({ profile, mode, user, onCompleteAssessme
     <section className="nutrition-stack" aria-labelledby="nutrition-heading">
       <div className="section-heading">
         <div>
-          <p className="eyebrow"><Salad aria-hidden="true" /> Phase 3 nutrition system</p>
+          <p className="eyebrow"><Salad aria-hidden="true" /> Nutrition</p>
           <h1 id="nutrition-heading">Indian meal planner</h1>
           <p>Personalised for {label(profile.dietary_preference)}
             {allergies.length ? `, avoiding ${allergies.join(', ')}` : ''}
@@ -335,7 +335,7 @@ export default function NutritionPanel({ profile, mode, user, onCompleteAssessme
           </ul>
         ) : <p className="muted">Nothing logged for this date yet.</p>}
         {syncNote ? <p className="muted">{syncNote}</p> : null}
-        {!isSupabaseConfigured ? <p className="muted">Demo mode: plan choices and food logs persist in this browser only.</p> : null}
+        {!isSupabaseConfigured ? <p className="muted">Your plan choices and food logs are saved on this device.</p> : null}
       </article>
 
       {grocery ? (

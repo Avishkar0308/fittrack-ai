@@ -138,7 +138,7 @@ export default function WorkoutPanel({ profile, mode, user, onCompleteAssessment
   async function persistPlan(nextPlan, nextControls) {
     localStorage.setItem(planKey, JSON.stringify({ controls: nextControls, plan: nextPlan }));
     if (!isSupabaseConfigured || !supabase || !user?.id) {
-      setSyncNote('Saved on this device (demo/local mode).');
+      setSyncNote('Saved on this device.');
       return;
     }
     try {
@@ -160,9 +160,9 @@ export default function WorkoutPanel({ profile, mode, user, onCompleteAssessment
         ? await supabase.from('workout_plans').update(row).eq('id', existing[0].id)
         : await supabase.from('workout_plans').insert(row);
       if (error) throw error;
-      setSyncNote('Saved locally and synced to your Supabase workout plan.');
+      setSyncNote('Workout plan saved to your account.');
     } catch {
-      setSyncNote('Saved on this device. Supabase sync did not complete; your local plan is still available.');
+      setSyncNote('Saved on this device. Cloud sync did not complete; your plan is still available here.');
     }
   }
 
@@ -235,7 +235,7 @@ export default function WorkoutPanel({ profile, mode, user, onCompleteAssessment
     <section className="workout-stack">
       <div className="section-heading">
         <div>
-          <p className="eyebrow"><Dumbbell aria-hidden="true" /> Phase 4 workout system</p>
+          <p className="eyebrow"><Dumbbell aria-hidden="true" /> Workouts</p>
           <h1>Your weekly workout plan</h1>
           <p>
             {mode === 'beginner'

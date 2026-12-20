@@ -90,7 +90,7 @@ export default function TrackingPanel({ profile, mode, user, onOpenWorkouts }) {
   // --- Supabase best-effort sync (local copy is always kept) ---
   async function syncToSupabase(nextSessions, changed, deletedId = null) {
     if (!isSupabaseConfigured || !supabase || !user?.id) {
-      setSyncNote('Saved on this device (demo/local mode).');
+      setSyncNote('Saved on this device.');
       return;
     }
     try {
@@ -154,10 +154,9 @@ export default function TrackingPanel({ profile, mode, user, onOpenWorkouts }) {
         const { error: prError } = await supabase.from('personal_records').insert(prRows);
         if (prError) throw prError;
       }
-      setSyncNote('Saved locally and synced to Supabase (sessions, sets and PRs).');
+      setSyncNote('Saved to your account (sessions, sets and PRs).');
     } catch {
-      setSyncNote('Saved on this device. Supabase sync did not complete (the Phase 5 '
-        + 'migration may not be applied yet); your local log is still available.');
+      setSyncNote('Saved on this device. Cloud sync did not complete; your log is still available here.');
     }
   }
 
@@ -327,7 +326,7 @@ export default function TrackingPanel({ profile, mode, user, onOpenWorkouts }) {
     <section>
       <div className="section-heading">
         <div>
-          <p className="eyebrow"><ClipboardList aria-hidden="true" /> Phase 5 workout tracking</p>
+          <p className="eyebrow"><ClipboardList aria-hidden="true" /> Workout tracking</p>
           <h1>Log it. Beat it. Repeat.</h1>
           <p>
             Record sets, reps and load, see personal records recomputed from your real
@@ -402,7 +401,7 @@ export default function TrackingPanel({ profile, mode, user, onOpenWorkouts }) {
         <article className="card guidance-card">
           <h2>No workouts logged yet</h2>
           <p>
-            Start from your Phase 4 plan, log a custom session, or load clearly-labelled
+            Start from your workout plan, log a custom session, or load clearly-labelled
             sample data to preview PRs and charts. Nothing is seeded silently.
           </p>
           <div className="button-row">

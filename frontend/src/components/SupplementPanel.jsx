@@ -118,7 +118,7 @@ export default function SupplementPanel({ profile, mode, user, onCompleteAssessm
   // --- Supabase best-effort sync (local copy is always kept) ---
   async function syncEntry(entry, deletedId = null) {
     if (!isSupabaseConfigured || !supabase || !user?.id) {
-      setSyncNote('Saved on this device (demo/local mode).');
+      setSyncNote('Saved on this device.');
       return;
     }
     try {
@@ -158,10 +158,9 @@ export default function SupplementPanel({ profile, mode, user, onCompleteAssessm
           }, { onConflict: 'user_id,client_id' });
         if (upsertError) throw upsertError;
       }
-      setSyncNote('Saved locally and synced to Supabase supplement_logs.');
+      setSyncNote('Supplement log saved to your account.');
     } catch {
-      setSyncNote('Saved on this device. Supabase sync did not complete '
-        + '(the Phase 7 migration may not be applied yet).');
+      setSyncNote('Saved on this device. Cloud sync did not complete.');
     }
   }
 
@@ -213,7 +212,7 @@ export default function SupplementPanel({ profile, mode, user, onCompleteAssessm
     <section>
       <div className="section-heading">
         <div>
-          <p className="eyebrow">Phase 7 · Supplement education centre</p>
+          <p className="eyebrow">Supplement education centre</p>
           <h1>Food first. Evidence always.</h1>
           <p>
             What supplements can and cannot do, what to eat instead, and what

@@ -81,8 +81,8 @@ export default function AssistantPanel({ profile, mode, user, onNavigate }) {
   const [copyNote, setCopyNote] = useState('');
   const [syncNote, setSyncNote] = useState(
     isSupabaseConfigured
-      ? 'Conversation is saved on this device and synced best-effort to Supabase ai_conversations.'
-      : 'Local demo mode: conversation stays in this browser. The assistant runs locally — no API key, no data leaves your device.');
+      ? 'Conversation is saved to your account. Your data stays private to you.'
+      : 'Conversation stays on this device. The assistant runs here — no data leaves your device.');
 
   async function syncConversation(nextMessages) {
     if (!isSupabaseConfigured || !supabase || !user?.id) return;
@@ -96,9 +96,9 @@ export default function AssistantPanel({ profile, mode, user, onNavigate }) {
         source: 'local',
       }, { onConflict: 'user_id,client_id' });
       if (error) throw error;
-      setSyncNote('Conversation saved locally and synced to Supabase ai_conversations under Row Level Security.');
+      setSyncNote('Conversation saved to your account.');
     } catch {
-      setSyncNote('Conversation saved on this device. Supabase sync did not complete; your local history is still available.');
+      setSyncNote('Conversation saved on this device. Cloud sync did not complete; your history is still available here.');
     }
   }
 
