@@ -1,4 +1,4 @@
-# FitTrack AI API — Phase 7
+# FitTrack AI API — Phase 8
 
 Base URL locally: `http://localhost:8000`
 
@@ -12,7 +12,7 @@ Returns service status, version and implemented phase.
 
 ### `GET /api/v1/meta`
 
-Returns implemented Phase 1–7 capabilities and explicitly lists later-phase modules as upcoming.
+Returns implemented Phase 1–8 capabilities and explicitly lists later-phase modules as upcoming.
 
 ### `POST /api/v1/assessment/validate`
 
@@ -407,3 +407,44 @@ recorded professional discussion, general dose sanity thresholds,
 proprietary blends, logged side effects and urgent-symptom prompts) with
 severity counts. Flags prompt a clinician/pharmacist check; they do not
 diagnose interactions. Invalid payloads return HTTP `422`.
+
+### Phase 8 assistant endpoints (local-first)
+
+The assistant is deterministic and free by default: it analyses only the
+authorised data supplied in the request, distinguishes missing data from
+zero, cites data used and states uncertainty. An optional OpenAI-compatible
+external adapter (including a local Ollama endpoint) can be enabled through
+backend environment variables only; it receives aggregate metrics, never
+raw logs or names, and any failure falls back to the local engine. Safety
+intents (urgent symptoms, pain, eating-disorder signals, high-risk
+products) are always answered locally. See
+[`AI_ASSISTANT.md`](AI_ASSISTANT.md).
+
+### `GET /api/v1/assistant/status`
+
+Returns `local_engine`, whether the optional external adapter is enabled/
+configured, its model name and whether a key is present — never the key
+itself — plus suggested questions.
+
+### `POST /api/v1/assistant/insights`
+
+Body: `{context, mode}` where `context` is `{profile, targets, food_logs,
+workout_plan, workout_sessions, body_entries, supplement_stack,
+reference_date}` (all optional). Returns `insights` (each with severity,
+detail and data basis), the aggregate `analysis`, `data_used`,
+`uncertainty` and `missing_data` checklist items.
+
+### `POST /api/v1/assistant/weekly-report`
+
+Body: `{context, mode}`. Returns the weekly report: summary, wins,
+watch-outs, nutrition/training/body/recovery/supplement sections, three
+prioritised `next_week_actions`, `missing_data`, and a ready-to-copy
+`markdown` rendering.
+
+### `POST /api/v1/assistant/chat`
+
+Body: `{message, context, mode, use_external}`. Returns `intent`,
+`severity`, `answer`, `source` (`local`, `local_safety` or `external`),
+`external_used` (plus `external_fallback_reason` when an external attempt
+failed validation), `data_used`, `uncertainty`, `missing_data` and
+`suggested_questions`. Empty messages and unknown fields return HTTP `422`.

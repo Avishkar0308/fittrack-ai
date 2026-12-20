@@ -33,6 +33,7 @@ import WorkoutPanel from './components/WorkoutPanel.jsx';
 const TrackingPanel = lazy(() => import('./components/TrackingPanel.jsx')); // Recharts loads on demand
 const ProgressPanel = lazy(() => import('./components/ProgressPanel.jsx'));
 const SupplementPanel = lazy(() => import('./components/SupplementPanel.jsx'));
+const AssistantPanel = lazy(() => import('./components/AssistantPanel.jsx'));
 
 const DEMO_USERS_KEY = 'fittrack-demo-users-v1';
 const DEMO_SESSION_KEY = 'fittrack-demo-session-v1';
@@ -77,7 +78,8 @@ const equipmentOptions = [
 ];
 
 const upcomingModules = [
-  { icon: BrainCircuit, title: 'AI fitness assistant', phase: 'Phase 8', text: 'Answers grounded in your authorised fitness history.' },
+  { icon: ShieldCheck, title: 'Quality hardening', phase: 'Phase 9', text: 'Accessibility, privacy, security and calculation testing.' },
+  { icon: Sparkles, title: 'Production deployment', phase: 'Phase 10', text: 'GitHub, Vercel, Render and Supabase production setup.' },
 ];
 
 function readJson(key, fallback) {
@@ -275,7 +277,7 @@ function TargetsPanel({ profile, mode, onCompleteAssessment }) {
     <article className="card targets-card" aria-labelledby="targets-heading">
       <div className="targets-heading">
         <div>
-          <p className="eyebrow"><Calculator aria-hidden="true" /> Phase 6 body progress</p>
+          <p className="eyebrow"><Calculator aria-hidden="true" /> Phase 8 AI assistant</p>
           <h2 id="targets-heading">Your daily targets</h2>
           <p>
             Estimated from your saved assessment. Your calorie target is {adjustmentText}.
@@ -710,7 +712,7 @@ export default function App() {
         {!user ? (
           <section className="auth-layout">
             <div className="hero-copy">
-              <p className="eyebrow"><Sparkles aria-hidden="true" /> Phase 6 body progress</p>
+              <p className="eyebrow"><Sparkles aria-hidden="true" /> Phase 8 AI assistant</p>
               <h1>Your fitness plan should start with <span>you</span>.</h1>
               <p>
                 Create your profile, complete a guided fitness assessment, and get safe calorie and macro targets with a personalised Indian meal plan, food log and grocery list.
@@ -795,6 +797,9 @@ export default function App() {
               <button type="button" className={view === 'supplements' ? 'active' : ''} onClick={() => setView('supplements')}>
                 <Pill aria-hidden="true" /> Supplements
               </button>
+              <button type="button" className={view === 'assistant' ? 'active' : ''} onClick={() => setView('assistant')}>
+                <BrainCircuit aria-hidden="true" /> Assistant
+              </button>
               <button type="button" className={view === 'assessment' ? 'active' : ''} onClick={() => { setAssessment(profile || emptyProfile); setStep(0); setView('assessment'); }}>
                 <ClipboardList aria-hidden="true" /> Assessment
               </button>
@@ -812,7 +817,7 @@ export default function App() {
                     <p>
                       {needsAssessment
                         ? 'Complete your assessment so later phases can personalise safely.'
-                        : 'Your profile now powers calorie/macro targets, a personalised Indian meal plan, a weekly workout routine, PR tracking, body progress and food-first supplement guidance.'}
+                        : 'Your profile now powers calorie/macro targets, a personalised Indian meal plan, a weekly workout routine, PR tracking, body progress, food-first supplement guidance and a data-grounded AI assistant.'}
                     </p>
                   </div>
                   <button className="primary-button compact" type="button" onClick={() => { setAssessment(profile || emptyProfile); setStep(0); setView('assessment'); }}>
@@ -884,6 +889,14 @@ export default function App() {
                   <p>Evidence levels, Indian food alternatives, personalised food-first guidance and a safety-checked log of what you already take — never automatic prescribing.</p>
                   <button className="primary-button compact" type="button" onClick={() => setView('supplements')}>
                     Open supplements
+                  </button>
+                </article>
+
+                <article className="card guidance-card">
+                  <h2>Your weekly AI report is ready</h2>
+                  <p>Wins, watch-outs and three prioritised actions from your logged food, training, measurements and recovery — with missing data called out, never guessed.</p>
+                  <button className="primary-button compact" type="button" onClick={() => setView('assistant')}>
+                    Open assistant
                   </button>
                 </article>
 
@@ -988,6 +1001,17 @@ export default function App() {
                 mode={mode}
                 user={user}
                 onCompleteAssessment={() => { setAssessment(profile || emptyProfile); setStep(0); setView('assessment'); }}
+              />
+              </Suspense>
+            ) : null}
+
+            {view === 'assistant' ? (
+              <Suspense fallback={<p className="muted">Loading assistant…</p>}>
+              <AssistantPanel
+                profile={profile}
+                mode={mode}
+                user={user}
+                onNavigate={setView}
               />
               </Suspense>
             ) : null}
@@ -1223,7 +1247,7 @@ export default function App() {
       </main>
 
       <footer>
-        <span>FitTrack AI · Phase 6</span>
+        <span>FitTrack AI · Phase 8</span>
         <span>Health information is educational and does not replace medical advice.</span>
       </footer>
     </div>

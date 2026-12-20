@@ -946,3 +946,135 @@ class SupplementSafetyCheckOut(BaseModel):
     high_flag_count: int
     caution_flag_count: int
     note: str
+
+
+# --- Phase 8: AI assistant (local-first, optional external adapter) ---
+
+class AssistantProfileIn(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    goal: SupplementGoal | None = None
+    dietary_preference: DietaryPreference | None = None
+    food_allergies: list[Annotated[str, Field(max_length=80)]] = Field(
+        default_factory=list, max_length=30)
+    food_budget_inr_per_day: float | None = Field(default=None, ge=0, le=100000)
+    available_days_per_week: int | None = Field(default=None, ge=1, le=7)
+    workout_location: WorkoutLocation | None = None
+    equipment: list[Annotated[str, Field(max_length=80)]] = Field(
+        default_factory=list, max_length=40)
+    experience: Experience | None = None
+    age_years: float | None = Field(default=None, ge=5, le=110)
+    height_cm: float | None = Field(default=None, ge=90, le=260)
+    current_weight_kg: float | None = Field(default=None, ge=25, le=450)
+    health_considerations: str | None = Field(default=None, max_length=1000)
+    mobility_considerations: str | None = Field(default=None, max_length=1000)
+
+
+class AssistantTargetsIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    status: str | None = Field(default=None, max_length=40)
+    calorie_target_kcal_per_day: float | None = Field(default=None, ge=0, le=20000)
+    protein_g_per_day: float | None = Field(default=None, ge=0, le=1000)
+
+
+class FoodLogEntryIn(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    logged_date: date | None = None
+    logged_at: str | None = Field(default=None, max_length=40)
+    meal_type: str | None = Field(default=None, max_length=40)
+    name: str | None = Field(default=None, max_length=160)
+    servings: float | None = Field(default=None, ge=0, le=100)
+    calories_kcal: float | None = Field(default=None, ge=0, le=20000)
+    protein_g: float | None = Field(default=None, ge=0, le=1000)
+    carbohydrate_g: float | None = Field(default=None, ge=0, le=2000)
+    fat_g: float | None = Field(default=None, ge=0, le=1000)
+
+
+class AssistantContextIn(BaseModel):
+    """Authorised user data supplied by the client for one request.
+
+    The backend is stateless here: nothing is stored, and only aggregate
+    metrics are ever sent to an optional external AI endpoint.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    profile: AssistantProfileIn | None = None
+    targets: AssistantTargetsIn | None = None
+    food_logs: list[FoodLogEntryIn] = Field(default_factory=list, max_length=2000)
+    workout_plan: dict | None = None
+    workout_sessions: list[TrackedSessionIn] = Field(
+        default_factory=list, max_length=1000)
+    body_entries: list[BodyEntryIn] = Field(default_factory=list, max_length=2000)
+    supplement_stack: list[SupplementLogEntryIn] = Field(
+        default_factory=list, max_length=200)
+    reference_date: date | None = None
+
+
+class AssistantInsightsIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    context: AssistantContextIn = Field(default_factory=AssistantContextIn)
+    mode: ExperienceMode = ExperienceMode.beginner
+
+
+class AssistantInsightsOut(BaseModel):
+    insights: list[dict]
+    analysis: dict
+    data_used: list[str]
+    uncertainty: str
+    missing_data: list[dict]
+    note: str
+
+
+class WeeklyReportOut(BaseModel):
+    week_ending: str
+    goal: str | None = None
+    summary: str
+    wins: list[str]
+    watch_outs: list[str]
+    nutrition: dict
+    training: dict
+    body: dict
+    recovery: dict
+    supplements: dict
+    next_week_actions: list[str]
+    missing_data: list[dict]
+    data_used: list[str]
+    uncertainty: str
+    note: str
+    markdown: str
+
+
+class AssistantChatIn(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    message: Annotated[str, Field(min_length=1, max_length=2000)]
+    context: AssistantContextIn = Field(default_factory=AssistantContextIn)
+    mode: ExperienceMode = ExperienceMode.beginner
+    use_external: bool = True
+
+
+class AssistantChatOut(BaseModel):
+    intent: str
+    severity: str
+    answer: str
+    source: str
+    external_used: bool = False
+    external_fallback_reason: str | None = None
+    data_used: list[str]
+    uncertainty: str
+    missing_data: list[dict]
+    suggested_questions: list[str] = Field(default_factory=list)
+
+
+class AssistantStatusOut(BaseModel):
+    local_engine: bool
+    external_enabled: bool
+    external_configured: bool
+    external_model: str | None = None
+    external_has_api_key: bool
+    note: str
+    suggested_questions: list[str] = Field(default_factory=list)

@@ -39,6 +39,13 @@ from .supplements import (
     filter_supplements,
     safety_check_stack,
 )
+from .assistant import (
+    SUGGESTED_QUESTIONS,
+    assistant_status,
+    build_insights,
+    chat as assistant_chat,
+    weekly_report,
+)
 from .progress import (
     PROGRESS_SOURCE_NOTE,
     analyse_progress,
@@ -89,17 +96,23 @@ from .schemas import (
     SupplementListOut,
     SupplementSafetyCheckIn,
     SupplementSafetyCheckOut,
+    AssistantChatIn,
+    AssistantChatOut,
+    AssistantInsightsIn,
+    AssistantInsightsOut,
+    AssistantStatusOut,
+    WeeklyReportOut,
 )
 
 load_dotenv()
 
-VERSION = "0.7.0"
+VERSION = "0.8.0"
 
 app = FastAPI(
     title="FitTrack AI API",
     version=VERSION,
     description=(
-        "Phase 7 API: health, product metadata, fitness-assessment "
+        "Phase 8 API: health, product metadata, fitness-assessment "
         "validation, BMI/BMR/TDEE/calorie/macro targets, Indian food "
         "database, personalised meal plans, substitutions, grocery lists, "
         "exercise library, personalised workout plans, exercise "
@@ -110,7 +123,11 @@ app = FastAPI(
         "body-progress analysis (rolling averages, weekly/monthly "
         "comparisons, trend and goal-aware summary) and supplement "
         "education (evidence library, food-first guidance buckets and "
-        "stack safety flags; educational only, never prescribing). "
+        "stack safety flags; educational only, never prescribing) and a "
+        "data-grounded local AI assistant (insights, weekly reports and "
+        "chat over client-supplied data, missing data never treated as "
+        "zero) with an optional server-side OpenAI-compatible external "
+        "adapter that is disabled by default. "
         "Authenticated profile persistence is handled by the "
         "frontend through Supabase Auth + Row Level Security."
     ),
@@ -135,14 +152,14 @@ app.add_middleware(
 
 @app.get("/health", response_model=HealthOut, tags=["system"])
 def health() -> HealthOut:
-    return HealthOut(status="ok", service="fittrack-ai-api", version=VERSION, phase=7)
+    return HealthOut(status="ok", service="fittrack-ai-api", version=VERSION, phase=8)
 
 
 @app.get("/api/v1/meta", response_model=MetaOut, tags=["system"])
 def meta() -> MetaOut:
     return MetaOut(
         name="FitTrack AI",
-        phase=7,
+        phase=8,
         implemented=[
             "Supabase Auth integration in the frontend",
             "Local demo mode when Supabase is not configured",
@@ -173,9 +190,13 @@ def meta() -> MetaOut:
             "Food-first supplement guidance buckets (never prescribing)",
             "Supplement stack logging with duplicate/high-risk safety flags",
             "High-risk product education (steroids, SARMs, dangerous fat burners)",
+            "Data-grounded local AI assistant (insights, weekly report, chat)",
+            "Assistant safety redirects (urgent symptoms, pain, eating-disorder signals, high-risk products)",
+            "Optional server-side external AI adapter (OpenAI-compatible/Ollama, disabled by default, local fallback)",
         ],
         upcoming=[
-            "AI fitness assistant",
+            "Quality, accessibility and privacy hardening",
+            "Production deployment",
         ],
     )
 
@@ -653,3 +674,43 @@ def supplement_safety_check(
         takes_medication=payload.takes_medication,
     )
     return SupplementSafetyCheckOut(**result)
+
+
+# --- Phase 8: AI assistant (local-first; external adapter optional) ---
+
+def _assistant_context(payload) -> dict:
+    return payload.context.model_dump(mode="json")
+
+
+@app.get("/api/v1/assistant/status", response_model=AssistantStatusOut,
+         tags=["assistant"])
+def get_assistant_status() -> AssistantStatusOut:
+    """Local/external configuration without ever exposing the API key."""
+    return AssistantStatusOut(**assistant_status(),
+                              suggested_questions=SUGGESTED_QUESTIONS)
+
+
+@app.post("/api/v1/assistant/insights", response_model=AssistantInsightsOut,
+          tags=["assistant"])
+def post_assistant_insights(payload: AssistantInsightsIn) -> AssistantInsightsOut:
+    """Deterministic insights from supplied data; missing stays missing."""
+    return AssistantInsightsOut(**build_insights(_assistant_context(payload)))
+
+
+@app.post("/api/v1/assistant/weekly-report", response_model=WeeklyReportOut,
+          tags=["assistant"])
+def post_weekly_report(payload: AssistantInsightsIn) -> WeeklyReportOut:
+    return WeeklyReportOut(**weekly_report(_assistant_context(payload),
+                                           payload.mode.value))
+
+
+@app.post("/api/v1/assistant/chat", response_model=AssistantChatOut,
+          tags=["assistant"])
+def post_assistant_chat(payload: AssistantChatIn) -> AssistantChatOut:
+    """Grounded chat. Safety intents are always answered locally; the
+    optional external adapter only receives aggregate metrics and any
+    failure falls back to the local engine."""
+    result = assistant_chat(payload.message, _assistant_context(payload),
+                            payload.mode.value,
+                            use_external=payload.use_external)
+    return AssistantChatOut(**result, suggested_questions=SUGGESTED_QUESTIONS)
