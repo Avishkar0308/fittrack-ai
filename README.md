@@ -1,12 +1,12 @@
 # FitTrack AI
 
-FitTrack AI is an AI-powered personal fitness and nutrition platform being built phase by phase. This repository currently contains **Phase 1: Project Foundation**, **Phase 2: Calculation Engine**, **Phase 3: Nutrition System**, **Phase 4: Workout System**, **Phase 5: Workout Tracking**, **Phase 6: Body Progress**, **Phase 7: Supplement Education Centre**, **Phase 8: AI Assistant** and **Phase 9: Quality, Accessibility, Privacy & Security**.
+FitTrack AI is an AI-powered personal fitness and nutrition platform being built phase by phase. This repository currently contains **Phase 1: Project Foundation**, **Phase 2: Calculation Engine**, **Phase 3: Nutrition System**, **Phase 4: Workout System**, **Phase 5: Workout Tracking**, **Phase 6: Body Progress**, **Phase 7: Supplement Education Centre**, **Phase 8: AI Assistant**, **Phase 9: Quality, Accessibility, Privacy & Security** and **Phase 10: Deployment Preparation** (v1.0.0).
 
-Phase 1 provides a runnable React frontend, FastAPI service, Supabase Auth integration, profile management, a guided personal fitness assessment, a dashboard foundation, and a PostgreSQL schema with Row Level Security plus foundational tables for later phases. Phase 2 adds BMI, BMR, TDEE/maintenance, safety-capped goal calories, macro targets and weekly weight-change estimates. Phase 3 adds a shared Indian food database, personalised meal plans, substitutions, daily food logging and grocery lists. Phase 4 adds a shared exercise library, a personalised weekly workout generator, exercise substitutions and progressive-overload guidance. Phase 5 adds workout session logging, personal records, strength-progression charts and next-session recommendations from real logged history. Phase 6 adds weekly weigh-ins/measurements, rolling averages, weekly/monthly comparisons, goal-aware progress interpretation with strength/nutrition context, and private progress-photo metadata. Phase 7 adds an evidence-based supplement education centre: a 20-supplement library with Indian food alternatives, food-first personalised guidance buckets, stack logging with safety flags, and a high-risk/avoid section — educational only, never prescribing. Phase 8 adds a data-grounded local AI assistant: deterministic insights, a weekly report with three prioritised actions, and chat grounded in logged data (missing data is never treated as zero), with an optional server-side OpenAI-compatible external adapter (e.g. local Ollama) that is disabled by default. Phase 9 hardens quality: CI, security headers/rate limits, accessibility fixes (44px targets, mobile overflow), export/delete local-data controls and privacy/security documentation.
+Phase 1 provides a runnable React frontend, FastAPI service, Supabase Auth integration, profile management, a guided personal fitness assessment, a dashboard foundation, and a PostgreSQL schema with Row Level Security plus foundational tables for later phases. Phase 2 adds BMI, BMR, TDEE/maintenance, safety-capped goal calories, macro targets and weekly weight-change estimates. Phase 3 adds a shared Indian food database, personalised meal plans, substitutions, daily food logging and grocery lists. Phase 4 adds a shared exercise library, a personalised weekly workout generator, exercise substitutions and progressive-overload guidance. Phase 5 adds workout session logging, personal records, strength-progression charts and next-session recommendations from real logged history. Phase 6 adds weekly weigh-ins/measurements, rolling averages, weekly/monthly comparisons, goal-aware progress interpretation with strength/nutrition context, and private progress-photo metadata. Phase 7 adds an evidence-based supplement education centre: a 20-supplement library with Indian food alternatives, food-first personalised guidance buckets, stack logging with safety flags, and a high-risk/avoid section — educational only, never prescribing. Phase 8 adds a data-grounded local AI assistant: deterministic insights, a weekly report with three prioritised actions, and chat grounded in logged data (missing data is never treated as zero), with an optional server-side OpenAI-compatible external adapter (e.g. local Ollama) that is disabled by default. Phase 9 hardens quality: CI, security headers/rate limits, accessibility fixes (44px targets, mobile overflow), export/delete local-data controls and privacy/security documentation. Phase 10 prepares production deployment: Vercel config with security/cache headers, a Render Blueprint (plus Dockerfile), a Supabase migration/auth runbook with verification queries, an environment-variable matrix, and a step-by-step go-live checklist — the owner only needs to create the free Supabase/Render/Vercel projects and paste keys (see `docs/DEPLOYMENT.md`).
 
 > The AI assistant runs locally with no API key; an external AI endpoint is optional and server-side only (see `docs/AI_ASSISTANT.md`).
 
-## Phase 1–9 features
+## Phase 1–10 features
 
 - Registration and login with Supabase Auth when configured
 - Clearly labelled local demo mode when Supabase environment variables are absent
@@ -65,6 +65,7 @@ Phase 1 provides a runnable React frontend, FastAPI service, Supabase Auth integ
 - Accessibility: skip link, landmarks, aria-current nav, live regions, visible focus, reduced-motion support, 44px tap targets, AA contrast in both themes, chart data tables (see `docs/QUALITY.md`)
 - Privacy controls: export local data as JSON (password hashes excluded) and delete all local data from Profile (see `docs/PRIVACY_SECURITY.md`)
 - All panels lazy-loaded; initial bundle ~290 kB (gzip ~90 kB)
+- Deployment-ready (Phase 10): `frontend/vercel.json`, `render.yaml`, `backend/Dockerfile`, bundled backend reference data so `backend/` deploys standalone, `scripts/verify_migrations.py`, full runbook in `docs/DEPLOYMENT.md`
 
 ## Technology
 
@@ -94,10 +95,12 @@ fittrack-ai/
 │   │   ├── lib/progress.js
 │   │   ├── lib/supplements.js
 │   │   ├── lib/supabase.js
+│   │   ├── lib/api.js
 │   │   ├── App.jsx
 │   │   ├── main.jsx
 │   │   └── styles.css
 │   ├── .env.example
+│   ├── vercel.json
 │   ├── index.html
 │   ├── package.json
 │   └── vite.config.js
@@ -109,10 +112,14 @@ fittrack-ai/
 │   │   ├── tracking.py
 │   │   ├── progress.py
 │   │   ├── supplements.py
+│   │   ├── assistant.py
+│   │   ├── data.py
+│   │   ├── data/ (bundled reference-data fallback)
 │   │   ├── main.py
 │   │   └── schemas.py
 │   ├── tests/test_api.py
 │   ├── .env.example
+│   ├── Dockerfile
 │   ├── requirements.txt
 │   └── requirements-dev.txt
 ├── supabase/
@@ -122,7 +129,9 @@ fittrack-ai/
 │       ├── 202612200003_phase4_workouts.sql
 │       ├── 202612200004_phase5_tracking.sql
 │       ├── 202612200005_phase6_progress.sql
-│       └── 202612200006_phase7_supplements.sql
+│       ├── 202612200006_phase7_supplements.sql
+│       ├── 202612200007_phase8_assistant.sql
+│       └── 202612200008_phase9_quality.sql
 ├── docs/
 │   ├── API.md
 │   ├── CALCULATIONS.md
@@ -131,16 +140,21 @@ fittrack-ai/
 │   ├── TRACKING.md
 │   ├── PROGRESS.md
 │   ├── SUPPLEMENTS.md
+│   ├── AI_ASSISTANT.md
+│   ├── QUALITY.md
+│   ├── PRIVACY_SECURITY.md
 │   └── DEPLOYMENT.md
 ├── scripts/
 │   ├── generate_food_seed.py
 │   ├── generate_exercise_seed.py
-│   └── generate_supplement_seed.py
+│   ├── generate_supplement_seed.py
+│   └── verify_migrations.py
 ├── shared/
 │   ├── calculation-fixtures.json
 │   ├── indian-foods.json
 │   ├── exercises.json
 │   └── supplements.json
+├── render.yaml
 ├── .gitignore
 └── README.md
 ```
@@ -187,7 +201,12 @@ Open:
    supabase/migrations/202612200004_phase5_tracking.sql
    supabase/migrations/202612200005_phase6_progress.sql
    supabase/migrations/202612200006_phase7_supplements.sql
+   supabase/migrations/202612200007_phase8_assistant.sql
+   supabase/migrations/202612200008_phase9_quality.sql
    ```
+
+   Verify order/checksums first with `python3 scripts/verify_migrations.py`.
+   Full production instructions: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 
 4. Copy the frontend environment example:
 
@@ -283,13 +302,26 @@ npm run build
 
 ## Deployment
 
-See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for the Vercel, Render and Supabase outline.
+Phase 10 prepares everything that does not need the owner's accounts:
+`frontend/vercel.json` (build, SPA rewrite, security/cache headers),
+`render.yaml` (free Render web service, `/health` check), a
+`backend/Dockerfile` alternative, and the full step-by-step runbook in
+[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) — Supabase project +
+migrations, Render backend, Vercel frontend (root directory
+`frontend`), env vars, CORS/redirect wiring, smoke-test checklist,
+rollback and free-tier limits.
 
-The GitHub repository contains the Phase 1–9 source code after this phase is pushed. A Supabase project, Vercel project and Render service still require the owner's accounts, credentials and approval.
+Live links (fill in after first deploy):
+
+- Frontend: _not deployed yet_ (`https://<project>.vercel.app`)
+- Backend health: _not deployed yet_ (`https://fittrack-ai-api.onrender.com/health`)
+
+Screenshots in `docs/screenshots/` are local-only and are not part of
+the deployed app or the GitHub push.
 
 ## Known limitations
 
-- Supabase mode cannot be end-to-end verified until a real Supabase project URL and anon key are supplied and the migration is applied.
+- Not deployed yet: Supabase mode cannot be end-to-end verified until the owner creates the Supabase/Render/Vercel projects, runs all eight migrations and supplies the project URL + anon key (runbook: `docs/DEPLOYMENT.md`). Until then the app runs in clearly labelled local demo mode.
 - Local demo mode is browser-only and must not be treated as production authentication or secure health-data storage.
 - The backend validates assessments and calculates targets/plans; authenticated profile persistence remains frontend-to-Supabase under RLS.
 - Calculation results are estimates. Activity level, body composition, health, medication and adherence can make real needs differ.
@@ -310,7 +342,7 @@ The GitHub repository contains the Phase 1–9 source code after this phase is p
 7. **Phase 7 — Supplements:** evidence, risks and food alternatives ✅
 8. **Phase 8 — AI assistant:** data-grounded insights and weekly reports ✅
 9. **Phase 9 — Quality:** accessibility, privacy, security and calculation testing ✅
-10. **Phase 10 — Deployment:** GitHub, Vercel, Render, Supabase production setup
+10. **Phase 10 — Deployment:** Vercel/Render/Supabase configs and runbook prepared ✅ (owner go-live pending)
 
 ## Health note
 

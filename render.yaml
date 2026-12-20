@@ -1,0 +1,44 @@
+# Render Blueprint for the FitTrack AI backend (free web service).
+# Docs: https://render.com/docs/blueprint-spec
+# Deploy: Render dashboard -> New -> Blueprint -> connect this repo.
+# The frontend is deployed separately on Vercel (root directory: frontend).
+services:
+  - type: web
+    name: fittrack-ai-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: APP_ENV
+        value: production
+      # Comma-separated frontend origins allowed by CORS. Replace the
+      # placeholder with the real Vercel URL after the first frontend
+      # deploy, then redeploy. Never use "*" here.
+      - key: CORS_ORIGINS
+        value: https://your-frontend.vercel.app,http://localhost:5173
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "1000"
+      # Optional Phase 8 external AI adapter: disabled by default.
+      # The local assistant works fully without these. If enabled, the
+      # key lives only here on Render, never in the frontend.
+      - key: AI_ASSISTANT_ENABLED
+        value: "false"
+      - key: AI_API_BASE_URL
+        sync: false
+      - key: AI_MODEL
+        sync: false
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_TIMEOUT_SECONDS
+        value: "20"
+      # Reserved for future server-side Supabase JWT verification.
+      # Not required today; never put a service-role key in the frontend.
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_JWT_SECRET
+        sync: false

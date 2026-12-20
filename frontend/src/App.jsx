@@ -27,6 +27,7 @@ import {
   UserRound,
 } from 'lucide-react';
 import { isSupabaseConfigured, supabase } from './lib/supabase.js';
+import { fetchApiHealth, isApiConfigured } from './lib/api.js';
 import { calculateFitnessTargets } from './lib/calculations.js';
 import { collectLocalExport, deleteAllLocalData } from './lib/privacy.js';
 // Phase 9: every panel is lazy so the initial bundle stays small.
@@ -396,10 +397,24 @@ export default function App() {
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
+  const [apiStatus, setApiStatus] = useState('');
 
   const mode = profile?.experience_mode || assessment.experience_mode || 'beginner';
   const score = useMemo(() => completeness(profile), [profile]);
   const needsAssessment = Boolean(user && !profile?.onboarding_completed_at);
+
+  // Phase 10: show backend reachability only when VITE_API_BASE_URL is
+  // configured; the app itself works fully without the API.
+  useEffect(() => {
+    if (!isApiConfigured) return undefined;
+    let cancelled = false;
+    fetchApiHealth().then((health) => {
+      if (!cancelled) {
+        setApiStatus(health ? `API v${health.version} online` : 'API unreachable (app still works locally)');
+      }
+    });
+    return () => { cancelled = true; };
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -1297,7 +1312,7 @@ export default function App() {
       </main>
 
       <footer>
-        <span>FitTrack AI · Phase 9</span>
+        <span>FitTrack AI · v1.0.0{apiStatus ? ` · ${apiStatus}` : ''}</span>
         <span>Health information is educational and does not replace medical advice.</span>
       </footer>
     </div>

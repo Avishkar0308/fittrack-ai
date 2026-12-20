@@ -1,4 +1,4 @@
-# FitTrack AI API — Phase 9
+# FitTrack AI API — Phase 10 (v1.0.0)
 
 Base URL locally: `http://localhost:8000`
 
@@ -460,3 +460,11 @@ failed validation), `data_used`, `uncertainty`, `missing_data` and
   with credentials.
 - `422` validation errors list locations/messages only — submitted values
   are never echoed back. Unhandled errors return a generic `500`.
+
+## Phase 10 deployment
+
+No endpoint changes. Production base URL will be the Render service URL
+(e.g. `https://fittrack-ai-api.onrender.com`); the frontend reads it
+from `VITE_API_BASE_URL`. `GET /health` returns
+`{"status":"ok","service":"fittrack-ai-api","version":"1.0.0","phase":10}`
+and is the Render health check. See `docs/DEPLOYMENT.md`.

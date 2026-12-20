@@ -1,0 +1,6847 @@
+{
+  "version": 1,
+  "source_note": "Educational exercise library. Demonstration media is planned; follow the written instructions and form cues. Stop if you feel sharp pain, dizziness or chest pain, and seek qualified professional guidance for medical or mobility concerns.",
+  "exercises": [
+    {
+      "id": "wall_push_up",
+      "slug": "wall_push_up",
+      "name": "Wall push-up",
+      "category": "push",
+      "primary_muscles": [
+        "chest"
+      ],
+      "secondary_muscles": [
+        "shoulders",
+        "triceps"
+      ],
+      "movement_pattern": "horizontal_push",
+      "equipment": [
+        "bodyweight",
+        "wall"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Stand arm-length from a wall, hands at chest height.",
+        "Brace your core and keep wrists stacked over elbows.",
+        "Lower with control until you feel a gentle chest stretch.",
+        "Press away without shrugging your shoulders."
+      ],
+      "form_cues": [
+        "Keep ribs down and glutes gently squeezed.",
+        "Move in a straight, controlled path."
+      ],
+      "common_mistakes": [
+        "Letting hips sag or pike excessively.",
+        "Flaring elbows to 90 degrees.",
+        "Bouncing or rushing reps."
+      ],
+      "alternatives": [
+        "dumbbell_floor_press",
+        "incline_push_up",
+        "knee_push_up"
+      ],
+      "progressions": [
+        "close_grip_push_up",
+        "dumbbell_bench_press"
+      ],
+      "regressions": [],
+      "default_sets": 2,
+      "default_reps": "8-15",
+      "default_duration_seconds": null,
+      "rest_seconds": 60,
+      "caution_tags": [
+        "wrist"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Keep ribs down and glutes gently squeezed.",
+          "Move in a straight, controlled path."
+        ]
+      }
+    },
+    {
+      "id": "incline_push_up",
+      "slug": "incline_push_up",
+      "name": "Incline push-up",
+      "category": "push",
+      "primary_muscles": [
+        "chest"
+      ],
+      "secondary_muscles": [
+        "shoulders",
+        "triceps",
+        "core"
+      ],
+      "movement_pattern": "horizontal_push",
+      "equipment": [
+        "bodyweight",
+        "chair"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Place hands on a sturdy chair, bench or counter edge.",
+        "Brace your core and keep wrists stacked over elbows.",
+        "Lower with control until you feel a gentle chest stretch.",
+        "Press away without shrugging your shoulders."
+      ],
+      "form_cues": [
+        "Keep ribs down and glutes gently squeezed.",
+        "Move in a straight, controlled path."
+      ],
+      "common_mistakes": [
+        "Letting hips sag or pike excessively.",
+        "Flaring elbows to 90 degrees.",
+        "Bouncing or rushing reps."
+      ],
+      "alternatives": [
+        "dumbbell_floor_press",
+        "knee_push_up",
+        "machine_chest_press"
+      ],
+      "progressions": [
+        "close_grip_push_up",
+        "dumbbell_bench_press"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "8-15",
+      "default_duration_seconds": null,
+      "rest_seconds": 60,
+      "caution_tags": [
+        "wrist",
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Keep ribs down and glutes gently squeezed.",
+          "Move in a straight, controlled path."
+        ]
+      }
+    },
+    {
+      "id": "knee_push_up",
+      "slug": "knee_push_up",
+      "name": "Knee push-up",
+      "category": "push",
+      "primary_muscles": [
+        "chest"
+      ],
+      "secondary_muscles": [
+        "shoulders",
+        "triceps",
+        "core"
+      ],
+      "movement_pattern": "horizontal_push",
+      "equipment": [
+        "bodyweight",
+        "yoga_mat"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Start in a plank with knees down and body in one line from head to knees.",
+        "Brace your core and keep wrists stacked over elbows.",
+        "Lower with control until you feel a gentle chest stretch.",
+        "Press away without shrugging your shoulders."
+      ],
+      "form_cues": [
+        "Keep ribs down and glutes gently squeezed.",
+        "Move in a straight, controlled path."
+      ],
+      "common_mistakes": [
+        "Letting hips sag or pike excessively.",
+        "Flaring elbows to 90 degrees.",
+        "Bouncing or rushing reps."
+      ],
+      "alternatives": [
+        "dumbbell_floor_press",
+        "incline_push_up",
+        "machine_chest_press"
+      ],
+      "progressions": [
+        "close_grip_push_up",
+        "dumbbell_bench_press"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "8-15",
+      "default_duration_seconds": null,
+      "rest_seconds": 60,
+      "caution_tags": [
+        "wrist",
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Keep ribs down and glutes gently squeezed.",
+          "Move in a straight, controlled path."
+        ]
+      }
+    },
+    {
+      "id": "push_up",
+      "slug": "push_up",
+      "name": "Push-up",
+      "category": "push",
+      "primary_muscles": [
+        "chest"
+      ],
+      "secondary_muscles": [
+        "shoulders",
+        "triceps",
+        "core"
+      ],
+      "movement_pattern": "horizontal_push",
+      "equipment": [
+        "bodyweight"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "intermediate",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Start in a high plank with hands under shoulders.",
+        "Brace your core and keep wrists stacked over elbows.",
+        "Lower with control until you feel a gentle chest stretch.",
+        "Press away without shrugging your shoulders."
+      ],
+      "form_cues": [
+        "Keep ribs down and glutes gently squeezed.",
+        "Move in a straight, controlled path."
+      ],
+      "common_mistakes": [
+        "Letting hips sag or pike excessively.",
+        "Flaring elbows to 90 degrees.",
+        "Bouncing or rushing reps."
+      ],
+      "alternatives": [
+        "close_grip_push_up",
+        "dumbbell_bench_press",
+        "barbell_bench_press"
+      ],
+      "progressions": [
+        "barbell_bench_press",
+        "decline_push_up"
+      ],
+      "regressions": [
+        "dumbbell_floor_press",
+        "incline_push_up"
+      ],
+      "default_sets": 3,
+      "default_reps": "6-15",
+      "default_duration_seconds": null,
+      "rest_seconds": 75,
+      "caution_tags": [
+        "wrist",
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Keep ribs down and glutes gently squeezed.",
+          "Move in a straight, controlled path."
+        ]
+      }
+    },
+    {
+      "id": "decline_push_up",
+      "slug": "decline_push_up",
+      "name": "Decline push-up",
+      "category": "push",
+      "primary_muscles": [
+        "chest"
+      ],
+      "secondary_muscles": [
+        "shoulders",
+        "triceps",
+        "core"
+      ],
+      "movement_pattern": "horizontal_push",
+      "equipment": [
+        "bodyweight",
+        "chair"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "advanced",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Place feet on a sturdy chair and hands on the floor.",
+        "Brace your core and keep wrists stacked over elbows.",
+        "Lower with control until you feel a gentle chest stretch.",
+        "Press away without shrugging your shoulders."
+      ],
+      "form_cues": [
+        "Keep ribs down and glutes gently squeezed.",
+        "Move in a straight, controlled path."
+      ],
+      "common_mistakes": [
+        "Letting hips sag or pike excessively.",
+        "Flaring elbows to 90 degrees.",
+        "Bouncing or rushing reps."
+      ],
+      "alternatives": [
+        "barbell_bench_press",
+        "close_grip_push_up",
+        "dumbbell_bench_press"
+      ],
+      "progressions": [],
+      "regressions": [
+        "close_grip_push_up",
+        "dumbbell_bench_press"
+      ],
+      "default_sets": 3,
+      "default_reps": "6-12",
+      "default_duration_seconds": null,
+      "rest_seconds": 90,
+      "caution_tags": [
+        "wrist",
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Keep ribs down and glutes gently squeezed.",
+          "Move in a straight, controlled path."
+        ]
+      }
+    },
+    {
+      "id": "dumbbell_floor_press",
+      "slug": "dumbbell_floor_press",
+      "name": "Dumbbell floor press",
+      "category": "push",
+      "primary_muscles": [
+        "chest"
+      ],
+      "secondary_muscles": [
+        "triceps",
+        "shoulders"
+      ],
+      "movement_pattern": "horizontal_push",
+      "equipment": [
+        "dumbbells",
+        "yoga_mat"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Lie on your back holding dumbbells above your chest.",
+        "Brace your core and keep wrists stacked over elbows.",
+        "Lower with control until you feel a gentle chest stretch.",
+        "Press away without shrugging your shoulders."
+      ],
+      "form_cues": [
+        "Keep ribs down and glutes gently squeezed.",
+        "Move in a straight, controlled path."
+      ],
+      "common_mistakes": [
+        "Letting hips sag or pike excessively.",
+        "Flaring elbows to 90 degrees.",
+        "Bouncing or rushing reps."
+      ],
+      "alternatives": [
+        "incline_push_up",
+        "knee_push_up",
+        "machine_chest_press"
+      ],
+      "progressions": [
+        "close_grip_push_up",
+        "dumbbell_bench_press"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "8-12",
+      "default_duration_seconds": null,
+      "rest_seconds": 75,
+      "caution_tags": [
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Keep ribs down and glutes gently squeezed.",
+          "Move in a straight, controlled path."
+        ]
+      }
+    },
+    {
+      "id": "dumbbell_bench_press",
+      "slug": "dumbbell_bench_press",
+      "name": "Dumbbell bench press",
+      "category": "push",
+      "primary_muscles": [
+        "chest"
+      ],
+      "secondary_muscles": [
+        "triceps",
+        "shoulders"
+      ],
+      "movement_pattern": "horizontal_push",
+      "equipment": [
+        "dumbbells",
+        "bench"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "intermediate",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Lie on a bench holding dumbbells above your chest.",
+        "Brace your core and keep wrists stacked over elbows.",
+        "Lower with control until you feel a gentle chest stretch.",
+        "Press away without shrugging your shoulders."
+      ],
+      "form_cues": [
+        "Keep ribs down and glutes gently squeezed.",
+        "Move in a straight, controlled path."
+      ],
+      "common_mistakes": [
+        "Letting hips sag or pike excessively.",
+        "Flaring elbows to 90 degrees.",
+        "Bouncing or rushing reps."
+      ],
+      "alternatives": [
+        "close_grip_push_up",
+        "push_up",
+        "barbell_bench_press"
+      ],
+      "progressions": [
+        "barbell_bench_press",
+        "decline_push_up"
+      ],
+      "regressions": [
+        "dumbbell_floor_press",
+        "incline_push_up"
+      ],
+      "default_sets": 3,
+      "default_reps": "8-12",
+      "default_duration_seconds": null,
+      "rest_seconds": 90,
+      "caution_tags": [
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Keep ribs down and glutes gently squeezed.",
+          "Move in a straight, controlled path."
+        ]
+      }
+    },
+    {
+      "id": "barbell_bench_press",
+      "slug": "barbell_bench_press",
+      "name": "Barbell bench press",
+      "category": "push",
+      "primary_muscles": [
+        "chest"
+      ],
+      "secondary_muscles": [
+        "triceps",
+        "shoulders"
+      ],
+      "movement_pattern": "horizontal_push",
+      "equipment": [
+        "barbell",
+        "bench"
+      ],
+      "locations": [
+        "gym"
+      ],
+      "difficulty": "advanced",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Lie on a bench and grip the bar slightly wider than shoulder width; use a spotter or safety arms.",
+        "Brace your core and keep wrists stacked over elbows.",
+        "Lower with control until you feel a gentle chest stretch.",
+        "Press away without shrugging your shoulders."
+      ],
+      "form_cues": [
+        "Keep ribs down and glutes gently squeezed.",
+        "Move in a straight, controlled path."
+      ],
+      "common_mistakes": [
+        "Letting hips sag or pike excessively.",
+        "Flaring elbows to 90 degrees.",
+        "Bouncing or rushing reps."
+      ],
+      "alternatives": [
+        "decline_push_up",
+        "close_grip_push_up",
+        "dumbbell_bench_press"
+      ],
+      "progressions": [],
+      "regressions": [
+        "close_grip_push_up",
+        "dumbbell_bench_press"
+      ],
+      "default_sets": 4,
+      "default_reps": "4-8",
+      "default_duration_seconds": null,
+      "rest_seconds": 150,
+      "caution_tags": [
+        "shoulder",
+        "wrist"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Keep ribs down and glutes gently squeezed.",
+          "Move in a straight, controlled path."
+        ]
+      }
+    },
+    {
+      "id": "machine_chest_press",
+      "slug": "machine_chest_press",
+      "name": "Machine chest press",
+      "category": "push",
+      "primary_muscles": [
+        "chest"
+      ],
+      "secondary_muscles": [
+        "triceps",
+        "shoulders"
+      ],
+      "movement_pattern": "horizontal_push",
+      "equipment": [
+        "chest_press_machine"
+      ],
+      "locations": [
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Adjust the seat so handles align with mid-chest.",
+        "Brace your core and keep wrists stacked over elbows.",
+        "Lower with control until you feel a gentle chest stretch.",
+        "Press away without shrugging your shoulders."
+      ],
+      "form_cues": [
+        "Keep ribs down and glutes gently squeezed.",
+        "Move in a straight, controlled path."
+      ],
+      "common_mistakes": [
+        "Letting hips sag or pike excessively.",
+        "Flaring elbows to 90 degrees.",
+        "Bouncing or rushing reps."
+      ],
+      "alternatives": [
+        "dumbbell_floor_press",
+        "incline_push_up",
+        "knee_push_up"
+      ],
+      "progressions": [
+        "close_grip_push_up",
+        "dumbbell_bench_press"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "8-12",
+      "default_duration_seconds": null,
+      "rest_seconds": 75,
+      "caution_tags": [
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Keep ribs down and glutes gently squeezed.",
+          "Move in a straight, controlled path."
+        ]
+      }
+    },
+    {
+      "id": "cable_chest_fly",
+      "slug": "cable_chest_fly",
+      "name": "Cable chest fly",
+      "category": "push",
+      "primary_muscles": [
+        "chest"
+      ],
+      "secondary_muscles": [
+        "shoulders"
+      ],
+      "movement_pattern": "isolation_push",
+      "equipment": [
+        "cable_machine"
+      ],
+      "locations": [
+        "gym"
+      ],
+      "difficulty": "intermediate",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Stand between cable pulleys with a slight bend in the elbows.",
+        "Move only at the target joint with a controlled tempo.",
+        "Pause briefly at peak contraction.",
+        "Return slowly to the start."
+      ],
+      "form_cues": [
+        "Keep the rest of the body still.",
+        "Use a load you fully control."
+      ],
+      "common_mistakes": [
+        "Swinging or using momentum.",
+        "Choosing a load that changes your form.",
+        "Rushing the lowering phase."
+      ],
+      "alternatives": [
+        "chair_dip",
+        "band_lateral_raise",
+        "cable_triceps_pushdown"
+      ],
+      "progressions": [],
+      "regressions": [
+        "band_lateral_raise",
+        "cable_triceps_pushdown"
+      ],
+      "default_sets": 3,
+      "default_reps": "10-15",
+      "default_duration_seconds": null,
+      "rest_seconds": 60,
+      "caution_tags": [
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Keep the rest of the body still.",
+          "Use a load you fully control."
+        ]
+      }
+    },
+    {
+      "id": "band_chest_press",
+      "slug": "band_chest_press",
+      "name": "Resistance-band chest press",
+      "category": "push",
+      "primary_muscles": [
+        "chest"
+      ],
+      "secondary_muscles": [
+        "triceps",
+        "shoulders"
+      ],
+      "movement_pattern": "horizontal_push",
+      "equipment": [
+        "resistance_band"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Anchor the band behind you at chest height.",
+        "Brace your core and keep wrists stacked over elbows.",
+        "Lower with control until you feel a gentle chest stretch.",
+        "Press away without shrugging your shoulders."
+      ],
+      "form_cues": [
+        "Keep ribs down and glutes gently squeezed.",
+        "Move in a straight, controlled path."
+      ],
+      "common_mistakes": [
+        "Letting hips sag or pike excessively.",
+        "Flaring elbows to 90 degrees.",
+        "Bouncing or rushing reps."
+      ],
+      "alternatives": [
+        "dumbbell_floor_press",
+        "incline_push_up",
+        "knee_push_up"
+      ],
+      "progressions": [
+        "close_grip_push_up",
+        "dumbbell_bench_press"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "10-15",
+      "default_duration_seconds": null,
+      "rest_seconds": 60,
+      "caution_tags": [
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Keep ribs down and glutes gently squeezed.",
+          "Move in a straight, controlled path."
+        ]
+      }
+    },
+    {
+      "id": "pike_push_up",
+      "slug": "pike_push_up",
+      "name": "Pike push-up",
+      "category": "push",
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "triceps",
+        "chest"
+      ],
+      "movement_pattern": "vertical_push",
+      "equipment": [
+        "bodyweight"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "intermediate",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "From a plank, walk feet in and lift hips into an inverted V.",
+        "Brace your core and squeeze your glutes.",
+        "Press up until arms are nearly straight.",
+        "Lower slowly to the start position."
+      ],
+      "form_cues": [
+        "Keep ribs down; do not arch your back.",
+        "Forearms stay vertical."
+      ],
+      "common_mistakes": [
+        "Arching the lower back.",
+        "Shrugging shoulders to ears.",
+        "Using momentum."
+      ],
+      "alternatives": [
+        "barbell_overhead_press",
+        "dumbbell_shoulder_press",
+        "machine_shoulder_press"
+      ],
+      "progressions": [
+        "barbell_overhead_press"
+      ],
+      "regressions": [
+        "dumbbell_shoulder_press",
+        "machine_shoulder_press"
+      ],
+      "default_sets": 3,
+      "default_reps": "6-12",
+      "default_duration_seconds": null,
+      "rest_seconds": 90,
+      "caution_tags": [
+        "shoulder",
+        "wrist",
+        "neck"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Keep ribs down; do not arch your back.",
+          "Forearms stay vertical."
+        ]
+      }
+    },
+    {
+      "id": "dumbbell_shoulder_press",
+      "slug": "dumbbell_shoulder_press",
+      "name": "Dumbbell shoulder press",
+      "category": "push",
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "triceps",
+        "core"
+      ],
+      "movement_pattern": "vertical_push",
+      "equipment": [
+        "dumbbells"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Hold dumbbells at shoulder height, seated or standing tall.",
+        "Brace your core and squeeze your glutes.",
+        "Press up until arms are nearly straight.",
+        "Lower slowly to the start position."
+      ],
+      "form_cues": [
+        "Keep ribs down; do not arch your back.",
+        "Forearms stay vertical."
+      ],
+      "common_mistakes": [
+        "Arching the lower back.",
+        "Shrugging shoulders to ears.",
+        "Using momentum."
+      ],
+      "alternatives": [
+        "machine_shoulder_press",
+        "pike_push_up",
+        "barbell_overhead_press"
+      ],
+      "progressions": [
+        "pike_push_up",
+        "barbell_overhead_press"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "8-12",
+      "default_duration_seconds": null,
+      "rest_seconds": 75,
+      "caution_tags": [
+        "shoulder",
+        "back"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Keep ribs down; do not arch your back.",
+          "Forearms stay vertical."
+        ]
+      }
+    },
+    {
+      "id": "machine_shoulder_press",
+      "slug": "machine_shoulder_press",
+      "name": "Machine shoulder press",
+      "category": "push",
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "triceps"
+      ],
+      "movement_pattern": "vertical_push",
+      "equipment": [
+        "shoulder_press_machine"
+      ],
+      "locations": [
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Adjust the seat so handles start near shoulder height.",
+        "Brace your core and squeeze your glutes.",
+        "Press up until arms are nearly straight.",
+        "Lower slowly to the start position."
+      ],
+      "form_cues": [
+        "Keep ribs down; do not arch your back.",
+        "Forearms stay vertical."
+      ],
+      "common_mistakes": [
+        "Arching the lower back.",
+        "Shrugging shoulders to ears.",
+        "Using momentum."
+      ],
+      "alternatives": [
+        "dumbbell_shoulder_press",
+        "pike_push_up",
+        "barbell_overhead_press"
+      ],
+      "progressions": [
+        "pike_push_up",
+        "barbell_overhead_press"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "8-12",
+      "default_duration_seconds": null,
+      "rest_seconds": 75,
+      "caution_tags": [
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Keep ribs down; do not arch your back.",
+          "Forearms stay vertical."
+        ]
+      }
+    },
+    {
+      "id": "barbell_overhead_press",
+      "slug": "barbell_overhead_press",
+      "name": "Barbell overhead press",
+      "category": "push",
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "triceps",
+        "core"
+      ],
+      "movement_pattern": "vertical_push",
+      "equipment": [
+        "barbell"
+      ],
+      "locations": [
+        "gym"
+      ],
+      "difficulty": "advanced",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Hold the bar at upper-chest height with forearms vertical.",
+        "Brace your core and squeeze your glutes.",
+        "Press up until arms are nearly straight.",
+        "Lower slowly to the start position."
+      ],
+      "form_cues": [
+        "Keep ribs down; do not arch your back.",
+        "Forearms stay vertical."
+      ],
+      "common_mistakes": [
+        "Arching the lower back.",
+        "Shrugging shoulders to ears.",
+        "Using momentum."
+      ],
+      "alternatives": [
+        "pike_push_up",
+        "dumbbell_shoulder_press",
+        "machine_shoulder_press"
+      ],
+      "progressions": [],
+      "regressions": [
+        "pike_push_up",
+        "dumbbell_shoulder_press"
+      ],
+      "default_sets": 4,
+      "default_reps": "4-8",
+      "default_duration_seconds": null,
+      "rest_seconds": 150,
+      "caution_tags": [
+        "shoulder",
+        "back",
+        "wrist"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Keep ribs down; do not arch your back.",
+          "Forearms stay vertical."
+        ]
+      }
+    },
+    {
+      "id": "dumbbell_lateral_raise",
+      "slug": "dumbbell_lateral_raise",
+      "name": "Dumbbell lateral raise",
+      "category": "push",
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "secondary_muscles": [],
+      "movement_pattern": "isolation_push",
+      "equipment": [
+        "dumbbells"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Hold light dumbbells by your sides with a slight elbow bend.",
+        "Move only at the target joint with a controlled tempo.",
+        "Pause briefly at peak contraction.",
+        "Return slowly to the start."
+      ],
+      "form_cues": [
+        "Keep the rest of the body still.",
+        "Use a load you fully control."
+      ],
+      "common_mistakes": [
+        "Swinging or using momentum.",
+        "Choosing a load that changes your form.",
+        "Rushing the lowering phase."
+      ],
+      "alternatives": [
+        "band_lateral_raise",
+        "cable_triceps_pushdown",
+        "dumbbell_overhead_extension"
+      ],
+      "progressions": [
+        "cable_chest_fly",
+        "chair_dip"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "10-15",
+      "default_duration_seconds": null,
+      "rest_seconds": 60,
+      "caution_tags": [
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Keep the rest of the body still.",
+          "Use a load you fully control."
+        ]
+      }
+    },
+    {
+      "id": "band_lateral_raise",
+      "slug": "band_lateral_raise",
+      "name": "Band lateral raise",
+      "category": "push",
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "secondary_muscles": [],
+      "movement_pattern": "isolation_push",
+      "equipment": [
+        "resistance_band"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Stand on the band holding the ends by your sides.",
+        "Move only at the target joint with a controlled tempo.",
+        "Pause briefly at peak contraction.",
+        "Return slowly to the start."
+      ],
+      "form_cues": [
+        "Keep the rest of the body still.",
+        "Use a load you fully control."
+      ],
+      "common_mistakes": [
+        "Swinging or using momentum.",
+        "Choosing a load that changes your form.",
+        "Rushing the lowering phase."
+      ],
+      "alternatives": [
+        "cable_triceps_pushdown",
+        "dumbbell_lateral_raise",
+        "dumbbell_overhead_extension"
+      ],
+      "progressions": [
+        "cable_chest_fly",
+        "chair_dip"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "10-15",
+      "default_duration_seconds": null,
+      "rest_seconds": 60,
+      "caution_tags": [
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Keep the rest of the body still.",
+          "Use a load you fully control."
+        ]
+      }
+    },
+    {
+      "id": "cable_triceps_pushdown",
+      "slug": "cable_triceps_pushdown",
+      "name": "Cable triceps pushdown",
+      "category": "push",
+      "primary_muscles": [
+        "triceps"
+      ],
+      "secondary_muscles": [],
+      "movement_pattern": "isolation_push",
+      "equipment": [
+        "cable_machine"
+      ],
+      "locations": [
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Face a high cable with elbows pinned by your sides.",
+        "Move only at the target joint with a controlled tempo.",
+        "Pause briefly at peak contraction.",
+        "Return slowly to the start."
+      ],
+      "form_cues": [
+        "Keep the rest of the body still.",
+        "Use a load you fully control."
+      ],
+      "common_mistakes": [
+        "Swinging or using momentum.",
+        "Choosing a load that changes your form.",
+        "Rushing the lowering phase."
+      ],
+      "alternatives": [
+        "band_lateral_raise",
+        "dumbbell_lateral_raise",
+        "dumbbell_overhead_extension"
+      ],
+      "progressions": [
+        "cable_chest_fly",
+        "chair_dip"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "10-15",
+      "default_duration_seconds": null,
+      "rest_seconds": 60,
+      "caution_tags": [
+        "elbow"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Keep the rest of the body still.",
+          "Use a load you fully control."
+        ]
+      }
+    },
+    {
+      "id": "chair_dip",
+      "slug": "chair_dip",
+      "name": "Chair dip",
+      "category": "push",
+      "primary_muscles": [
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "chest",
+        "shoulders"
+      ],
+      "movement_pattern": "isolation_push",
+      "equipment": [
+        "bodyweight",
+        "chair"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "intermediate",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Place hands on a sturdy chair edge behind you, feet on the floor.",
+        "Move only at the target joint with a controlled tempo.",
+        "Pause briefly at peak contraction.",
+        "Return slowly to the start."
+      ],
+      "form_cues": [
+        "Keep the rest of the body still.",
+        "Use a load you fully control."
+      ],
+      "common_mistakes": [
+        "Swinging or using momentum.",
+        "Choosing a load that changes your form.",
+        "Rushing the lowering phase."
+      ],
+      "alternatives": [
+        "cable_chest_fly",
+        "band_lateral_raise",
+        "cable_triceps_pushdown"
+      ],
+      "progressions": [],
+      "regressions": [
+        "band_lateral_raise",
+        "cable_triceps_pushdown"
+      ],
+      "default_sets": 3,
+      "default_reps": "8-12",
+      "default_duration_seconds": null,
+      "rest_seconds": 75,
+      "caution_tags": [
+        "shoulder",
+        "wrist"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Keep the rest of the body still.",
+          "Use a load you fully control."
+        ]
+      }
+    },
+    {
+      "id": "dumbbell_overhead_extension",
+      "slug": "dumbbell_overhead_extension",
+      "name": "Dumbbell overhead extension",
+      "category": "push",
+      "primary_muscles": [
+        "triceps"
+      ],
+      "secondary_muscles": [],
+      "movement_pattern": "isolation_push",
+      "equipment": [
+        "dumbbells"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Hold one dumbbell overhead with both hands.",
+        "Move only at the target joint with a controlled tempo.",
+        "Pause briefly at peak contraction.",
+        "Return slowly to the start."
+      ],
+      "form_cues": [
+        "Keep the rest of the body still.",
+        "Use a load you fully control."
+      ],
+      "common_mistakes": [
+        "Swinging or using momentum.",
+        "Choosing a load that changes your form.",
+        "Rushing the lowering phase."
+      ],
+      "alternatives": [
+        "band_lateral_raise",
+        "cable_triceps_pushdown",
+        "dumbbell_lateral_raise"
+      ],
+      "progressions": [
+        "cable_chest_fly",
+        "chair_dip"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "10-15",
+      "default_duration_seconds": null,
+      "rest_seconds": 60,
+      "caution_tags": [
+        "elbow",
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Keep the rest of the body still.",
+          "Use a load you fully control."
+        ]
+      }
+    },
+    {
+      "id": "close_grip_push_up",
+      "slug": "close_grip_push_up",
+      "name": "Close-grip push-up",
+      "category": "push",
+      "primary_muscles": [
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "chest",
+        "shoulders"
+      ],
+      "movement_pattern": "horizontal_push",
+      "equipment": [
+        "bodyweight"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "intermediate",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Start in a plank with hands under your sternum.",
+        "Brace your core and keep wrists stacked over elbows.",
+        "Lower with control until you feel a gentle chest stretch.",
+        "Press away without shrugging your shoulders."
+      ],
+      "form_cues": [
+        "Keep ribs down and glutes gently squeezed.",
+        "Move in a straight, controlled path."
+      ],
+      "common_mistakes": [
+        "Letting hips sag or pike excessively.",
+        "Flaring elbows to 90 degrees.",
+        "Bouncing or rushing reps."
+      ],
+      "alternatives": [
+        "dumbbell_bench_press",
+        "push_up",
+        "barbell_bench_press"
+      ],
+      "progressions": [
+        "barbell_bench_press",
+        "decline_push_up"
+      ],
+      "regressions": [
+        "dumbbell_floor_press",
+        "incline_push_up"
+      ],
+      "default_sets": 3,
+      "default_reps": "6-12",
+      "default_duration_seconds": null,
+      "rest_seconds": 75,
+      "caution_tags": [
+        "wrist",
+        "shoulder",
+        "elbow"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Keep ribs down and glutes gently squeezed.",
+          "Move in a straight, controlled path."
+        ]
+      }
+    },
+    {
+      "id": "band_row",
+      "slug": "band_row",
+      "name": "Resistance-band row",
+      "category": "pull",
+      "primary_muscles": [
+        "back"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "shoulders"
+      ],
+      "movement_pattern": "horizontal_pull",
+      "equipment": [
+        "resistance_band"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Anchor the band at chest height and hold both ends.",
+        "Set your shoulders down and back.",
+        "Pull elbows toward your ribs, squeezing shoulder blades.",
+        "Return slowly to straight arms."
+      ],
+      "form_cues": [
+        "Chest tall, neck neutral.",
+        "Lead with elbows, not hands."
+      ],
+      "common_mistakes": [
+        "Shrugging or rolling shoulders forward.",
+        "Jerking the weight.",
+        "Rounding the back."
+      ],
+      "alternatives": [
+        "band_pull_apart",
+        "cable_face_pull",
+        "one_arm_dumbbell_row"
+      ],
+      "progressions": [
+        "chest_supported_row",
+        "dumbbell_bent_over_row"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "10-15",
+      "default_duration_seconds": null,
+      "rest_seconds": 60,
+      "caution_tags": [
+        "back"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Chest tall, neck neutral.",
+          "Lead with elbows, not hands."
+        ]
+      }
+    },
+    {
+      "id": "dumbbell_bent_over_row",
+      "slug": "dumbbell_bent_over_row",
+      "name": "Dumbbell bent-over row",
+      "category": "pull",
+      "primary_muscles": [
+        "back"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "shoulders"
+      ],
+      "movement_pattern": "horizontal_pull",
+      "equipment": [
+        "dumbbells"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "intermediate",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Hinge at the hips with a flat back, dumbbells hanging below shoulders.",
+        "Set your shoulders down and back.",
+        "Pull elbows toward your ribs, squeezing shoulder blades.",
+        "Return slowly to straight arms."
+      ],
+      "form_cues": [
+        "Chest tall, neck neutral.",
+        "Lead with elbows, not hands."
+      ],
+      "common_mistakes": [
+        "Shrugging or rolling shoulders forward.",
+        "Jerking the weight.",
+        "Rounding the back."
+      ],
+      "alternatives": [
+        "chest_supported_row",
+        "inverted_row",
+        "band_pull_apart"
+      ],
+      "progressions": [],
+      "regressions": [
+        "band_pull_apart",
+        "cable_face_pull"
+      ],
+      "default_sets": 3,
+      "default_reps": "8-12",
+      "default_duration_seconds": null,
+      "rest_seconds": 90,
+      "caution_tags": [
+        "back"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Chest tall, neck neutral.",
+          "Lead with elbows, not hands."
+        ]
+      }
+    },
+    {
+      "id": "one_arm_dumbbell_row",
+      "slug": "one_arm_dumbbell_row",
+      "name": "One-arm dumbbell row",
+      "category": "pull",
+      "primary_muscles": [
+        "back"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "core"
+      ],
+      "movement_pattern": "horizontal_pull",
+      "equipment": [
+        "dumbbells",
+        "chair"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Support one hand on a chair and hold a dumbbell in the other.",
+        "Set your shoulders down and back.",
+        "Pull elbows toward your ribs, squeezing shoulder blades.",
+        "Return slowly to straight arms."
+      ],
+      "form_cues": [
+        "Chest tall, neck neutral.",
+        "Lead with elbows, not hands."
+      ],
+      "common_mistakes": [
+        "Shrugging or rolling shoulders forward.",
+        "Jerking the weight.",
+        "Rounding the back."
+      ],
+      "alternatives": [
+        "band_pull_apart",
+        "cable_face_pull",
+        "band_row"
+      ],
+      "progressions": [
+        "chest_supported_row",
+        "dumbbell_bent_over_row"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "8-12 each side",
+      "default_duration_seconds": null,
+      "rest_seconds": 75,
+      "caution_tags": [
+        "back"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Chest tall, neck neutral.",
+          "Lead with elbows, not hands."
+        ]
+      }
+    },
+    {
+      "id": "seated_cable_row",
+      "slug": "seated_cable_row",
+      "name": "Seated cable row",
+      "category": "pull",
+      "primary_muscles": [
+        "back"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "shoulders"
+      ],
+      "movement_pattern": "horizontal_pull",
+      "equipment": [
+        "cable_machine"
+      ],
+      "locations": [
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Sit tall facing a cable row station, feet braced.",
+        "Set your shoulders down and back.",
+        "Pull elbows toward your ribs, squeezing shoulder blades.",
+        "Return slowly to straight arms."
+      ],
+      "form_cues": [
+        "Chest tall, neck neutral.",
+        "Lead with elbows, not hands."
+      ],
+      "common_mistakes": [
+        "Shrugging or rolling shoulders forward.",
+        "Jerking the weight.",
+        "Rounding the back."
+      ],
+      "alternatives": [
+        "band_pull_apart",
+        "cable_face_pull",
+        "one_arm_dumbbell_row"
+      ],
+      "progressions": [
+        "chest_supported_row",
+        "dumbbell_bent_over_row"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "8-12",
+      "default_duration_seconds": null,
+      "rest_seconds": 75,
+      "caution_tags": [
+        "back"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Chest tall, neck neutral.",
+          "Lead with elbows, not hands."
+        ]
+      }
+    },
+    {
+      "id": "chest_supported_row",
+      "slug": "chest_supported_row",
+      "name": "Chest-supported dumbbell row",
+      "category": "pull",
+      "primary_muscles": [
+        "back"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "shoulders"
+      ],
+      "movement_pattern": "horizontal_pull",
+      "equipment": [
+        "dumbbells",
+        "bench"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "intermediate",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Lie chest-down on an incline bench holding dumbbells.",
+        "Set your shoulders down and back.",
+        "Pull elbows toward your ribs, squeezing shoulder blades.",
+        "Return slowly to straight arms."
+      ],
+      "form_cues": [
+        "Chest tall, neck neutral.",
+        "Lead with elbows, not hands."
+      ],
+      "common_mistakes": [
+        "Shrugging or rolling shoulders forward.",
+        "Jerking the weight.",
+        "Rounding the back."
+      ],
+      "alternatives": [
+        "dumbbell_bent_over_row",
+        "inverted_row",
+        "band_pull_apart"
+      ],
+      "progressions": [],
+      "regressions": [
+        "band_pull_apart",
+        "cable_face_pull"
+      ],
+      "default_sets": 3,
+      "default_reps": "8-12",
+      "default_duration_seconds": null,
+      "rest_seconds": 90,
+      "caution_tags": [
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Chest tall, neck neutral.",
+          "Lead with elbows, not hands."
+        ]
+      }
+    },
+    {
+      "id": "lat_pulldown",
+      "slug": "lat_pulldown",
+      "name": "Lat pulldown",
+      "category": "pull",
+      "primary_muscles": [
+        "back"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "shoulders"
+      ],
+      "movement_pattern": "vertical_pull",
+      "equipment": [
+        "lat_pulldown_machine"
+      ],
+      "locations": [
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Sit at the pulldown station and grip the bar wider than shoulders.",
+        "Start from a controlled hang or stretch.",
+        "Pull elbows down toward your ribs.",
+        "Lower slowly to the start."
+      ],
+      "form_cues": [
+        "Keep ribs down and avoid swinging.",
+        "Think elbows to pockets."
+      ],
+      "common_mistakes": [
+        "Kipping or swinging.",
+        "Shrugging shoulders up.",
+        "Dropping quickly from the top."
+      ],
+      "alternatives": [
+        "band_lat_pulldown",
+        "dead_hang",
+        "assisted_pull_up"
+      ],
+      "progressions": [
+        "assisted_pull_up",
+        "scapular_pull"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "8-12",
+      "default_duration_seconds": null,
+      "rest_seconds": 90,
+      "caution_tags": [
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Keep ribs down and avoid swinging.",
+          "Think elbows to pockets."
+        ]
+      }
+    },
+    {
+      "id": "band_lat_pulldown",
+      "slug": "band_lat_pulldown",
+      "name": "Band lat pulldown",
+      "category": "pull",
+      "primary_muscles": [
+        "back"
+      ],
+      "secondary_muscles": [
+        "biceps"
+      ],
+      "movement_pattern": "vertical_pull",
+      "equipment": [
+        "resistance_band"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Anchor the band high and kneel or sit facing it.",
+        "Start from a controlled hang or stretch.",
+        "Pull elbows down toward your ribs.",
+        "Lower slowly to the start."
+      ],
+      "form_cues": [
+        "Keep ribs down and avoid swinging.",
+        "Think elbows to pockets."
+      ],
+      "common_mistakes": [
+        "Kipping or swinging.",
+        "Shrugging shoulders up.",
+        "Dropping quickly from the top."
+      ],
+      "alternatives": [
+        "dead_hang",
+        "lat_pulldown",
+        "assisted_pull_up"
+      ],
+      "progressions": [
+        "assisted_pull_up",
+        "scapular_pull"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "10-15",
+      "default_duration_seconds": null,
+      "rest_seconds": 60,
+      "caution_tags": [
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Keep ribs down and avoid swinging.",
+          "Think elbows to pockets."
+        ]
+      }
+    },
+    {
+      "id": "assisted_pull_up",
+      "slug": "assisted_pull_up",
+      "name": "Assisted pull-up",
+      "category": "pull",
+      "primary_muscles": [
+        "back"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "core"
+      ],
+      "movement_pattern": "vertical_pull",
+      "equipment": [
+        "pull_up_bar",
+        "resistance_band"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "intermediate",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Loop a band over the bar and place a knee or foot in it.",
+        "Start from a controlled hang or stretch.",
+        "Pull elbows down toward your ribs.",
+        "Lower slowly to the start."
+      ],
+      "form_cues": [
+        "Keep ribs down and avoid swinging.",
+        "Think elbows to pockets."
+      ],
+      "common_mistakes": [
+        "Kipping or swinging.",
+        "Shrugging shoulders up.",
+        "Dropping quickly from the top."
+      ],
+      "alternatives": [
+        "scapular_pull",
+        "band_lat_pulldown",
+        "chin_up"
+      ],
+      "progressions": [
+        "chin_up",
+        "pull_up"
+      ],
+      "regressions": [
+        "band_lat_pulldown",
+        "dead_hang"
+      ],
+      "default_sets": 3,
+      "default_reps": "5-10",
+      "default_duration_seconds": null,
+      "rest_seconds": 120,
+      "caution_tags": [
+        "shoulder",
+        "elbow"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Keep ribs down and avoid swinging.",
+          "Think elbows to pockets."
+        ]
+      }
+    },
+    {
+      "id": "pull_up",
+      "slug": "pull_up",
+      "name": "Pull-up",
+      "category": "pull",
+      "primary_muscles": [
+        "back"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "core"
+      ],
+      "movement_pattern": "vertical_pull",
+      "equipment": [
+        "pull_up_bar"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "advanced",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Hang from the bar with an overhand grip wider than shoulders.",
+        "Start from a controlled hang or stretch.",
+        "Pull elbows down toward your ribs.",
+        "Lower slowly to the start."
+      ],
+      "form_cues": [
+        "Keep ribs down and avoid swinging.",
+        "Think elbows to pockets."
+      ],
+      "common_mistakes": [
+        "Kipping or swinging.",
+        "Shrugging shoulders up.",
+        "Dropping quickly from the top."
+      ],
+      "alternatives": [
+        "chin_up",
+        "assisted_pull_up",
+        "scapular_pull"
+      ],
+      "progressions": [],
+      "regressions": [
+        "assisted_pull_up",
+        "scapular_pull"
+      ],
+      "default_sets": 4,
+      "default_reps": "3-8",
+      "default_duration_seconds": null,
+      "rest_seconds": 150,
+      "caution_tags": [
+        "shoulder",
+        "elbow"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Keep ribs down and avoid swinging.",
+          "Think elbows to pockets."
+        ]
+      }
+    },
+    {
+      "id": "chin_up",
+      "slug": "chin_up",
+      "name": "Chin-up",
+      "category": "pull",
+      "primary_muscles": [
+        "back"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "core"
+      ],
+      "movement_pattern": "vertical_pull",
+      "equipment": [
+        "pull_up_bar"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "advanced",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Hang from the bar with an underhand shoulder-width grip.",
+        "Start from a controlled hang or stretch.",
+        "Pull elbows down toward your ribs.",
+        "Lower slowly to the start."
+      ],
+      "form_cues": [
+        "Keep ribs down and avoid swinging.",
+        "Think elbows to pockets."
+      ],
+      "common_mistakes": [
+        "Kipping or swinging.",
+        "Shrugging shoulders up.",
+        "Dropping quickly from the top."
+      ],
+      "alternatives": [
+        "pull_up",
+        "assisted_pull_up",
+        "scapular_pull"
+      ],
+      "progressions": [],
+      "regressions": [
+        "assisted_pull_up",
+        "scapular_pull"
+      ],
+      "default_sets": 4,
+      "default_reps": "3-8",
+      "default_duration_seconds": null,
+      "rest_seconds": 150,
+      "caution_tags": [
+        "shoulder",
+        "elbow"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Keep ribs down and avoid swinging.",
+          "Think elbows to pockets."
+        ]
+      }
+    },
+    {
+      "id": "inverted_row",
+      "slug": "inverted_row",
+      "name": "Inverted row",
+      "category": "pull",
+      "primary_muscles": [
+        "back"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "core"
+      ],
+      "movement_pattern": "horizontal_pull",
+      "equipment": [
+        "bodyweight",
+        "barbell"
+      ],
+      "locations": [
+        "gym"
+      ],
+      "difficulty": "intermediate",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Set a bar at hip height and hang beneath it with heels on the floor.",
+        "Set your shoulders down and back.",
+        "Pull elbows toward your ribs, squeezing shoulder blades.",
+        "Return slowly to straight arms."
+      ],
+      "form_cues": [
+        "Chest tall, neck neutral.",
+        "Lead with elbows, not hands."
+      ],
+      "common_mistakes": [
+        "Shrugging or rolling shoulders forward.",
+        "Jerking the weight.",
+        "Rounding the back."
+      ],
+      "alternatives": [
+        "chest_supported_row",
+        "dumbbell_bent_over_row",
+        "band_pull_apart"
+      ],
+      "progressions": [],
+      "regressions": [
+        "band_pull_apart",
+        "cable_face_pull"
+      ],
+      "default_sets": 3,
+      "default_reps": "8-12",
+      "default_duration_seconds": null,
+      "rest_seconds": 90,
+      "caution_tags": [
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Chest tall, neck neutral.",
+          "Lead with elbows, not hands."
+        ]
+      }
+    },
+    {
+      "id": "cable_face_pull",
+      "slug": "cable_face_pull",
+      "name": "Cable face pull",
+      "category": "pull",
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "back"
+      ],
+      "movement_pattern": "horizontal_pull",
+      "equipment": [
+        "cable_machine"
+      ],
+      "locations": [
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Face a cable set at eye height holding a rope attachment.",
+        "Set your shoulders down and back.",
+        "Pull elbows toward your ribs, squeezing shoulder blades.",
+        "Return slowly to straight arms."
+      ],
+      "form_cues": [
+        "Chest tall, neck neutral.",
+        "Lead with elbows, not hands."
+      ],
+      "common_mistakes": [
+        "Shrugging or rolling shoulders forward.",
+        "Jerking the weight.",
+        "Rounding the back."
+      ],
+      "alternatives": [
+        "band_pull_apart",
+        "one_arm_dumbbell_row",
+        "band_row"
+      ],
+      "progressions": [
+        "chest_supported_row",
+        "dumbbell_bent_over_row"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "12-15",
+      "default_duration_seconds": null,
+      "rest_seconds": 60,
+      "caution_tags": [
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Chest tall, neck neutral.",
+          "Lead with elbows, not hands."
+        ]
+      }
+    },
+    {
+      "id": "band_pull_apart",
+      "slug": "band_pull_apart",
+      "name": "Band pull-apart",
+      "category": "pull",
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "back"
+      ],
+      "movement_pattern": "horizontal_pull",
+      "equipment": [
+        "resistance_band"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Hold a light band in front of your chest with straight arms.",
+        "Set your shoulders down and back.",
+        "Pull elbows toward your ribs, squeezing shoulder blades.",
+        "Return slowly to straight arms."
+      ],
+      "form_cues": [
+        "Chest tall, neck neutral.",
+        "Lead with elbows, not hands."
+      ],
+      "common_mistakes": [
+        "Shrugging or rolling shoulders forward.",
+        "Jerking the weight.",
+        "Rounding the back."
+      ],
+      "alternatives": [
+        "cable_face_pull",
+        "one_arm_dumbbell_row",
+        "band_row"
+      ],
+      "progressions": [
+        "chest_supported_row",
+        "dumbbell_bent_over_row"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "12-15",
+      "default_duration_seconds": null,
+      "rest_seconds": 45,
+      "caution_tags": [
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Chest tall, neck neutral.",
+          "Lead with elbows, not hands."
+        ]
+      }
+    },
+    {
+      "id": "dumbbell_rear_delt_fly",
+      "slug": "dumbbell_rear_delt_fly",
+      "name": "Dumbbell rear-delt fly",
+      "category": "pull",
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "back"
+      ],
+      "movement_pattern": "isolation_pull",
+      "equipment": [
+        "dumbbells"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "intermediate",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Hinge forward holding light dumbbells below your chest.",
+        "Keep elbows pinned and still.",
+        "Curl or move through a full comfortable range.",
+        "Lower slowly under control."
+      ],
+      "form_cues": [
+        "Stand tall without leaning back.",
+        "Control the return."
+      ],
+      "common_mistakes": [
+        "Swinging the torso.",
+        "Letting elbows drift forward.",
+        "Rushing reps."
+      ],
+      "alternatives": [
+        "barbell_curl",
+        "cable_curl",
+        "dumbbell_biceps_curl"
+      ],
+      "progressions": [],
+      "regressions": [
+        "cable_curl",
+        "dumbbell_biceps_curl"
+      ],
+      "default_sets": 3,
+      "default_reps": "10-15",
+      "default_duration_seconds": null,
+      "rest_seconds": 60,
+      "caution_tags": [
+        "shoulder",
+        "back"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Stand tall without leaning back.",
+          "Control the return."
+        ]
+      }
+    },
+    {
+      "id": "dumbbell_biceps_curl",
+      "slug": "dumbbell_biceps_curl",
+      "name": "Dumbbell biceps curl",
+      "category": "pull",
+      "primary_muscles": [
+        "biceps"
+      ],
+      "secondary_muscles": [
+        "forearms"
+      ],
+      "movement_pattern": "isolation_pull",
+      "equipment": [
+        "dumbbells"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Stand tall holding dumbbells by your sides, palms forward.",
+        "Keep elbows pinned and still.",
+        "Curl or move through a full comfortable range.",
+        "Lower slowly under control."
+      ],
+      "form_cues": [
+        "Stand tall without leaning back.",
+        "Control the return."
+      ],
+      "common_mistakes": [
+        "Swinging the torso.",
+        "Letting elbows drift forward.",
+        "Rushing reps."
+      ],
+      "alternatives": [
+        "cable_curl",
+        "hammer_curl",
+        "barbell_curl"
+      ],
+      "progressions": [
+        "barbell_curl",
+        "dumbbell_rear_delt_fly"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "10-15",
+      "default_duration_seconds": null,
+      "rest_seconds": 60,
+      "caution_tags": [
+        "elbow",
+        "wrist"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Stand tall without leaning back.",
+          "Control the return."
+        ]
+      }
+    },
+    {
+      "id": "hammer_curl",
+      "slug": "hammer_curl",
+      "name": "Dumbbell hammer curl",
+      "category": "pull",
+      "primary_muscles": [
+        "biceps"
+      ],
+      "secondary_muscles": [
+        "forearms"
+      ],
+      "movement_pattern": "isolation_pull",
+      "equipment": [
+        "dumbbells"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Hold dumbbells by your sides with palms facing each other.",
+        "Keep elbows pinned and still.",
+        "Curl or move through a full comfortable range.",
+        "Lower slowly under control."
+      ],
+      "form_cues": [
+        "Stand tall without leaning back.",
+        "Control the return."
+      ],
+      "common_mistakes": [
+        "Swinging the torso.",
+        "Letting elbows drift forward.",
+        "Rushing reps."
+      ],
+      "alternatives": [
+        "cable_curl",
+        "dumbbell_biceps_curl",
+        "barbell_curl"
+      ],
+      "progressions": [
+        "barbell_curl",
+        "dumbbell_rear_delt_fly"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "10-15",
+      "default_duration_seconds": null,
+      "rest_seconds": 60,
+      "caution_tags": [
+        "elbow",
+        "wrist"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Stand tall without leaning back.",
+          "Control the return."
+        ]
+      }
+    },
+    {
+      "id": "barbell_curl",
+      "slug": "barbell_curl",
+      "name": "Barbell curl",
+      "category": "pull",
+      "primary_muscles": [
+        "biceps"
+      ],
+      "secondary_muscles": [
+        "forearms"
+      ],
+      "movement_pattern": "isolation_pull",
+      "equipment": [
+        "barbell"
+      ],
+      "locations": [
+        "gym"
+      ],
+      "difficulty": "intermediate",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Hold a barbell in front of your thighs with an underhand grip.",
+        "Keep elbows pinned and still.",
+        "Curl or move through a full comfortable range.",
+        "Lower slowly under control."
+      ],
+      "form_cues": [
+        "Stand tall without leaning back.",
+        "Control the return."
+      ],
+      "common_mistakes": [
+        "Swinging the torso.",
+        "Letting elbows drift forward.",
+        "Rushing reps."
+      ],
+      "alternatives": [
+        "dumbbell_rear_delt_fly",
+        "cable_curl",
+        "dumbbell_biceps_curl"
+      ],
+      "progressions": [],
+      "regressions": [
+        "cable_curl",
+        "dumbbell_biceps_curl"
+      ],
+      "default_sets": 3,
+      "default_reps": "8-12",
+      "default_duration_seconds": null,
+      "rest_seconds": 75,
+      "caution_tags": [
+        "elbow",
+        "wrist",
+        "back"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Stand tall without leaning back.",
+          "Control the return."
+        ]
+      }
+    },
+    {
+      "id": "cable_curl",
+      "slug": "cable_curl",
+      "name": "Cable curl",
+      "category": "pull",
+      "primary_muscles": [
+        "biceps"
+      ],
+      "secondary_muscles": [
+        "forearms"
+      ],
+      "movement_pattern": "isolation_pull",
+      "equipment": [
+        "cable_machine"
+      ],
+      "locations": [
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Face a low cable holding a straight or EZ bar.",
+        "Keep elbows pinned and still.",
+        "Curl or move through a full comfortable range.",
+        "Lower slowly under control."
+      ],
+      "form_cues": [
+        "Stand tall without leaning back.",
+        "Control the return."
+      ],
+      "common_mistakes": [
+        "Swinging the torso.",
+        "Letting elbows drift forward.",
+        "Rushing reps."
+      ],
+      "alternatives": [
+        "dumbbell_biceps_curl",
+        "hammer_curl",
+        "barbell_curl"
+      ],
+      "progressions": [
+        "barbell_curl",
+        "dumbbell_rear_delt_fly"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "10-15",
+      "default_duration_seconds": null,
+      "rest_seconds": 60,
+      "caution_tags": [
+        "elbow"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Stand tall without leaning back.",
+          "Control the return."
+        ]
+      }
+    },
+    {
+      "id": "dead_hang",
+      "slug": "dead_hang",
+      "name": "Dead hang",
+      "category": "pull",
+      "primary_muscles": [
+        "forearms"
+      ],
+      "secondary_muscles": [
+        "back",
+        "shoulders"
+      ],
+      "movement_pattern": "vertical_pull",
+      "equipment": [
+        "pull_up_bar"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Hang from a bar with straight arms and feet off the floor.",
+        "Start from a controlled hang or stretch.",
+        "Pull elbows down toward your ribs.",
+        "Lower slowly to the start."
+      ],
+      "form_cues": [
+        "Keep ribs down and avoid swinging.",
+        "Think elbows to pockets."
+      ],
+      "common_mistakes": [
+        "Kipping or swinging.",
+        "Shrugging shoulders up.",
+        "Dropping quickly from the top."
+      ],
+      "alternatives": [
+        "band_lat_pulldown",
+        "lat_pulldown",
+        "assisted_pull_up"
+      ],
+      "progressions": [
+        "assisted_pull_up",
+        "scapular_pull"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": null,
+      "default_duration_seconds": 30,
+      "rest_seconds": 60,
+      "caution_tags": [
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Keep ribs down and avoid swinging.",
+          "Think elbows to pockets."
+        ]
+      }
+    },
+    {
+      "id": "scapular_pull",
+      "slug": "scapular_pull",
+      "name": "Scapular pull",
+      "category": "pull",
+      "primary_muscles": [
+        "back"
+      ],
+      "secondary_muscles": [
+        "shoulders"
+      ],
+      "movement_pattern": "vertical_pull",
+      "equipment": [
+        "pull_up_bar"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "intermediate",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Hang from a bar with straight arms.",
+        "Start from a controlled hang or stretch.",
+        "Pull elbows down toward your ribs.",
+        "Lower slowly to the start."
+      ],
+      "form_cues": [
+        "Keep ribs down and avoid swinging.",
+        "Think elbows to pockets."
+      ],
+      "common_mistakes": [
+        "Kipping or swinging.",
+        "Shrugging shoulders up.",
+        "Dropping quickly from the top."
+      ],
+      "alternatives": [
+        "assisted_pull_up",
+        "band_lat_pulldown",
+        "chin_up"
+      ],
+      "progressions": [
+        "chin_up",
+        "pull_up"
+      ],
+      "regressions": [
+        "band_lat_pulldown",
+        "dead_hang"
+      ],
+      "default_sets": 3,
+      "default_reps": "6-10",
+      "default_duration_seconds": null,
+      "rest_seconds": 75,
+      "caution_tags": [
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Keep ribs down and avoid swinging.",
+          "Think elbows to pockets."
+        ]
+      }
+    },
+    {
+      "id": "sit_to_stand",
+      "slug": "sit_to_stand",
+      "name": "Sit-to-stand",
+      "category": "legs",
+      "primary_muscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "hamstrings",
+        "core"
+      ],
+      "movement_pattern": "squat",
+      "equipment": [
+        "bodyweight",
+        "chair"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Sit on the front half of a sturdy chair, feet flat under knees.",
+        "Brace your core and sit hips down between your heels.",
+        "Keep knees tracking over toes.",
+        "Drive through the whole foot to stand."
+      ],
+      "form_cues": [
+        "Chest proud, heels down.",
+        "Knees follow toe direction."
+      ],
+      "common_mistakes": [
+        "Heels lifting.",
+        "Knees collapsing inward.",
+        "Rounding the back."
+      ],
+      "alternatives": [
+        "bodyweight_squat",
+        "box_squat",
+        "goblet_squat"
+      ],
+      "progressions": [
+        "barbell_back_squat"
+      ],
+      "regressions": [],
+      "default_sets": 2,
+      "default_reps": "8-12",
+      "default_duration_seconds": null,
+      "rest_seconds": 60,
+      "caution_tags": [
+        "knee"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Chest proud, heels down.",
+          "Knees follow toe direction."
+        ]
+      }
+    },
+    {
+      "id": "bodyweight_squat",
+      "slug": "bodyweight_squat",
+      "name": "Bodyweight squat",
+      "category": "legs",
+      "primary_muscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "hamstrings",
+        "core"
+      ],
+      "movement_pattern": "squat",
+      "equipment": [
+        "bodyweight"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Stand with feet about shoulder width, toes slightly turned out.",
+        "Brace your core and sit hips down between your heels.",
+        "Keep knees tracking over toes.",
+        "Drive through the whole foot to stand."
+      ],
+      "form_cues": [
+        "Chest proud, heels down.",
+        "Knees follow toe direction."
+      ],
+      "common_mistakes": [
+        "Heels lifting.",
+        "Knees collapsing inward.",
+        "Rounding the back."
+      ],
+      "alternatives": [
+        "box_squat",
+        "goblet_squat",
+        "leg_press"
+      ],
+      "progressions": [
+        "barbell_back_squat"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "10-15",
+      "default_duration_seconds": null,
+      "rest_seconds": 60,
+      "caution_tags": [
+        "knee",
+        "back"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Chest proud, heels down.",
+          "Knees follow toe direction."
+        ]
+      }
+    },
+    {
+      "id": "box_squat",
+      "slug": "box_squat",
+      "name": "Box squat",
+      "category": "legs",
+      "primary_muscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "hamstrings"
+      ],
+      "movement_pattern": "squat",
+      "equipment": [
+        "bodyweight",
+        "chair"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Stand in front of a chair or box with feet shoulder width.",
+        "Brace your core and sit hips down between your heels.",
+        "Keep knees tracking over toes.",
+        "Drive through the whole foot to stand."
+      ],
+      "form_cues": [
+        "Chest proud, heels down.",
+        "Knees follow toe direction."
+      ],
+      "common_mistakes": [
+        "Heels lifting.",
+        "Knees collapsing inward.",
+        "Rounding the back."
+      ],
+      "alternatives": [
+        "bodyweight_squat",
+        "goblet_squat",
+        "leg_press"
+      ],
+      "progressions": [
+        "barbell_back_squat"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "8-12",
+      "default_duration_seconds": null,
+      "rest_seconds": 75,
+      "caution_tags": [
+        "knee"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Chest proud, heels down.",
+          "Knees follow toe direction."
+        ]
+      }
+    },
+    {
+      "id": "goblet_squat",
+      "slug": "goblet_squat",
+      "name": "Goblet squat",
+      "category": "legs",
+      "primary_muscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "core",
+        "hamstrings"
+      ],
+      "movement_pattern": "squat",
+      "equipment": [
+        "dumbbells"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Hold one dumbbell vertically at your chest.",
+        "Brace your core and sit hips down between your heels.",
+        "Keep knees tracking over toes.",
+        "Drive through the whole foot to stand."
+      ],
+      "form_cues": [
+        "Chest proud, heels down.",
+        "Knees follow toe direction."
+      ],
+      "common_mistakes": [
+        "Heels lifting.",
+        "Knees collapsing inward.",
+        "Rounding the back."
+      ],
+      "alternatives": [
+        "bodyweight_squat",
+        "box_squat",
+        "leg_press"
+      ],
+      "progressions": [
+        "barbell_back_squat"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "8-12",
+      "default_duration_seconds": null,
+      "rest_seconds": 90,
+      "caution_tags": [
+        "knee",
+        "back"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Chest proud, heels down.",
+          "Knees follow toe direction."
+        ]
+      }
+    },
+    {
+      "id": "barbell_back_squat",
+      "slug": "barbell_back_squat",
+      "name": "Barbell back squat",
+      "category": "legs",
+      "primary_muscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "hamstrings",
+        "core"
+      ],
+      "movement_pattern": "squat",
+      "equipment": [
+        "barbell"
+      ],
+      "locations": [
+        "gym"
+      ],
+      "difficulty": "advanced",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Set the bar on your upper back in a rack with safety arms set.",
+        "Brace your core and sit hips down between your heels.",
+        "Keep knees tracking over toes.",
+        "Drive through the whole foot to stand."
+      ],
+      "form_cues": [
+        "Chest proud, heels down.",
+        "Knees follow toe direction."
+      ],
+      "common_mistakes": [
+        "Heels lifting.",
+        "Knees collapsing inward.",
+        "Rounding the back."
+      ],
+      "alternatives": [
+        "bodyweight_squat",
+        "box_squat",
+        "goblet_squat"
+      ],
+      "progressions": [],
+      "regressions": [
+        "bodyweight_squat",
+        "box_squat"
+      ],
+      "default_sets": 4,
+      "default_reps": "4-8",
+      "default_duration_seconds": null,
+      "rest_seconds": 180,
+      "caution_tags": [
+        "knee",
+        "back"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Chest proud, heels down.",
+          "Knees follow toe direction."
+        ]
+      }
+    },
+    {
+      "id": "leg_press",
+      "slug": "leg_press",
+      "name": "Leg press",
+      "category": "legs",
+      "primary_muscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "hamstrings"
+      ],
+      "movement_pattern": "squat",
+      "equipment": [
+        "leg_press_machine"
+      ],
+      "locations": [
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Sit in the leg press with feet flat on the platform, hip width.",
+        "Brace your core and sit hips down between your heels.",
+        "Keep knees tracking over toes.",
+        "Drive through the whole foot to stand."
+      ],
+      "form_cues": [
+        "Chest proud, heels down.",
+        "Knees follow toe direction."
+      ],
+      "common_mistakes": [
+        "Heels lifting.",
+        "Knees collapsing inward.",
+        "Rounding the back."
+      ],
+      "alternatives": [
+        "bodyweight_squat",
+        "box_squat",
+        "goblet_squat"
+      ],
+      "progressions": [
+        "barbell_back_squat"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "8-12",
+      "default_duration_seconds": null,
+      "rest_seconds": 90,
+      "caution_tags": [
+        "knee",
+        "back"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Chest proud, heels down.",
+          "Knees follow toe direction."
+        ]
+      }
+    },
+    {
+      "id": "split_squat",
+      "slug": "split_squat",
+      "name": "Split squat",
+      "category": "legs",
+      "primary_muscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "hamstrings",
+        "core"
+      ],
+      "movement_pattern": "lunge",
+      "equipment": [
+        "bodyweight"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "intermediate",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Take a staggered stance, torso tall, hands on hips or support.",
+        "Step into position and lower under control.",
+        "Keep torso tall and front knee tracking over toes.",
+        "Push through the front foot to return."
+      ],
+      "form_cues": [
+        "Use support for balance if needed.",
+        "Whole front foot stays down."
+      ],
+      "common_mistakes": [
+        "Front knee collapsing inward.",
+        "Pushing mainly off the back leg.",
+        "Losing balance by rushing."
+      ],
+      "alternatives": [
+        "dumbbell_reverse_lunge",
+        "lateral_lunge",
+        "walking_lunge"
+      ],
+      "progressions": [],
+      "regressions": [
+        "reverse_lunge",
+        "step_up"
+      ],
+      "default_sets": 3,
+      "default_reps": "8-10 each side",
+      "default_duration_seconds": null,
+      "rest_seconds": 75,
+      "caution_tags": [
+        "knee",
+        "balance"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Use support for balance if needed.",
+          "Whole front foot stays down."
+        ]
+      }
+    },
+    {
+      "id": "reverse_lunge",
+      "slug": "reverse_lunge",
+      "name": "Reverse lunge",
+      "category": "legs",
+      "primary_muscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "hamstrings",
+        "core"
+      ],
+      "movement_pattern": "lunge",
+      "equipment": [
+        "bodyweight"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Stand tall, optionally holding a chair or wall for balance.",
+        "Step into position and lower under control.",
+        "Keep torso tall and front knee tracking over toes.",
+        "Push through the front foot to return."
+      ],
+      "form_cues": [
+        "Use support for balance if needed.",
+        "Whole front foot stays down."
+      ],
+      "common_mistakes": [
+        "Front knee collapsing inward.",
+        "Pushing mainly off the back leg.",
+        "Losing balance by rushing."
+      ],
+      "alternatives": [
+        "step_up",
+        "dumbbell_reverse_lunge",
+        "lateral_lunge"
+      ],
+      "progressions": [
+        "dumbbell_reverse_lunge",
+        "lateral_lunge"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "8-10 each side",
+      "default_duration_seconds": null,
+      "rest_seconds": 75,
+      "caution_tags": [
+        "knee",
+        "balance"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Use support for balance if needed.",
+          "Whole front foot stays down."
+        ]
+      }
+    },
+    {
+      "id": "dumbbell_reverse_lunge",
+      "slug": "dumbbell_reverse_lunge",
+      "name": "Dumbbell reverse lunge",
+      "category": "legs",
+      "primary_muscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "hamstrings",
+        "core"
+      ],
+      "movement_pattern": "lunge",
+      "equipment": [
+        "dumbbells"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "intermediate",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Hold dumbbells by your sides and stand tall.",
+        "Step into position and lower under control.",
+        "Keep torso tall and front knee tracking over toes.",
+        "Push through the front foot to return."
+      ],
+      "form_cues": [
+        "Use support for balance if needed.",
+        "Whole front foot stays down."
+      ],
+      "common_mistakes": [
+        "Front knee collapsing inward.",
+        "Pushing mainly off the back leg.",
+        "Losing balance by rushing."
+      ],
+      "alternatives": [
+        "lateral_lunge",
+        "split_squat",
+        "walking_lunge"
+      ],
+      "progressions": [],
+      "regressions": [
+        "reverse_lunge",
+        "step_up"
+      ],
+      "default_sets": 3,
+      "default_reps": "8-10 each side",
+      "default_duration_seconds": null,
+      "rest_seconds": 90,
+      "caution_tags": [
+        "knee",
+        "balance"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Use support for balance if needed.",
+          "Whole front foot stays down."
+        ]
+      }
+    },
+    {
+      "id": "walking_lunge",
+      "slug": "walking_lunge",
+      "name": "Walking lunge",
+      "category": "legs",
+      "primary_muscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "hamstrings",
+        "core"
+      ],
+      "movement_pattern": "lunge",
+      "equipment": [
+        "bodyweight"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "intermediate",
+      "impact_level": "moderate",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Stand tall with clear space ahead of you.",
+        "Step into position and lower under control.",
+        "Keep torso tall and front knee tracking over toes.",
+        "Push through the front foot to return."
+      ],
+      "form_cues": [
+        "Use support for balance if needed.",
+        "Whole front foot stays down."
+      ],
+      "common_mistakes": [
+        "Front knee collapsing inward.",
+        "Pushing mainly off the back leg.",
+        "Losing balance by rushing."
+      ],
+      "alternatives": [
+        "dumbbell_reverse_lunge",
+        "lateral_lunge",
+        "split_squat"
+      ],
+      "progressions": [],
+      "regressions": [
+        "reverse_lunge",
+        "step_up"
+      ],
+      "default_sets": 3,
+      "default_reps": "10-16 total steps",
+      "default_duration_seconds": null,
+      "rest_seconds": 90,
+      "caution_tags": [
+        "knee",
+        "balance"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Use support for balance if needed.",
+          "Whole front foot stays down."
+        ]
+      }
+    },
+    {
+      "id": "step_up",
+      "slug": "step_up",
+      "name": "Step-up",
+      "category": "legs",
+      "primary_muscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "hamstrings",
+        "calves"
+      ],
+      "movement_pattern": "lunge",
+      "equipment": [
+        "bodyweight",
+        "step"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Face a low sturdy step, optionally holding support.",
+        "Step into position and lower under control.",
+        "Keep torso tall and front knee tracking over toes.",
+        "Push through the front foot to return."
+      ],
+      "form_cues": [
+        "Use support for balance if needed.",
+        "Whole front foot stays down."
+      ],
+      "common_mistakes": [
+        "Front knee collapsing inward.",
+        "Pushing mainly off the back leg.",
+        "Losing balance by rushing."
+      ],
+      "alternatives": [
+        "reverse_lunge",
+        "dumbbell_reverse_lunge",
+        "lateral_lunge"
+      ],
+      "progressions": [
+        "dumbbell_reverse_lunge",
+        "lateral_lunge"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "8-10 each side",
+      "default_duration_seconds": null,
+      "rest_seconds": 75,
+      "caution_tags": [
+        "knee",
+        "balance"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Use support for balance if needed.",
+          "Whole front foot stays down."
+        ]
+      }
+    },
+    {
+      "id": "glute_bridge",
+      "slug": "glute_bridge",
+      "name": "Glute bridge",
+      "category": "legs",
+      "primary_muscles": [
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "hamstrings",
+        "core"
+      ],
+      "movement_pattern": "hinge",
+      "equipment": [
+        "bodyweight",
+        "yoga_mat"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Lie on your back, knees bent, feet flat near your glutes.",
+        "Push hips back with a flat back and soft knees.",
+        "Keep the load or hands close to your legs.",
+        "Squeeze glutes to stand tall."
+      ],
+      "form_cues": [
+        "Hinge, do not squat.",
+        "Neutral spine throughout."
+      ],
+      "common_mistakes": [
+        "Rounding the back.",
+        "Bending knees too much.",
+        "Hyperextending at the top."
+      ],
+      "alternatives": [
+        "dumbbell_romanian_deadlift",
+        "kettlebell_deadlift",
+        "band_good_morning"
+      ],
+      "progressions": [
+        "band_good_morning",
+        "dumbbell_hip_thrust"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "10-15",
+      "default_duration_seconds": null,
+      "rest_seconds": 60,
+      "caution_tags": [
+        "back"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Hinge, do not squat.",
+          "Neutral spine throughout."
+        ]
+      }
+    },
+    {
+      "id": "dumbbell_hip_thrust",
+      "slug": "dumbbell_hip_thrust",
+      "name": "Dumbbell hip thrust",
+      "category": "legs",
+      "primary_muscles": [
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "hamstrings"
+      ],
+      "movement_pattern": "hinge",
+      "equipment": [
+        "dumbbells",
+        "bench"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "intermediate",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Sit with upper back against a bench, dumbbell across your hips.",
+        "Push hips back with a flat back and soft knees.",
+        "Keep the load or hands close to your legs.",
+        "Squeeze glutes to stand tall."
+      ],
+      "form_cues": [
+        "Hinge, do not squat.",
+        "Neutral spine throughout."
+      ],
+      "common_mistakes": [
+        "Rounding the back.",
+        "Bending knees too much.",
+        "Hyperextending at the top."
+      ],
+      "alternatives": [
+        "band_good_morning",
+        "supported_single_leg_deadlift",
+        "barbell_deadlift"
+      ],
+      "progressions": [
+        "barbell_deadlift"
+      ],
+      "regressions": [
+        "dumbbell_romanian_deadlift",
+        "glute_bridge"
+      ],
+      "default_sets": 3,
+      "default_reps": "8-12",
+      "default_duration_seconds": null,
+      "rest_seconds": 90,
+      "caution_tags": [
+        "back"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Hinge, do not squat.",
+          "Neutral spine throughout."
+        ]
+      }
+    },
+    {
+      "id": "dumbbell_romanian_deadlift",
+      "slug": "dumbbell_romanian_deadlift",
+      "name": "Dumbbell Romanian deadlift",
+      "category": "legs",
+      "primary_muscles": [
+        "hamstrings",
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "back"
+      ],
+      "movement_pattern": "hinge",
+      "equipment": [
+        "dumbbells"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Hold dumbbells in front of your thighs, knees soft.",
+        "Push hips back with a flat back and soft knees.",
+        "Keep the load or hands close to your legs.",
+        "Squeeze glutes to stand tall."
+      ],
+      "form_cues": [
+        "Hinge, do not squat.",
+        "Neutral spine throughout."
+      ],
+      "common_mistakes": [
+        "Rounding the back.",
+        "Bending knees too much.",
+        "Hyperextending at the top."
+      ],
+      "alternatives": [
+        "glute_bridge",
+        "kettlebell_deadlift",
+        "band_good_morning"
+      ],
+      "progressions": [
+        "band_good_morning",
+        "dumbbell_hip_thrust"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "8-12",
+      "default_duration_seconds": null,
+      "rest_seconds": 90,
+      "caution_tags": [
+        "back"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Hinge, do not squat.",
+          "Neutral spine throughout."
+        ]
+      }
+    },
+    {
+      "id": "barbell_deadlift",
+      "slug": "barbell_deadlift",
+      "name": "Barbell deadlift",
+      "category": "legs",
+      "primary_muscles": [
+        "glutes",
+        "hamstrings"
+      ],
+      "secondary_muscles": [
+        "back",
+        "forearms"
+      ],
+      "movement_pattern": "hinge",
+      "equipment": [
+        "barbell"
+      ],
+      "locations": [
+        "gym"
+      ],
+      "difficulty": "advanced",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Stand with the bar over mid-foot, grip outside your knees.",
+        "Push hips back with a flat back and soft knees.",
+        "Keep the load or hands close to your legs.",
+        "Squeeze glutes to stand tall."
+      ],
+      "form_cues": [
+        "Hinge, do not squat.",
+        "Neutral spine throughout."
+      ],
+      "common_mistakes": [
+        "Rounding the back.",
+        "Bending knees too much.",
+        "Hyperextending at the top."
+      ],
+      "alternatives": [
+        "band_good_morning",
+        "dumbbell_hip_thrust",
+        "supported_single_leg_deadlift"
+      ],
+      "progressions": [],
+      "regressions": [
+        "band_good_morning",
+        "dumbbell_hip_thrust"
+      ],
+      "default_sets": 4,
+      "default_reps": "3-6",
+      "default_duration_seconds": null,
+      "rest_seconds": 180,
+      "caution_tags": [
+        "back"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Hinge, do not squat.",
+          "Neutral spine throughout."
+        ]
+      }
+    },
+    {
+      "id": "kettlebell_deadlift",
+      "slug": "kettlebell_deadlift",
+      "name": "Kettlebell deadlift",
+      "category": "legs",
+      "primary_muscles": [
+        "glutes",
+        "hamstrings"
+      ],
+      "secondary_muscles": [
+        "back"
+      ],
+      "movement_pattern": "hinge",
+      "equipment": [
+        "kettlebell"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Stand with a kettlebell between your feet.",
+        "Push hips back with a flat back and soft knees.",
+        "Keep the load or hands close to your legs.",
+        "Squeeze glutes to stand tall."
+      ],
+      "form_cues": [
+        "Hinge, do not squat.",
+        "Neutral spine throughout."
+      ],
+      "common_mistakes": [
+        "Rounding the back.",
+        "Bending knees too much.",
+        "Hyperextending at the top."
+      ],
+      "alternatives": [
+        "dumbbell_romanian_deadlift",
+        "glute_bridge",
+        "band_good_morning"
+      ],
+      "progressions": [
+        "band_good_morning",
+        "dumbbell_hip_thrust"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "8-12",
+      "default_duration_seconds": null,
+      "rest_seconds": 90,
+      "caution_tags": [
+        "back"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Hinge, do not squat.",
+          "Neutral spine throughout."
+        ]
+      }
+    },
+    {
+      "id": "hamstring_curl_machine",
+      "slug": "hamstring_curl_machine",
+      "name": "Hamstring curl machine",
+      "category": "legs",
+      "primary_muscles": [
+        "hamstrings"
+      ],
+      "secondary_muscles": [
+        "calves"
+      ],
+      "movement_pattern": "knee_flexion",
+      "equipment": [
+        "hamstring_curl_machine"
+      ],
+      "locations": [
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Adjust the machine pad just above your heels.",
+        "Curl heels toward glutes smoothly.",
+        "Pause at peak contraction.",
+        "Return slowly."
+      ],
+      "form_cues": [
+        "Keep hips pressed into the pad.",
+        "Control the return."
+      ],
+      "common_mistakes": [
+        "Lifting hips off the pad.",
+        "Using momentum."
+      ],
+      "alternatives": [],
+      "progressions": [],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "10-15",
+      "default_duration_seconds": null,
+      "rest_seconds": 60,
+      "caution_tags": [
+        "knee"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Keep hips pressed into the pad.",
+          "Control the return."
+        ]
+      }
+    },
+    {
+      "id": "leg_extension_machine",
+      "slug": "leg_extension_machine",
+      "name": "Leg extension machine",
+      "category": "legs",
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [],
+      "movement_pattern": "knee_extension",
+      "equipment": [
+        "leg_extension_machine"
+      ],
+      "locations": [
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Sit with the pad resting on your lower shins.",
+        "Extend knees smoothly without kicking.",
+        "Pause at the top.",
+        "Lower slowly."
+      ],
+      "form_cues": [
+        "Align knee with the machine pivot.",
+        "Control both directions."
+      ],
+      "common_mistakes": [
+        "Using momentum.",
+        "Letting the stack slam."
+      ],
+      "alternatives": [],
+      "progressions": [],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "10-15",
+      "default_duration_seconds": null,
+      "rest_seconds": 60,
+      "caution_tags": [
+        "knee"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Align knee with the machine pivot.",
+          "Control both directions."
+        ]
+      }
+    },
+    {
+      "id": "standing_calf_raise",
+      "slug": "standing_calf_raise",
+      "name": "Standing calf raise",
+      "category": "legs",
+      "primary_muscles": [
+        "calves"
+      ],
+      "secondary_muscles": [],
+      "movement_pattern": "calf_raise",
+      "equipment": [
+        "bodyweight",
+        "wall"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Stand tall holding a wall or chair for balance.",
+        "Rise onto the balls of your feet as high as comfortable.",
+        "Pause at the top.",
+        "Lower slowly below the start if using a step."
+      ],
+      "form_cues": [
+        "Move straight up, not forward.",
+        "Full comfortable range."
+      ],
+      "common_mistakes": [
+        "Bouncing.",
+        "Rolling ankles outward."
+      ],
+      "alternatives": [
+        "seated_calf_raise"
+      ],
+      "progressions": [],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "12-20",
+      "default_duration_seconds": null,
+      "rest_seconds": 45,
+      "caution_tags": [
+        "ankle",
+        "balance"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Move straight up, not forward.",
+          "Full comfortable range."
+        ]
+      }
+    },
+    {
+      "id": "seated_calf_raise",
+      "slug": "seated_calf_raise",
+      "name": "Seated calf raise",
+      "category": "legs",
+      "primary_muscles": [
+        "calves"
+      ],
+      "secondary_muscles": [],
+      "movement_pattern": "calf_raise",
+      "equipment": [
+        "dumbbells",
+        "chair"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Sit tall with dumbbells resting on your thighs.",
+        "Rise onto the balls of your feet as high as comfortable.",
+        "Pause at the top.",
+        "Lower slowly below the start if using a step."
+      ],
+      "form_cues": [
+        "Move straight up, not forward.",
+        "Full comfortable range."
+      ],
+      "common_mistakes": [
+        "Bouncing.",
+        "Rolling ankles outward."
+      ],
+      "alternatives": [
+        "standing_calf_raise"
+      ],
+      "progressions": [],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "12-20",
+      "default_duration_seconds": null,
+      "rest_seconds": 45,
+      "caution_tags": [
+        "ankle"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Move straight up, not forward.",
+          "Full comfortable range."
+        ]
+      }
+    },
+    {
+      "id": "wall_sit",
+      "slug": "wall_sit",
+      "name": "Wall sit",
+      "category": "legs",
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "glutes"
+      ],
+      "movement_pattern": "squat",
+      "equipment": [
+        "bodyweight",
+        "wall"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Stand with your back flat against a wall.",
+        "Brace your core and sit hips down between your heels.",
+        "Keep knees tracking over toes.",
+        "Drive through the whole foot to stand."
+      ],
+      "form_cues": [
+        "Chest proud, heels down.",
+        "Knees follow toe direction."
+      ],
+      "common_mistakes": [
+        "Heels lifting.",
+        "Knees collapsing inward.",
+        "Rounding the back."
+      ],
+      "alternatives": [
+        "bodyweight_squat",
+        "box_squat",
+        "goblet_squat"
+      ],
+      "progressions": [
+        "barbell_back_squat"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": null,
+      "default_duration_seconds": 30,
+      "rest_seconds": 60,
+      "caution_tags": [
+        "knee"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Chest proud, heels down.",
+          "Knees follow toe direction."
+        ]
+      }
+    },
+    {
+      "id": "lateral_lunge",
+      "slug": "lateral_lunge",
+      "name": "Lateral lunge",
+      "category": "legs",
+      "primary_muscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "adductors"
+      ],
+      "movement_pattern": "lunge",
+      "equipment": [
+        "bodyweight"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "intermediate",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Stand tall with feet together.",
+        "Step into position and lower under control.",
+        "Keep torso tall and front knee tracking over toes.",
+        "Push through the front foot to return."
+      ],
+      "form_cues": [
+        "Use support for balance if needed.",
+        "Whole front foot stays down."
+      ],
+      "common_mistakes": [
+        "Front knee collapsing inward.",
+        "Pushing mainly off the back leg.",
+        "Losing balance by rushing."
+      ],
+      "alternatives": [
+        "dumbbell_reverse_lunge",
+        "split_squat",
+        "walking_lunge"
+      ],
+      "progressions": [],
+      "regressions": [
+        "reverse_lunge",
+        "step_up"
+      ],
+      "default_sets": 3,
+      "default_reps": "8-10 each side",
+      "default_duration_seconds": null,
+      "rest_seconds": 75,
+      "caution_tags": [
+        "knee",
+        "hip"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Use support for balance if needed.",
+          "Whole front foot stays down."
+        ]
+      }
+    },
+    {
+      "id": "sumo_squat",
+      "slug": "sumo_squat",
+      "name": "Sumo squat",
+      "category": "legs",
+      "primary_muscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "adductors"
+      ],
+      "movement_pattern": "squat",
+      "equipment": [
+        "bodyweight"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Take a wide stance with toes turned out.",
+        "Brace your core and sit hips down between your heels.",
+        "Keep knees tracking over toes.",
+        "Drive through the whole foot to stand."
+      ],
+      "form_cues": [
+        "Chest proud, heels down.",
+        "Knees follow toe direction."
+      ],
+      "common_mistakes": [
+        "Heels lifting.",
+        "Knees collapsing inward.",
+        "Rounding the back."
+      ],
+      "alternatives": [
+        "bodyweight_squat",
+        "box_squat",
+        "goblet_squat"
+      ],
+      "progressions": [
+        "barbell_back_squat"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "10-15",
+      "default_duration_seconds": null,
+      "rest_seconds": 60,
+      "caution_tags": [
+        "knee",
+        "hip"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Chest proud, heels down.",
+          "Knees follow toe direction."
+        ]
+      }
+    },
+    {
+      "id": "band_good_morning",
+      "slug": "band_good_morning",
+      "name": "Band good morning",
+      "category": "legs",
+      "primary_muscles": [
+        "hamstrings",
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "back"
+      ],
+      "movement_pattern": "hinge",
+      "equipment": [
+        "resistance_band"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "intermediate",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Loop a band under your feet and behind your neck/shoulders.",
+        "Push hips back with a flat back and soft knees.",
+        "Keep the load or hands close to your legs.",
+        "Squeeze glutes to stand tall."
+      ],
+      "form_cues": [
+        "Hinge, do not squat.",
+        "Neutral spine throughout."
+      ],
+      "common_mistakes": [
+        "Rounding the back.",
+        "Bending knees too much.",
+        "Hyperextending at the top."
+      ],
+      "alternatives": [
+        "dumbbell_hip_thrust",
+        "supported_single_leg_deadlift",
+        "barbell_deadlift"
+      ],
+      "progressions": [
+        "barbell_deadlift"
+      ],
+      "regressions": [
+        "dumbbell_romanian_deadlift",
+        "glute_bridge"
+      ],
+      "default_sets": 3,
+      "default_reps": "10-15",
+      "default_duration_seconds": null,
+      "rest_seconds": 75,
+      "caution_tags": [
+        "back"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Hinge, do not squat.",
+          "Neutral spine throughout."
+        ]
+      }
+    },
+    {
+      "id": "dead_bug",
+      "slug": "dead_bug",
+      "name": "Dead bug",
+      "category": "core",
+      "primary_muscles": [
+        "core"
+      ],
+      "secondary_muscles": [
+        "hip_flexors"
+      ],
+      "movement_pattern": "core_anti_extension",
+      "equipment": [
+        "bodyweight",
+        "yoga_mat"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Lie on your back, arms up, hips and knees bent to 90 degrees.",
+        "Brace as if about to be poked in the stomach.",
+        "Move slowly while keeping ribs and pelvis steady.",
+        "Breathe steadily throughout."
+      ],
+      "form_cues": [
+        "Neutral spine; no sagging.",
+        "Slow and controlled beats fast."
+      ],
+      "common_mistakes": [
+        "Holding your breath.",
+        "Letting the lower back arch.",
+        "Moving too quickly."
+      ],
+      "alternatives": [
+        "bird_dog",
+        "plank",
+        "mountain_climber"
+      ],
+      "progressions": [
+        "mountain_climber"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "6-10 each side",
+      "default_duration_seconds": null,
+      "rest_seconds": 45,
+      "caution_tags": [
+        "back"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Neutral spine; no sagging.",
+          "Slow and controlled beats fast."
+        ]
+      }
+    },
+    {
+      "id": "bird_dog",
+      "slug": "bird_dog",
+      "name": "Bird dog",
+      "category": "core",
+      "primary_muscles": [
+        "core"
+      ],
+      "secondary_muscles": [
+        "glutes",
+        "back"
+      ],
+      "movement_pattern": "core_anti_extension",
+      "equipment": [
+        "bodyweight",
+        "yoga_mat"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Start on hands and knees with a neutral spine.",
+        "Brace as if about to be poked in the stomach.",
+        "Move slowly while keeping ribs and pelvis steady.",
+        "Breathe steadily throughout."
+      ],
+      "form_cues": [
+        "Neutral spine; no sagging.",
+        "Slow and controlled beats fast."
+      ],
+      "common_mistakes": [
+        "Holding your breath.",
+        "Letting the lower back arch.",
+        "Moving too quickly."
+      ],
+      "alternatives": [
+        "dead_bug",
+        "plank",
+        "mountain_climber"
+      ],
+      "progressions": [
+        "mountain_climber"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "6-10 each side",
+      "default_duration_seconds": null,
+      "rest_seconds": 45,
+      "caution_tags": [
+        "wrist",
+        "knee"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Neutral spine; no sagging.",
+          "Slow and controlled beats fast."
+        ]
+      }
+    },
+    {
+      "id": "plank",
+      "slug": "plank",
+      "name": "Plank",
+      "category": "core",
+      "primary_muscles": [
+        "core"
+      ],
+      "secondary_muscles": [
+        "shoulders",
+        "glutes"
+      ],
+      "movement_pattern": "core_anti_extension",
+      "equipment": [
+        "bodyweight",
+        "yoga_mat"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Rest on forearms with elbows under shoulders.",
+        "Brace as if about to be poked in the stomach.",
+        "Move slowly while keeping ribs and pelvis steady.",
+        "Breathe steadily throughout."
+      ],
+      "form_cues": [
+        "Neutral spine; no sagging.",
+        "Slow and controlled beats fast."
+      ],
+      "common_mistakes": [
+        "Holding your breath.",
+        "Letting the lower back arch.",
+        "Moving too quickly."
+      ],
+      "alternatives": [
+        "bird_dog",
+        "dead_bug",
+        "mountain_climber"
+      ],
+      "progressions": [
+        "mountain_climber"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": null,
+      "default_duration_seconds": 30,
+      "rest_seconds": 45,
+      "caution_tags": [
+        "shoulder",
+        "back"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Neutral spine; no sagging.",
+          "Slow and controlled beats fast."
+        ]
+      }
+    },
+    {
+      "id": "side_plank",
+      "slug": "side_plank",
+      "name": "Side plank",
+      "category": "core",
+      "primary_muscles": [
+        "core"
+      ],
+      "secondary_muscles": [
+        "shoulders",
+        "glutes"
+      ],
+      "movement_pattern": "core_anti_rotation",
+      "equipment": [
+        "bodyweight",
+        "yoga_mat"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "intermediate",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Lie on one side propped on your forearm.",
+        "Brace your core and keep hips and shoulders square.",
+        "Move arms or body slowly against rotation.",
+        "Return with control."
+      ],
+      "form_cues": [
+        "Resist twisting.",
+        "Glutes squeezed."
+      ],
+      "common_mistakes": [
+        "Rotating hips or shoulders.",
+        "Holding your breath."
+      ],
+      "alternatives": [
+        "cable_woodchop",
+        "pallof_press"
+      ],
+      "progressions": [],
+      "regressions": [
+        "pallof_press"
+      ],
+      "default_sets": 3,
+      "default_reps": "20-40 seconds each side",
+      "default_duration_seconds": null,
+      "rest_seconds": 45,
+      "caution_tags": [
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Resist twisting.",
+          "Glutes squeezed."
+        ]
+      }
+    },
+    {
+      "id": "pallof_press",
+      "slug": "pallof_press",
+      "name": "Pallof press",
+      "category": "core",
+      "primary_muscles": [
+        "core"
+      ],
+      "secondary_muscles": [
+        "shoulders"
+      ],
+      "movement_pattern": "core_anti_rotation",
+      "equipment": [
+        "resistance_band"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Anchor a band at chest height and stand side-on to it.",
+        "Brace your core and keep hips and shoulders square.",
+        "Move arms or body slowly against rotation.",
+        "Return with control."
+      ],
+      "form_cues": [
+        "Resist twisting.",
+        "Glutes squeezed."
+      ],
+      "common_mistakes": [
+        "Rotating hips or shoulders.",
+        "Holding your breath."
+      ],
+      "alternatives": [
+        "cable_woodchop",
+        "side_plank"
+      ],
+      "progressions": [
+        "cable_woodchop",
+        "side_plank"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "8-12 each side",
+      "default_duration_seconds": null,
+      "rest_seconds": 45,
+      "caution_tags": [
+        "back"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Resist twisting.",
+          "Glutes squeezed."
+        ]
+      }
+    },
+    {
+      "id": "cable_woodchop",
+      "slug": "cable_woodchop",
+      "name": "Cable woodchop",
+      "category": "core",
+      "primary_muscles": [
+        "core"
+      ],
+      "secondary_muscles": [
+        "shoulders"
+      ],
+      "movement_pattern": "core_anti_rotation",
+      "equipment": [
+        "cable_machine"
+      ],
+      "locations": [
+        "gym"
+      ],
+      "difficulty": "intermediate",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Set a cable high and stand side-on holding the handle.",
+        "Brace your core and keep hips and shoulders square.",
+        "Move arms or body slowly against rotation.",
+        "Return with control."
+      ],
+      "form_cues": [
+        "Resist twisting.",
+        "Glutes squeezed."
+      ],
+      "common_mistakes": [
+        "Rotating hips or shoulders.",
+        "Holding your breath."
+      ],
+      "alternatives": [
+        "side_plank",
+        "pallof_press"
+      ],
+      "progressions": [],
+      "regressions": [
+        "pallof_press"
+      ],
+      "default_sets": 3,
+      "default_reps": "8-12 each side",
+      "default_duration_seconds": null,
+      "rest_seconds": 60,
+      "caution_tags": [
+        "back",
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Resist twisting.",
+          "Glutes squeezed."
+        ]
+      }
+    },
+    {
+      "id": "hanging_knee_raise",
+      "slug": "hanging_knee_raise",
+      "name": "Hanging knee raise",
+      "category": "core",
+      "primary_muscles": [
+        "core"
+      ],
+      "secondary_muscles": [
+        "hip_flexors",
+        "forearms"
+      ],
+      "movement_pattern": "core_flexion",
+      "equipment": [
+        "pull_up_bar"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "intermediate",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Hang from a bar with straight arms.",
+        "Curl or lift using your trunk muscles.",
+        "Exhale as you contract.",
+        "Lower slowly."
+      ],
+      "form_cues": [
+        "Move with control, not momentum.",
+        "Neck relaxed."
+      ],
+      "common_mistakes": [
+        "Pulling on the neck.",
+        "Swinging legs."
+      ],
+      "alternatives": [
+        "bicycle_crunch"
+      ],
+      "progressions": [],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "8-12",
+      "default_duration_seconds": null,
+      "rest_seconds": 75,
+      "caution_tags": [
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Move with control, not momentum.",
+          "Neck relaxed."
+        ]
+      }
+    },
+    {
+      "id": "bicycle_crunch",
+      "slug": "bicycle_crunch",
+      "name": "Bicycle crunch",
+      "category": "core",
+      "primary_muscles": [
+        "core"
+      ],
+      "secondary_muscles": [
+        "hip_flexors"
+      ],
+      "movement_pattern": "core_flexion",
+      "equipment": [
+        "bodyweight",
+        "yoga_mat"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "intermediate",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Lie on your back with hands lightly behind your head.",
+        "Curl or lift using your trunk muscles.",
+        "Exhale as you contract.",
+        "Lower slowly."
+      ],
+      "form_cues": [
+        "Move with control, not momentum.",
+        "Neck relaxed."
+      ],
+      "common_mistakes": [
+        "Pulling on the neck.",
+        "Swinging legs."
+      ],
+      "alternatives": [
+        "hanging_knee_raise"
+      ],
+      "progressions": [],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "10-16 total",
+      "default_duration_seconds": null,
+      "rest_seconds": 45,
+      "caution_tags": [
+        "neck",
+        "back"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Move with control, not momentum.",
+          "Neck relaxed."
+        ]
+      }
+    },
+    {
+      "id": "mountain_climber",
+      "slug": "mountain_climber",
+      "name": "Mountain climber",
+      "category": "core",
+      "primary_muscles": [
+        "core"
+      ],
+      "secondary_muscles": [
+        "shoulders",
+        "hip_flexors"
+      ],
+      "movement_pattern": "core_anti_extension",
+      "equipment": [
+        "bodyweight"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "intermediate",
+      "impact_level": "moderate",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Start in a high plank position.",
+        "Brace as if about to be poked in the stomach.",
+        "Move slowly while keeping ribs and pelvis steady.",
+        "Breathe steadily throughout."
+      ],
+      "form_cues": [
+        "Neutral spine; no sagging.",
+        "Slow and controlled beats fast."
+      ],
+      "common_mistakes": [
+        "Holding your breath.",
+        "Letting the lower back arch.",
+        "Moving too quickly."
+      ],
+      "alternatives": [
+        "bird_dog",
+        "dead_bug",
+        "plank"
+      ],
+      "progressions": [],
+      "regressions": [
+        "bird_dog",
+        "dead_bug"
+      ],
+      "default_sets": 3,
+      "default_reps": "20-40 seconds",
+      "default_duration_seconds": null,
+      "rest_seconds": 60,
+      "caution_tags": [
+        "wrist",
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Neutral spine; no sagging.",
+          "Slow and controlled beats fast."
+        ]
+      }
+    },
+    {
+      "id": "farmer_carry",
+      "slug": "farmer_carry",
+      "name": "Farmer carry",
+      "category": "core",
+      "primary_muscles": [
+        "forearms",
+        "core"
+      ],
+      "secondary_muscles": [
+        "shoulders",
+        "glutes"
+      ],
+      "movement_pattern": "carry",
+      "equipment": [
+        "dumbbells"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Hold a dumbbell in each hand by your sides.",
+        "Stand tall, shoulders down, ribs stacked over pelvis.",
+        "Walk with short, controlled steps.",
+        "Set the weight down with a hip hinge."
+      ],
+      "form_cues": [
+        "Grip hard and stay tall.",
+        "Do not lean away from the load."
+      ],
+      "common_mistakes": [
+        "Shrugging or leaning.",
+        "Rushing with poor posture."
+      ],
+      "alternatives": [
+        "suitcase_carry"
+      ],
+      "progressions": [],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "30-45 seconds",
+      "default_duration_seconds": null,
+      "rest_seconds": 75,
+      "caution_tags": [
+        "grip"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Grip hard and stay tall.",
+          "Do not lean away from the load."
+        ]
+      }
+    },
+    {
+      "id": "suitcase_carry",
+      "slug": "suitcase_carry",
+      "name": "Suitcase carry",
+      "category": "core",
+      "primary_muscles": [
+        "core",
+        "forearms"
+      ],
+      "secondary_muscles": [
+        "shoulders"
+      ],
+      "movement_pattern": "carry",
+      "equipment": [
+        "dumbbells"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Hold one dumbbell by your side like a suitcase.",
+        "Stand tall, shoulders down, ribs stacked over pelvis.",
+        "Walk with short, controlled steps.",
+        "Set the weight down with a hip hinge."
+      ],
+      "form_cues": [
+        "Grip hard and stay tall.",
+        "Do not lean away from the load."
+      ],
+      "common_mistakes": [
+        "Shrugging or leaning.",
+        "Rushing with poor posture."
+      ],
+      "alternatives": [
+        "farmer_carry"
+      ],
+      "progressions": [],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "30 seconds each side",
+      "default_duration_seconds": null,
+      "rest_seconds": 60,
+      "caution_tags": [
+        "back",
+        "grip"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Grip hard and stay tall.",
+          "Do not lean away from the load."
+        ]
+      }
+    },
+    {
+      "id": "brisk_walk",
+      "slug": "brisk_walk",
+      "name": "Brisk walk",
+      "category": "cardio",
+      "primary_muscles": [
+        "cardiovascular"
+      ],
+      "secondary_muscles": [
+        "legs"
+      ],
+      "movement_pattern": "cardio_steady",
+      "equipment": [
+        "bodyweight"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Walk on a flat, even surface at a pace where you can speak in short sentences.",
+        "Build intensity gradually over the first few minutes.",
+        "Keep a pace where breathing is elevated but controlled.",
+        "Cool down and stretch gently afterwards."
+      ],
+      "form_cues": [
+        "Use the talk test: short sentences should be possible.",
+        "Stop if dizzy or in pain."
+      ],
+      "common_mistakes": [
+        "Starting too hard.",
+        "Ignoring pain or dizziness.",
+        "Poor posture when fatigued."
+      ],
+      "alternatives": [
+        "elliptical",
+        "incline_treadmill_walk",
+        "marching_in_place"
+      ],
+      "progressions": [],
+      "regressions": [],
+      "default_sets": 1,
+      "default_reps": null,
+      "default_duration_seconds": 1200,
+      "rest_seconds": 0,
+      "caution_tags": [
+        "knee",
+        "ankle"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Use the talk test: short sentences should be possible.",
+          "Stop if dizzy or in pain."
+        ]
+      }
+    },
+    {
+      "id": "marching_in_place",
+      "slug": "marching_in_place",
+      "name": "Marching in place",
+      "category": "cardio",
+      "primary_muscles": [
+        "cardiovascular"
+      ],
+      "secondary_muscles": [
+        "legs",
+        "core"
+      ],
+      "movement_pattern": "cardio_steady",
+      "equipment": [
+        "bodyweight"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Stand tall near support if needed.",
+        "Build intensity gradually over the first few minutes.",
+        "Keep a pace where breathing is elevated but controlled.",
+        "Cool down and stretch gently afterwards."
+      ],
+      "form_cues": [
+        "Use the talk test: short sentences should be possible.",
+        "Stop if dizzy or in pain."
+      ],
+      "common_mistakes": [
+        "Starting too hard.",
+        "Ignoring pain or dizziness.",
+        "Poor posture when fatigued."
+      ],
+      "alternatives": [
+        "brisk_walk",
+        "elliptical",
+        "incline_treadmill_walk"
+      ],
+      "progressions": [],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": null,
+      "default_duration_seconds": 60,
+      "rest_seconds": 45,
+      "caution_tags": [
+        "balance"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Use the talk test: short sentences should be possible.",
+          "Stop if dizzy or in pain."
+        ]
+      }
+    },
+    {
+      "id": "stationary_cycle",
+      "slug": "stationary_cycle",
+      "name": "Stationary cycle",
+      "category": "cardio",
+      "primary_muscles": [
+        "cardiovascular",
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "glutes",
+        "calves"
+      ],
+      "movement_pattern": "cardio_steady",
+      "equipment": [
+        "stationary_cycle"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Adjust the seat so your knee stays slightly bent at the bottom.",
+        "Build intensity gradually over the first few minutes.",
+        "Keep a pace where breathing is elevated but controlled.",
+        "Cool down and stretch gently afterwards."
+      ],
+      "form_cues": [
+        "Use the talk test: short sentences should be possible.",
+        "Stop if dizzy or in pain."
+      ],
+      "common_mistakes": [
+        "Starting too hard.",
+        "Ignoring pain or dizziness.",
+        "Poor posture when fatigued."
+      ],
+      "alternatives": [
+        "brisk_walk",
+        "elliptical",
+        "incline_treadmill_walk"
+      ],
+      "progressions": [],
+      "regressions": [],
+      "default_sets": 1,
+      "default_reps": null,
+      "default_duration_seconds": 1200,
+      "rest_seconds": 0,
+      "caution_tags": [
+        "knee"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Use the talk test: short sentences should be possible.",
+          "Stop if dizzy or in pain."
+        ]
+      }
+    },
+    {
+      "id": "incline_treadmill_walk",
+      "slug": "incline_treadmill_walk",
+      "name": "Incline treadmill walk",
+      "category": "cardio",
+      "primary_muscles": [
+        "cardiovascular",
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "calves"
+      ],
+      "movement_pattern": "cardio_steady",
+      "equipment": [
+        "treadmill"
+      ],
+      "locations": [
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Set a modest incline and a comfortable walking speed; hold rails only for balance.",
+        "Build intensity gradually over the first few minutes.",
+        "Keep a pace where breathing is elevated but controlled.",
+        "Cool down and stretch gently afterwards."
+      ],
+      "form_cues": [
+        "Use the talk test: short sentences should be possible.",
+        "Stop if dizzy or in pain."
+      ],
+      "common_mistakes": [
+        "Starting too hard.",
+        "Ignoring pain or dizziness.",
+        "Poor posture when fatigued."
+      ],
+      "alternatives": [
+        "brisk_walk",
+        "elliptical",
+        "marching_in_place"
+      ],
+      "progressions": [],
+      "regressions": [],
+      "default_sets": 1,
+      "default_reps": null,
+      "default_duration_seconds": 1200,
+      "rest_seconds": 0,
+      "caution_tags": [
+        "knee",
+        "ankle"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Use the talk test: short sentences should be possible.",
+          "Stop if dizzy or in pain."
+        ]
+      }
+    },
+    {
+      "id": "elliptical",
+      "slug": "elliptical",
+      "name": "Elliptical trainer",
+      "category": "cardio",
+      "primary_muscles": [
+        "cardiovascular",
+        "legs"
+      ],
+      "secondary_muscles": [
+        "glutes"
+      ],
+      "movement_pattern": "cardio_steady",
+      "equipment": [
+        "elliptical"
+      ],
+      "locations": [
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Step on and hold the handles lightly.",
+        "Build intensity gradually over the first few minutes.",
+        "Keep a pace where breathing is elevated but controlled.",
+        "Cool down and stretch gently afterwards."
+      ],
+      "form_cues": [
+        "Use the talk test: short sentences should be possible.",
+        "Stop if dizzy or in pain."
+      ],
+      "common_mistakes": [
+        "Starting too hard.",
+        "Ignoring pain or dizziness.",
+        "Poor posture when fatigued."
+      ],
+      "alternatives": [
+        "brisk_walk",
+        "incline_treadmill_walk",
+        "marching_in_place"
+      ],
+      "progressions": [],
+      "regressions": [],
+      "default_sets": 1,
+      "default_reps": null,
+      "default_duration_seconds": 1200,
+      "rest_seconds": 0,
+      "caution_tags": [
+        "knee"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Use the talk test: short sentences should be possible.",
+          "Stop if dizzy or in pain."
+        ]
+      }
+    },
+    {
+      "id": "step_touch",
+      "slug": "step_touch",
+      "name": "Step touch",
+      "category": "cardio",
+      "primary_muscles": [
+        "cardiovascular"
+      ],
+      "secondary_muscles": [
+        "legs"
+      ],
+      "movement_pattern": "cardio_interval",
+      "equipment": [
+        "bodyweight"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Stand tall with space on both sides.",
+        "Work at a challenging but controlled effort for the interval.",
+        "Recover fully during rest periods.",
+        "Keep form crisp as fatigue builds."
+      ],
+      "form_cues": [
+        "Quality over speed.",
+        "Breathe rhythmically."
+      ],
+      "common_mistakes": [
+        "Going all-out in round one.",
+        "Letting form collapse.",
+        "Skipping recovery."
+      ],
+      "alternatives": [
+        "high_knees_low_impact",
+        "low_impact_jumping_jack",
+        "shadow_boxing"
+      ],
+      "progressions": [
+        "jumping_jack",
+        "modified_burpee"
+      ],
+      "regressions": [],
+      "default_sets": 4,
+      "default_reps": null,
+      "default_duration_seconds": 40,
+      "rest_seconds": 40,
+      "caution_tags": [
+        "balance"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Quality over speed.",
+          "Breathe rhythmically."
+        ]
+      }
+    },
+    {
+      "id": "low_impact_jumping_jack",
+      "slug": "low_impact_jumping_jack",
+      "name": "Low-impact jumping jack",
+      "category": "cardio",
+      "primary_muscles": [
+        "cardiovascular"
+      ],
+      "secondary_muscles": [
+        "legs",
+        "shoulders"
+      ],
+      "movement_pattern": "cardio_interval",
+      "equipment": [
+        "bodyweight"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Stand tall with arms by your sides.",
+        "Work at a challenging but controlled effort for the interval.",
+        "Recover fully during rest periods.",
+        "Keep form crisp as fatigue builds."
+      ],
+      "form_cues": [
+        "Quality over speed.",
+        "Breathe rhythmically."
+      ],
+      "common_mistakes": [
+        "Going all-out in round one.",
+        "Letting form collapse.",
+        "Skipping recovery."
+      ],
+      "alternatives": [
+        "high_knees_low_impact",
+        "shadow_boxing",
+        "step_touch"
+      ],
+      "progressions": [
+        "jumping_jack",
+        "modified_burpee"
+      ],
+      "regressions": [],
+      "default_sets": 4,
+      "default_reps": null,
+      "default_duration_seconds": 40,
+      "rest_seconds": 40,
+      "caution_tags": [
+        "shoulder",
+        "balance"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Quality over speed.",
+          "Breathe rhythmically."
+        ]
+      }
+    },
+    {
+      "id": "jumping_jack",
+      "slug": "jumping_jack",
+      "name": "Jumping jack",
+      "category": "cardio",
+      "primary_muscles": [
+        "cardiovascular"
+      ],
+      "secondary_muscles": [
+        "legs",
+        "shoulders"
+      ],
+      "movement_pattern": "cardio_interval",
+      "equipment": [
+        "bodyweight"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "intermediate",
+      "impact_level": "high",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Stand tall with feet together and arms by your sides.",
+        "Work at a challenging but controlled effort for the interval.",
+        "Recover fully during rest periods.",
+        "Keep form crisp as fatigue builds."
+      ],
+      "form_cues": [
+        "Quality over speed.",
+        "Breathe rhythmically."
+      ],
+      "common_mistakes": [
+        "Going all-out in round one.",
+        "Letting form collapse.",
+        "Skipping recovery."
+      ],
+      "alternatives": [
+        "modified_burpee",
+        "burpee",
+        "high_knees_low_impact"
+      ],
+      "progressions": [
+        "burpee"
+      ],
+      "regressions": [
+        "high_knees_low_impact",
+        "low_impact_jumping_jack"
+      ],
+      "default_sets": 4,
+      "default_reps": null,
+      "default_duration_seconds": 40,
+      "rest_seconds": 40,
+      "caution_tags": [
+        "knee",
+        "ankle",
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Quality over speed.",
+          "Breathe rhythmically."
+        ]
+      }
+    },
+    {
+      "id": "modified_burpee",
+      "slug": "modified_burpee",
+      "name": "Modified burpee",
+      "category": "cardio",
+      "primary_muscles": [
+        "cardiovascular",
+        "full_body"
+      ],
+      "secondary_muscles": [
+        "core"
+      ],
+      "movement_pattern": "cardio_interval",
+      "equipment": [
+        "bodyweight",
+        "chair"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "intermediate",
+      "impact_level": "moderate",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Stand facing a sturdy chair or counter.",
+        "Work at a challenging but controlled effort for the interval.",
+        "Recover fully during rest periods.",
+        "Keep form crisp as fatigue builds."
+      ],
+      "form_cues": [
+        "Quality over speed.",
+        "Breathe rhythmically."
+      ],
+      "common_mistakes": [
+        "Going all-out in round one.",
+        "Letting form collapse.",
+        "Skipping recovery."
+      ],
+      "alternatives": [
+        "jumping_jack",
+        "burpee",
+        "high_knees_low_impact"
+      ],
+      "progressions": [
+        "burpee"
+      ],
+      "regressions": [
+        "high_knees_low_impact",
+        "low_impact_jumping_jack"
+      ],
+      "default_sets": 4,
+      "default_reps": "6-10",
+      "default_duration_seconds": null,
+      "rest_seconds": 60,
+      "caution_tags": [
+        "wrist",
+        "knee",
+        "back"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Quality over speed.",
+          "Breathe rhythmically."
+        ]
+      }
+    },
+    {
+      "id": "burpee",
+      "slug": "burpee",
+      "name": "Burpee",
+      "category": "cardio",
+      "primary_muscles": [
+        "cardiovascular",
+        "full_body"
+      ],
+      "secondary_muscles": [
+        "core"
+      ],
+      "movement_pattern": "cardio_interval",
+      "equipment": [
+        "bodyweight"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "advanced",
+      "impact_level": "high",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Stand tall with clear floor space.",
+        "Work at a challenging but controlled effort for the interval.",
+        "Recover fully during rest periods.",
+        "Keep form crisp as fatigue builds."
+      ],
+      "form_cues": [
+        "Quality over speed.",
+        "Breathe rhythmically."
+      ],
+      "common_mistakes": [
+        "Going all-out in round one.",
+        "Letting form collapse.",
+        "Skipping recovery."
+      ],
+      "alternatives": [
+        "jumping_jack",
+        "modified_burpee",
+        "high_knees_low_impact"
+      ],
+      "progressions": [],
+      "regressions": [
+        "jumping_jack",
+        "modified_burpee"
+      ],
+      "default_sets": 4,
+      "default_reps": "6-12",
+      "default_duration_seconds": null,
+      "rest_seconds": 75,
+      "caution_tags": [
+        "wrist",
+        "knee",
+        "back",
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Quality over speed.",
+          "Breathe rhythmically."
+        ]
+      }
+    },
+    {
+      "id": "high_knees_low_impact",
+      "slug": "high_knees_low_impact",
+      "name": "Low-impact high knees",
+      "category": "cardio",
+      "primary_muscles": [
+        "cardiovascular"
+      ],
+      "secondary_muscles": [
+        "hip_flexors",
+        "core"
+      ],
+      "movement_pattern": "cardio_interval",
+      "equipment": [
+        "bodyweight"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Stand tall near support if needed.",
+        "Work at a challenging but controlled effort for the interval.",
+        "Recover fully during rest periods.",
+        "Keep form crisp as fatigue builds."
+      ],
+      "form_cues": [
+        "Quality over speed.",
+        "Breathe rhythmically."
+      ],
+      "common_mistakes": [
+        "Going all-out in round one.",
+        "Letting form collapse.",
+        "Skipping recovery."
+      ],
+      "alternatives": [
+        "low_impact_jumping_jack",
+        "shadow_boxing",
+        "step_touch"
+      ],
+      "progressions": [
+        "jumping_jack",
+        "modified_burpee"
+      ],
+      "regressions": [],
+      "default_sets": 4,
+      "default_reps": null,
+      "default_duration_seconds": 40,
+      "rest_seconds": 40,
+      "caution_tags": [
+        "knee",
+        "balance"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Quality over speed.",
+          "Breathe rhythmically."
+        ]
+      }
+    },
+    {
+      "id": "shadow_boxing",
+      "slug": "shadow_boxing",
+      "name": "Shadow boxing",
+      "category": "cardio",
+      "primary_muscles": [
+        "cardiovascular",
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "core"
+      ],
+      "movement_pattern": "cardio_interval",
+      "equipment": [
+        "bodyweight"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Stand in a staggered stance with hands up.",
+        "Work at a challenging but controlled effort for the interval.",
+        "Recover fully during rest periods.",
+        "Keep form crisp as fatigue builds."
+      ],
+      "form_cues": [
+        "Quality over speed.",
+        "Breathe rhythmically."
+      ],
+      "common_mistakes": [
+        "Going all-out in round one.",
+        "Letting form collapse.",
+        "Skipping recovery."
+      ],
+      "alternatives": [
+        "high_knees_low_impact",
+        "low_impact_jumping_jack",
+        "step_touch"
+      ],
+      "progressions": [
+        "jumping_jack",
+        "modified_burpee"
+      ],
+      "regressions": [],
+      "default_sets": 4,
+      "default_reps": null,
+      "default_duration_seconds": 45,
+      "rest_seconds": 45,
+      "caution_tags": [
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Quality over speed.",
+          "Breathe rhythmically."
+        ]
+      }
+    },
+    {
+      "id": "cat_cow",
+      "slug": "cat_cow",
+      "name": "Cat-cow",
+      "category": "mobility",
+      "primary_muscles": [
+        "spine"
+      ],
+      "secondary_muscles": [
+        "core"
+      ],
+      "movement_pattern": "mobility",
+      "equipment": [
+        "bodyweight",
+        "yoga_mat"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Start on hands and knees.",
+        "Move slowly into a gentle stretch or range.",
+        "Breathe and relax; never force range.",
+        "Return to the start with control."
+      ],
+      "form_cues": [
+        "Mild tension only, never sharp pain.",
+        "Slow breathing."
+      ],
+      "common_mistakes": [
+        "Forcing or bouncing into range.",
+        "Holding your breath."
+      ],
+      "alternatives": [
+        "ankle_rocks",
+        "childs_pose",
+        "doorway_chest_stretch"
+      ],
+      "progressions": [
+        "hip_90_90"
+      ],
+      "regressions": [],
+      "default_sets": 2,
+      "default_reps": "6-10 slow reps",
+      "default_duration_seconds": null,
+      "rest_seconds": 30,
+      "caution_tags": [
+        "wrist",
+        "knee"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Mild tension only, never sharp pain.",
+          "Slow breathing."
+        ]
+      }
+    },
+    {
+      "id": "thoracic_open_book",
+      "slug": "thoracic_open_book",
+      "name": "Thoracic open book",
+      "category": "mobility",
+      "primary_muscles": [
+        "upper_back"
+      ],
+      "secondary_muscles": [
+        "shoulders"
+      ],
+      "movement_pattern": "mobility",
+      "equipment": [
+        "bodyweight",
+        "yoga_mat"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Lie on one side with knees bent and arms extended in front.",
+        "Move slowly into a gentle stretch or range.",
+        "Breathe and relax; never force range.",
+        "Return to the start with control."
+      ],
+      "form_cues": [
+        "Mild tension only, never sharp pain.",
+        "Slow breathing."
+      ],
+      "common_mistakes": [
+        "Forcing or bouncing into range.",
+        "Holding your breath."
+      ],
+      "alternatives": [
+        "ankle_rocks",
+        "cat_cow",
+        "childs_pose"
+      ],
+      "progressions": [
+        "hip_90_90"
+      ],
+      "regressions": [],
+      "default_sets": 2,
+      "default_reps": "6-8 each side",
+      "default_duration_seconds": null,
+      "rest_seconds": 30,
+      "caution_tags": [
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Mild tension only, never sharp pain.",
+          "Slow breathing."
+        ]
+      }
+    },
+    {
+      "id": "shoulder_circles",
+      "slug": "shoulder_circles",
+      "name": "Shoulder circles",
+      "category": "mobility",
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "secondary_muscles": [],
+      "movement_pattern": "mobility",
+      "equipment": [
+        "bodyweight"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Stand or sit tall with arms relaxed.",
+        "Move slowly into a gentle stretch or range.",
+        "Breathe and relax; never force range.",
+        "Return to the start with control."
+      ],
+      "form_cues": [
+        "Mild tension only, never sharp pain.",
+        "Slow breathing."
+      ],
+      "common_mistakes": [
+        "Forcing or bouncing into range.",
+        "Holding your breath."
+      ],
+      "alternatives": [
+        "ankle_rocks",
+        "cat_cow",
+        "childs_pose"
+      ],
+      "progressions": [
+        "hip_90_90"
+      ],
+      "regressions": [],
+      "default_sets": 2,
+      "default_reps": "8-10 each direction",
+      "default_duration_seconds": null,
+      "rest_seconds": 20,
+      "caution_tags": [
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Mild tension only, never sharp pain.",
+          "Slow breathing."
+        ]
+      }
+    },
+    {
+      "id": "wall_angels",
+      "slug": "wall_angels",
+      "name": "Wall angels",
+      "category": "mobility",
+      "primary_muscles": [
+        "shoulders",
+        "upper_back"
+      ],
+      "secondary_muscles": [],
+      "movement_pattern": "mobility",
+      "equipment": [
+        "bodyweight",
+        "wall"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Stand with your back, head and arms against a wall.",
+        "Move slowly into a gentle stretch or range.",
+        "Breathe and relax; never force range.",
+        "Return to the start with control."
+      ],
+      "form_cues": [
+        "Mild tension only, never sharp pain.",
+        "Slow breathing."
+      ],
+      "common_mistakes": [
+        "Forcing or bouncing into range.",
+        "Holding your breath."
+      ],
+      "alternatives": [
+        "ankle_rocks",
+        "cat_cow",
+        "childs_pose"
+      ],
+      "progressions": [
+        "hip_90_90"
+      ],
+      "regressions": [],
+      "default_sets": 2,
+      "default_reps": "8-12",
+      "default_duration_seconds": null,
+      "rest_seconds": 30,
+      "caution_tags": [
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Mild tension only, never sharp pain.",
+          "Slow breathing."
+        ]
+      }
+    },
+    {
+      "id": "hip_90_90",
+      "slug": "hip_90_90",
+      "name": "90/90 hip switches",
+      "category": "mobility",
+      "primary_muscles": [
+        "hips"
+      ],
+      "secondary_muscles": [
+        "glutes"
+      ],
+      "movement_pattern": "mobility",
+      "equipment": [
+        "bodyweight",
+        "yoga_mat"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "intermediate",
+      "impact_level": "low",
+      "older_adult_friendly": false,
+      "instructions": [
+        "Sit with both knees bent at 90 degrees, one leg in front and one behind.",
+        "Move slowly into a gentle stretch or range.",
+        "Breathe and relax; never force range.",
+        "Return to the start with control."
+      ],
+      "form_cues": [
+        "Mild tension only, never sharp pain.",
+        "Slow breathing."
+      ],
+      "common_mistakes": [
+        "Forcing or bouncing into range.",
+        "Holding your breath."
+      ],
+      "alternatives": [
+        "ankle_rocks",
+        "cat_cow",
+        "childs_pose"
+      ],
+      "progressions": [],
+      "regressions": [
+        "ankle_rocks",
+        "cat_cow"
+      ],
+      "default_sets": 2,
+      "default_reps": "6-8 each side",
+      "default_duration_seconds": null,
+      "rest_seconds": 30,
+      "caution_tags": [
+        "hip",
+        "knee"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Mild tension only, never sharp pain.",
+          "Slow breathing."
+        ]
+      }
+    },
+    {
+      "id": "ankle_rocks",
+      "slug": "ankle_rocks",
+      "name": "Ankle rocks",
+      "category": "mobility",
+      "primary_muscles": [
+        "ankles"
+      ],
+      "secondary_muscles": [
+        "calves"
+      ],
+      "movement_pattern": "mobility",
+      "equipment": [
+        "bodyweight",
+        "wall"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Face a wall in a staggered stance, front heel down.",
+        "Move slowly into a gentle stretch or range.",
+        "Breathe and relax; never force range.",
+        "Return to the start with control."
+      ],
+      "form_cues": [
+        "Mild tension only, never sharp pain.",
+        "Slow breathing."
+      ],
+      "common_mistakes": [
+        "Forcing or bouncing into range.",
+        "Holding your breath."
+      ],
+      "alternatives": [
+        "cat_cow",
+        "childs_pose",
+        "doorway_chest_stretch"
+      ],
+      "progressions": [
+        "hip_90_90"
+      ],
+      "regressions": [],
+      "default_sets": 2,
+      "default_reps": "8-10 each side",
+      "default_duration_seconds": null,
+      "rest_seconds": 20,
+      "caution_tags": [
+        "ankle",
+        "knee"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Mild tension only, never sharp pain.",
+          "Slow breathing."
+        ]
+      }
+    },
+    {
+      "id": "standing_calf_stretch",
+      "slug": "standing_calf_stretch",
+      "name": "Standing calf stretch",
+      "category": "mobility",
+      "primary_muscles": [
+        "calves"
+      ],
+      "secondary_muscles": [
+        "ankles"
+      ],
+      "movement_pattern": "mobility",
+      "equipment": [
+        "bodyweight",
+        "wall"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Face a wall in a staggered stance with the back heel pressed down.",
+        "Move slowly into a gentle stretch or range.",
+        "Breathe and relax; never force range.",
+        "Return to the start with control."
+      ],
+      "form_cues": [
+        "Mild tension only, never sharp pain.",
+        "Slow breathing."
+      ],
+      "common_mistakes": [
+        "Forcing or bouncing into range.",
+        "Holding your breath."
+      ],
+      "alternatives": [
+        "ankle_rocks",
+        "cat_cow",
+        "childs_pose"
+      ],
+      "progressions": [
+        "hip_90_90"
+      ],
+      "regressions": [],
+      "default_sets": 2,
+      "default_reps": "30 seconds each side",
+      "default_duration_seconds": null,
+      "rest_seconds": 20,
+      "caution_tags": [
+        "ankle"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Mild tension only, never sharp pain.",
+          "Slow breathing."
+        ]
+      }
+    },
+    {
+      "id": "hamstring_stretch",
+      "slug": "hamstring_stretch",
+      "name": "Standing hamstring stretch",
+      "category": "mobility",
+      "primary_muscles": [
+        "hamstrings"
+      ],
+      "secondary_muscles": [],
+      "movement_pattern": "mobility",
+      "equipment": [
+        "bodyweight",
+        "chair"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Place one heel on the floor ahead of you, toes up, holding support.",
+        "Move slowly into a gentle stretch or range.",
+        "Breathe and relax; never force range.",
+        "Return to the start with control."
+      ],
+      "form_cues": [
+        "Mild tension only, never sharp pain.",
+        "Slow breathing."
+      ],
+      "common_mistakes": [
+        "Forcing or bouncing into range.",
+        "Holding your breath."
+      ],
+      "alternatives": [
+        "ankle_rocks",
+        "cat_cow",
+        "childs_pose"
+      ],
+      "progressions": [
+        "hip_90_90"
+      ],
+      "regressions": [],
+      "default_sets": 2,
+      "default_reps": "30 seconds each side",
+      "default_duration_seconds": null,
+      "rest_seconds": 20,
+      "caution_tags": [
+        "back",
+        "hamstring"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Mild tension only, never sharp pain.",
+          "Slow breathing."
+        ]
+      }
+    },
+    {
+      "id": "doorway_chest_stretch",
+      "slug": "doorway_chest_stretch",
+      "name": "Doorway chest stretch",
+      "category": "mobility",
+      "primary_muscles": [
+        "chest"
+      ],
+      "secondary_muscles": [
+        "shoulders"
+      ],
+      "movement_pattern": "mobility",
+      "equipment": [
+        "bodyweight",
+        "wall"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Place a forearm against a door frame or wall at shoulder height.",
+        "Move slowly into a gentle stretch or range.",
+        "Breathe and relax; never force range.",
+        "Return to the start with control."
+      ],
+      "form_cues": [
+        "Mild tension only, never sharp pain.",
+        "Slow breathing."
+      ],
+      "common_mistakes": [
+        "Forcing or bouncing into range.",
+        "Holding your breath."
+      ],
+      "alternatives": [
+        "ankle_rocks",
+        "cat_cow",
+        "childs_pose"
+      ],
+      "progressions": [
+        "hip_90_90"
+      ],
+      "regressions": [],
+      "default_sets": 2,
+      "default_reps": "30 seconds each side",
+      "default_duration_seconds": null,
+      "rest_seconds": 20,
+      "caution_tags": [
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Mild tension only, never sharp pain.",
+          "Slow breathing."
+        ]
+      }
+    },
+    {
+      "id": "childs_pose",
+      "slug": "childs_pose",
+      "name": "Child’s pose",
+      "category": "mobility",
+      "primary_muscles": [
+        "back",
+        "hips"
+      ],
+      "secondary_muscles": [
+        "shoulders"
+      ],
+      "movement_pattern": "mobility",
+      "equipment": [
+        "bodyweight",
+        "yoga_mat"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Kneel and sit your hips back toward your heels.",
+        "Move slowly into a gentle stretch or range.",
+        "Breathe and relax; never force range.",
+        "Return to the start with control."
+      ],
+      "form_cues": [
+        "Mild tension only, never sharp pain.",
+        "Slow breathing."
+      ],
+      "common_mistakes": [
+        "Forcing or bouncing into range.",
+        "Holding your breath."
+      ],
+      "alternatives": [
+        "ankle_rocks",
+        "cat_cow",
+        "doorway_chest_stretch"
+      ],
+      "progressions": [
+        "hip_90_90"
+      ],
+      "regressions": [],
+      "default_sets": 2,
+      "default_reps": null,
+      "default_duration_seconds": 45,
+      "rest_seconds": 20,
+      "caution_tags": [
+        "knee",
+        "shoulder"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Mild tension only, never sharp pain.",
+          "Slow breathing."
+        ]
+      }
+    },
+    {
+      "id": "neck_mobility",
+      "slug": "neck_mobility",
+      "name": "Gentle neck mobility",
+      "category": "mobility",
+      "primary_muscles": [
+        "neck"
+      ],
+      "secondary_muscles": [
+        "shoulders"
+      ],
+      "movement_pattern": "mobility",
+      "equipment": [
+        "bodyweight",
+        "chair"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Sit tall with shoulders relaxed.",
+        "Move slowly into a gentle stretch or range.",
+        "Breathe and relax; never force range.",
+        "Return to the start with control."
+      ],
+      "form_cues": [
+        "Mild tension only, never sharp pain.",
+        "Slow breathing."
+      ],
+      "common_mistakes": [
+        "Forcing or bouncing into range.",
+        "Holding your breath."
+      ],
+      "alternatives": [
+        "ankle_rocks",
+        "cat_cow",
+        "childs_pose"
+      ],
+      "progressions": [
+        "hip_90_90"
+      ],
+      "regressions": [],
+      "default_sets": 2,
+      "default_reps": "5-6 each direction",
+      "default_duration_seconds": null,
+      "rest_seconds": 20,
+      "caution_tags": [
+        "neck"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Mild tension only, never sharp pain.",
+          "Slow breathing."
+        ]
+      }
+    },
+    {
+      "id": "seated_spinal_twist",
+      "slug": "seated_spinal_twist",
+      "name": "Seated spinal twist",
+      "category": "mobility",
+      "primary_muscles": [
+        "spine"
+      ],
+      "secondary_muscles": [
+        "core"
+      ],
+      "movement_pattern": "mobility",
+      "equipment": [
+        "bodyweight",
+        "chair"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Sit tall on a chair with feet flat.",
+        "Move slowly into a gentle stretch or range.",
+        "Breathe and relax; never force range.",
+        "Return to the start with control."
+      ],
+      "form_cues": [
+        "Mild tension only, never sharp pain.",
+        "Slow breathing."
+      ],
+      "common_mistakes": [
+        "Forcing or bouncing into range.",
+        "Holding your breath."
+      ],
+      "alternatives": [
+        "ankle_rocks",
+        "cat_cow",
+        "childs_pose"
+      ],
+      "progressions": [
+        "hip_90_90"
+      ],
+      "regressions": [],
+      "default_sets": 2,
+      "default_reps": "20-30 seconds each side",
+      "default_duration_seconds": null,
+      "rest_seconds": 20,
+      "caution_tags": [
+        "back"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Mild tension only, never sharp pain.",
+          "Slow breathing."
+        ]
+      }
+    },
+    {
+      "id": "single_leg_balance",
+      "slug": "single_leg_balance",
+      "name": "Single-leg balance",
+      "category": "balance",
+      "primary_muscles": [
+        "ankles",
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "core"
+      ],
+      "movement_pattern": "balance",
+      "equipment": [
+        "bodyweight",
+        "chair"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Stand beside a chair or counter you can hold.",
+        "Fix your gaze on a still point.",
+        "Stand tall and breathe steadily.",
+        "Use support whenever needed."
+      ],
+      "form_cues": [
+        "Small corrections through the foot are normal.",
+        "Safety first: keep support within reach."
+      ],
+      "common_mistakes": [
+        "Holding your breath.",
+        "Practising away from support too soon."
+      ],
+      "alternatives": [
+        "heel_toe_raises",
+        "tandem_stand",
+        "tandem_walk"
+      ],
+      "progressions": [
+        "clock_reach"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "20-40 seconds each side",
+      "default_duration_seconds": null,
+      "rest_seconds": 30,
+      "caution_tags": [
+        "balance",
+        "ankle"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Small corrections through the foot are normal.",
+          "Safety first: keep support within reach."
+        ]
+      }
+    },
+    {
+      "id": "tandem_stand",
+      "slug": "tandem_stand",
+      "name": "Tandem stand",
+      "category": "balance",
+      "primary_muscles": [
+        "ankles"
+      ],
+      "secondary_muscles": [
+        "core"
+      ],
+      "movement_pattern": "balance",
+      "equipment": [
+        "bodyweight",
+        "wall"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Stand near a wall with one foot directly in front of the other, heel to toe.",
+        "Fix your gaze on a still point.",
+        "Stand tall and breathe steadily.",
+        "Use support whenever needed."
+      ],
+      "form_cues": [
+        "Small corrections through the foot are normal.",
+        "Safety first: keep support within reach."
+      ],
+      "common_mistakes": [
+        "Holding your breath.",
+        "Practising away from support too soon."
+      ],
+      "alternatives": [
+        "heel_toe_raises",
+        "single_leg_balance",
+        "tandem_walk"
+      ],
+      "progressions": [
+        "clock_reach"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "20-40 seconds each side",
+      "default_duration_seconds": null,
+      "rest_seconds": 30,
+      "caution_tags": [
+        "balance"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Small corrections through the foot are normal.",
+          "Safety first: keep support within reach."
+        ]
+      }
+    },
+    {
+      "id": "tandem_walk",
+      "slug": "tandem_walk",
+      "name": "Tandem walk",
+      "category": "balance",
+      "primary_muscles": [
+        "ankles",
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "core"
+      ],
+      "movement_pattern": "balance",
+      "equipment": [
+        "bodyweight",
+        "wall"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Walk heel-to-toe along a wall or counter for support.",
+        "Fix your gaze on a still point.",
+        "Stand tall and breathe steadily.",
+        "Use support whenever needed."
+      ],
+      "form_cues": [
+        "Small corrections through the foot are normal.",
+        "Safety first: keep support within reach."
+      ],
+      "common_mistakes": [
+        "Holding your breath.",
+        "Practising away from support too soon."
+      ],
+      "alternatives": [
+        "heel_toe_raises",
+        "single_leg_balance",
+        "tandem_stand"
+      ],
+      "progressions": [
+        "clock_reach"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "10-16 steps",
+      "default_duration_seconds": null,
+      "rest_seconds": 30,
+      "caution_tags": [
+        "balance"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Small corrections through the foot are normal.",
+          "Safety first: keep support within reach."
+        ]
+      }
+    },
+    {
+      "id": "heel_toe_raises",
+      "slug": "heel_toe_raises",
+      "name": "Heel-toe raises",
+      "category": "balance",
+      "primary_muscles": [
+        "calves",
+        "ankles"
+      ],
+      "secondary_muscles": [],
+      "movement_pattern": "balance",
+      "equipment": [
+        "bodyweight",
+        "chair"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "beginner",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Stand holding a chair for balance.",
+        "Fix your gaze on a still point.",
+        "Stand tall and breathe steadily.",
+        "Use support whenever needed."
+      ],
+      "form_cues": [
+        "Small corrections through the foot are normal.",
+        "Safety first: keep support within reach."
+      ],
+      "common_mistakes": [
+        "Holding your breath.",
+        "Practising away from support too soon."
+      ],
+      "alternatives": [
+        "single_leg_balance",
+        "tandem_stand",
+        "tandem_walk"
+      ],
+      "progressions": [
+        "clock_reach"
+      ],
+      "regressions": [],
+      "default_sets": 3,
+      "default_reps": "10-15",
+      "default_duration_seconds": null,
+      "rest_seconds": 30,
+      "caution_tags": [
+        "ankle",
+        "balance"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Small corrections through the foot are normal.",
+          "Safety first: keep support within reach."
+        ]
+      }
+    },
+    {
+      "id": "clock_reach",
+      "slug": "clock_reach",
+      "name": "Clock reach balance",
+      "category": "balance",
+      "primary_muscles": [
+        "glutes",
+        "ankles"
+      ],
+      "secondary_muscles": [
+        "core"
+      ],
+      "movement_pattern": "balance",
+      "equipment": [
+        "bodyweight",
+        "chair"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "intermediate",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Stand on one leg beside support.",
+        "Fix your gaze on a still point.",
+        "Stand tall and breathe steadily.",
+        "Use support whenever needed."
+      ],
+      "form_cues": [
+        "Small corrections through the foot are normal.",
+        "Safety first: keep support within reach."
+      ],
+      "common_mistakes": [
+        "Holding your breath.",
+        "Practising away from support too soon."
+      ],
+      "alternatives": [
+        "heel_toe_raises",
+        "single_leg_balance",
+        "tandem_stand"
+      ],
+      "progressions": [],
+      "regressions": [
+        "heel_toe_raises",
+        "single_leg_balance"
+      ],
+      "default_sets": 3,
+      "default_reps": "5 reaches each side",
+      "default_duration_seconds": null,
+      "rest_seconds": 30,
+      "caution_tags": [
+        "balance",
+        "hip"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Small corrections through the foot are normal.",
+          "Safety first: keep support within reach."
+        ]
+      }
+    },
+    {
+      "id": "supported_single_leg_deadlift",
+      "slug": "supported_single_leg_deadlift",
+      "name": "Supported single-leg deadlift",
+      "category": "balance",
+      "primary_muscles": [
+        "glutes",
+        "hamstrings"
+      ],
+      "secondary_muscles": [
+        "core",
+        "ankles"
+      ],
+      "movement_pattern": "hinge",
+      "equipment": [
+        "bodyweight",
+        "chair"
+      ],
+      "locations": [
+        "home",
+        "gym"
+      ],
+      "difficulty": "intermediate",
+      "impact_level": "low",
+      "older_adult_friendly": true,
+      "instructions": [
+        "Stand beside a chair, holding it lightly with one hand.",
+        "Push hips back with a flat back and soft knees.",
+        "Keep the load or hands close to your legs.",
+        "Squeeze glutes to stand tall."
+      ],
+      "form_cues": [
+        "Hinge, do not squat.",
+        "Neutral spine throughout."
+      ],
+      "common_mistakes": [
+        "Rounding the back.",
+        "Bending knees too much.",
+        "Hyperextending at the top."
+      ],
+      "alternatives": [
+        "band_good_morning",
+        "dumbbell_hip_thrust",
+        "barbell_deadlift"
+      ],
+      "progressions": [
+        "barbell_deadlift"
+      ],
+      "regressions": [
+        "dumbbell_romanian_deadlift",
+        "glute_bridge"
+      ],
+      "default_sets": 3,
+      "default_reps": "6-10 each side",
+      "default_duration_seconds": null,
+      "rest_seconds": 45,
+      "caution_tags": [
+        "balance",
+        "back",
+        "hamstring"
+      ],
+      "demonstration": {
+        "type": "planned",
+        "label": "Demonstration media planned",
+        "media_url": null,
+        "demo_cues": [
+          "Hinge, do not squat.",
+          "Neutral spine throughout."
+        ]
+      }
+    }
+  ]
+}

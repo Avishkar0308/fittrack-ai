@@ -5,7 +5,9 @@ import re
 from pathlib import Path
 from typing import Any, Iterable
 
-EXERCISES_PATH = Path(__file__).resolve().parents[2] / "shared" / "exercises.json"
+from .data import shared_data_path
+
+EXERCISES_PATH = shared_data_path("exercises.json")
 _DATA = json.loads(EXERCISES_PATH.read_text(encoding="utf-8"))
 EXERCISES: list[dict[str, Any]] = _DATA["exercises"]
 EXERCISE_SOURCE_NOTE = _DATA["source_note"]

@@ -31,8 +31,8 @@ def test_health() -> None:
     assert response.json() == {
         "status": "ok",
         "service": "fittrack-ai-api",
-        "version": "0.9.0",
-        "phase": 9,
+        "version": "1.0.0",
+        "phase": 10,
     }
 
 
@@ -40,7 +40,7 @@ def test_meta_is_honest_about_phase_scope() -> None:
     response = client.get("/api/v1/meta")
     assert response.status_code == 200
     body = response.json()
-    assert body["phase"] == 9
+    assert body["phase"] == 10
     assert any("assessment" in item.lower() for item in body["implemented"])
     assert any("calculation engine" in item.lower() for item in body["implemented"])
     assert any("meal-plan generator" in item.lower() for item in body["implemented"])
@@ -50,7 +50,8 @@ def test_meta_is_honest_about_phase_scope() -> None:
     assert any("supplement" in item.lower() for item in body["implemented"])
     assert any("ai assistant" in item.lower() for item in body["implemented"])
     assert any("quality" in item.lower() for item in body["implemented"])
-    assert any("deployment" in item.lower() for item in body["upcoming"])
+    assert any("deployment" in item.lower() for item in body["implemented"])
+    assert body["upcoming"] == []
 
 
 def test_validate_assessment_normalises_lists() -> None:

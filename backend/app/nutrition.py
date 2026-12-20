@@ -6,7 +6,9 @@ import re
 from pathlib import Path
 from typing import Any, Iterable
 
-FOODS_PATH = Path(__file__).resolve().parents[2] / "shared" / "indian-foods.json"
+from .data import shared_data_path
+
+FOODS_PATH = shared_data_path("indian-foods.json")
 _DATA = json.loads(FOODS_PATH.read_text(encoding="utf-8"))
 FOODS: list[dict[str, Any]] = _DATA["foods"]
 FOOD_SOURCE_NOTE = _DATA["source_note"]

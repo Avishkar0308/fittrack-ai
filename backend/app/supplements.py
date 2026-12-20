@@ -18,7 +18,9 @@ import re
 from pathlib import Path
 from typing import Any, Iterable
 
-SUPPLEMENTS_PATH = Path(__file__).resolve().parents[2] / "shared" / "supplements.json"
+from .data import shared_data_path
+
+SUPPLEMENTS_PATH = shared_data_path("supplements.json")
 _DATA = json.loads(SUPPLEMENTS_PATH.read_text(encoding="utf-8"))
 SUPPLEMENTS: list[dict[str, Any]] = _DATA["supplements"]
 HIGH_RISK: list[dict[str, Any]] = _DATA["high_risk"]

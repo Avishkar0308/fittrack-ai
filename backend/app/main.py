@@ -111,13 +111,13 @@ from .schemas import (
 
 load_dotenv()
 
-VERSION = "0.9.0"
+VERSION = "1.0.0"
 
 app = FastAPI(
     title="FitTrack AI API",
     version=VERSION,
     description=(
-        "Phase 9 API: health, product metadata, fitness-assessment "
+        "Phase 10 API: health, product metadata, fitness-assessment "
         "validation, BMI/BMR/TDEE/calorie/macro targets, Indian food "
         "database, personalised meal plans, substitutions, grocery lists, "
         "exercise library, personalised workout plans, exercise "
@@ -227,14 +227,14 @@ app.add_middleware(SecurityMiddleware)
 
 @app.get("/health", response_model=HealthOut, tags=["system"])
 def health() -> HealthOut:
-    return HealthOut(status="ok", service="fittrack-ai-api", version=VERSION, phase=9)
+    return HealthOut(status="ok", service="fittrack-ai-api", version=VERSION, phase=10)
 
 
 @app.get("/api/v1/meta", response_model=MetaOut, tags=["system"])
 def meta() -> MetaOut:
     return MetaOut(
         name="FitTrack AI",
-        phase=9,
+        phase=10,
         implemented=[
             "Supabase Auth integration in the frontend",
             "Local demo mode when Supabase is not configured",
@@ -270,10 +270,9 @@ def meta() -> MetaOut:
             "Optional server-side external AI adapter (OpenAI-compatible/Ollama, disabled by default, local fallback)",
             "Quality, accessibility, privacy and security hardening (Phase 9)",
             "Export and delete local data controls in the frontend",
+            "Deployment preparation: Vercel, Render and Supabase runbooks (Phase 10)",
         ],
-        upcoming=[
-            "Production deployment",
-        ],
+        upcoming=[],
     )
 
 
