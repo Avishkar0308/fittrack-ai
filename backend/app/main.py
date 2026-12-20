@@ -6,18 +6,27 @@ from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from .schemas import AssessmentIn, AssessmentValidationOut, HealthOut, MetaOut
+from .calculations import CalculationInput, calculate_fitness_targets
+from .schemas import (
+    AssessmentIn,
+    AssessmentValidationOut,
+    FitnessTargetsIn,
+    FitnessTargetsOut,
+    HealthOut,
+    MetaOut,
+)
 
 load_dotenv()
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 app = FastAPI(
     title="FitTrack AI API",
     version=VERSION,
     description=(
-        "Phase 1 API: health, product metadata and fitness-assessment "
-        "validation. Authenticated profile persistence is handled by the "
+        "Phase 2 API: health, product metadata, fitness-assessment "
+        "validation and BMI/BMR/TDEE/calorie/macro target calculations. "
+        "Authenticated profile persistence is handled by the "
         "frontend through Supabase Auth + Row Level Security."
     ),
 )
@@ -41,14 +50,14 @@ app.add_middleware(
 
 @app.get("/health", response_model=HealthOut, tags=["system"])
 def health() -> HealthOut:
-    return HealthOut(status="ok", service="fittrack-ai-api", version=VERSION, phase=1)
+    return HealthOut(status="ok", service="fittrack-ai-api", version=VERSION, phase=2)
 
 
 @app.get("/api/v1/meta", response_model=MetaOut, tags=["system"])
 def meta() -> MetaOut:
     return MetaOut(
         name="FitTrack AI",
-        phase=1,
+        phase=2,
         implemented=[
             "Supabase Auth integration in the frontend",
             "Local demo mode when Supabase is not configured",
@@ -56,9 +65,10 @@ def meta() -> MetaOut:
             "Multi-step fitness assessment",
             "Assessment validation API",
             "Dashboard foundation",
+            "BMI, BMR, TDEE, calorie and macro calculation engine",
+            "Calculation safety floors, caps and warnings",
         ],
         upcoming=[
-            "BMI, BMR, TDEE and macro calculation engine",
             "Indian meal planner and food logging",
             "Workout generator and PR tracking",
             "Body-progress analytics",
@@ -97,7 +107,7 @@ def validate_assessment(payload: AssessmentIn) -> AssessmentValidationOut:
     warnings: list[str] = []
     if payload.sex is None or payload.sex.value == "prefer_not_to_say":
         warnings.append(
-            "Phase 2 metabolic estimates will show a wider range without sex information."
+            "Metabolic estimates show a wider range without sex information."
         )
     if payload.workout_location.value in {"home", "both"} and not payload.equipment:
         warnings.append(
@@ -117,3 +127,34 @@ def validate_assessment(payload: AssessmentIn) -> AssessmentValidationOut:
         warnings=warnings,
         assessment=payload,
     )
+
+
+@app.post(
+    "/api/v1/calculations/fitness-targets",
+    response_model=FitnessTargetsOut,
+    tags=["calculations"],
+)
+def fitness_targets(payload: FitnessTargetsIn) -> FitnessTargetsOut:
+    """Calculate BMI, BMR, TDEE, goal calories and macros.
+
+    Missing required assessment fields return ``status="missing_data"`` with
+    null targets rather than guessed values.  Supplied values outside the
+    supported ranges return HTTP 422 through Pydantic validation.
+    """
+    result = calculate_fitness_targets(
+        CalculationInput(
+            age_years=payload.age_years,
+            date_of_birth=payload.date_of_birth,
+            height_cm=payload.height_cm,
+            current_weight_kg=payload.current_weight_kg,
+            sex=payload.sex.value if payload.sex else None,
+            activity_level=payload.activity_level.value if payload.activity_level else None,
+            goal=payload.goal.value if payload.goal else None,
+            health_considerations=payload.health_considerations,
+            mobility_considerations=payload.mobility_considerations,
+            is_pregnant_or_breastfeeding=payload.is_pregnant_or_breastfeeding,
+            has_medical_condition=payload.has_medical_condition,
+            has_mobility_limitation=payload.has_mobility_limitation,
+        )
+    )
+    return FitnessTargetsOut(**result)

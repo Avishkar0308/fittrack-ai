@@ -71,7 +71,7 @@ class AssessmentIn(BaseModel):
     """Phase 1 fitness assessment payload.
 
     This schema validates and normalises onboarding data. Calorie and macro
-    calculations deliberately belong to Phase 2.
+    calculations use FitnessTargetsIn below.
     """
 
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
@@ -155,3 +155,130 @@ class MetaOut(BaseModel):
     phase: int
     implemented: list[str]
     upcoming: list[str]
+
+
+class CalculationWarning(BaseModel):
+    code: str
+    severity: str
+    message: str
+
+
+class FitnessTargetsIn(BaseModel):
+    """Phase 2 calculation request.
+
+    Fields are optional at the schema level so missing assessment data can be
+    reported as a structured ``missing_data`` result instead of being guessed.
+    Values that are supplied must still be within plausible ranges.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        str_strip_whitespace=True,
+        json_schema_extra={
+            "examples": [
+                {
+                    "age_years": 30,
+                    "height_cm": 172,
+                    "current_weight_kg": 74.5,
+                    "sex": "female",
+                    "activity_level": "moderately_active",
+                    "goal": "gain_muscle",
+                },
+                {
+                    "age_years": 68,
+                    "height_cm": 160,
+                    "current_weight_kg": 58,
+                    "activity_level": "lightly_active",
+                    "goal": "lose_fat",
+                    "mobility_considerations": "Knee pain on stairs",
+                },
+            ]
+        },
+    )
+
+    date_of_birth: date | None = None
+    age_years: int | None = Field(default=None, ge=13, le=110)
+    height_cm: float | None = Field(default=None, ge=90, le=260)
+    current_weight_kg: float | None = Field(default=None, ge=25, le=450)
+    sex: Sex | None = None
+    activity_level: ActivityLevel | None = None
+    goal: Goal | None = None
+    health_considerations: str | None = Field(default=None, max_length=2000)
+    mobility_considerations: str | None = Field(default=None, max_length=2000)
+    is_pregnant_or_breastfeeding: bool | None = None
+    has_medical_condition: bool | None = None
+    has_mobility_limitation: bool | None = None
+
+    @model_validator(mode="after")
+    def validate_age_source(self) -> "FitnessTargetsIn":
+        if self.date_of_birth is not None:
+            today = date.today()
+            if self.date_of_birth > today:
+                raise ValueError("date_of_birth cannot be in the future.")
+            computed_age = today.year - self.date_of_birth.year - (
+                (today.month, today.day)
+                < (self.date_of_birth.month, self.date_of_birth.day)
+            )
+            if not 13 <= computed_age <= 110:
+                raise ValueError("Age derived from date_of_birth must be between 13 and 110.")
+            if self.age_years is not None and abs(self.age_years - computed_age) > 1:
+                raise ValueError("age_years does not match date_of_birth.")
+            self.age_years = computed_age
+        return self
+
+
+class CalculationInputsOut(BaseModel):
+    age_years: int | None
+    height_cm: float | None
+    current_weight_kg: float | None
+    sex: str | None
+    activity_level: str | None
+    activity_multiplier: float | None
+    goal: str | None
+
+
+class MacroPercentagesOut(BaseModel):
+    protein: float
+    carbohydrate: float
+    fat: float
+
+
+class WeeklyWeightChangeOut(BaseModel):
+    midpoint: float
+    range: list[float]
+    note: str
+
+
+class CalculationSafetyOut(BaseModel):
+    conservative_mode: bool
+    deficit_applied: bool
+    surplus_applied: bool
+    calorie_floor_kcal_per_day: int | None
+    adjustment_cap_percent: float | None
+    adjustment_cap_kcal_per_day: int | None
+
+
+class FitnessTargetsOut(BaseModel):
+    status: str
+    missing_fields: list[str]
+    inputs: CalculationInputsOut
+    bmi: float | None
+    bmi_category: str | None
+    bmi_limitations: str
+    bmr_kcal_per_day: int | None
+    bmr_range_kcal_per_day: list[int] | None
+    bmr_basis: str | None
+    tdee_kcal_per_day: int | None
+    maintenance_calories_kcal_per_day: int | None
+    maintenance_range_kcal_per_day: list[int] | None
+    calorie_target_kcal_per_day: int | None
+    calorie_adjustment_kcal_per_day: int | None
+    protein_g_per_day: int | None
+    carbohydrate_g_per_day: int | None
+    fat_g_per_day: int | None
+    macro_percentages: MacroPercentagesOut | None
+    protein_g_per_kg_reference_weight: float | None
+    estimated_weekly_weight_change_kg: WeeklyWeightChangeOut | None
+    safety: CalculationSafetyOut
+    warnings: list[CalculationWarning]
+    estimate_notes: list[str]

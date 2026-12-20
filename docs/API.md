@@ -1,4 +1,4 @@
-# FitTrack AI API — Phase 1
+# FitTrack AI API — Phase 2
 
 Base URL locally: `http://localhost:8000`
 
@@ -12,11 +12,11 @@ Returns service status, version and implemented phase.
 
 ### `GET /api/v1/meta`
 
-Returns implemented Phase 1 capabilities and explicitly lists later-phase modules as upcoming.
+Returns implemented Phase 1–2 capabilities and explicitly lists later-phase modules as upcoming.
 
 ### `POST /api/v1/assessment/validate`
 
-Validates and normalises a fitness assessment. It does **not** calculate BMI, BMR, TDEE, calories or macros; those belong to Phase 2.
+Validates and normalises a fitness assessment.
 
 Example:
 
@@ -53,8 +53,65 @@ Response includes:
 
 Invalid ranges, unknown fields, missing age/date of birth, and inconsistent age/date-of-birth combinations return HTTP `422`.
 
+### `POST /api/v1/calculations/fitness-targets`
+
+Calculates BMI, BMR, TDEE/maintenance calories, a safety-capped goal calorie
+target, protein/carbohydrate/fat targets, an estimated weekly weight-change
+range and structured safety warnings. See
+[`CALCULATIONS.md`](CALCULATIONS.md) for formulas and limitations.
+
+Example request:
+
+```json
+{
+  "age_years": 30,
+  "height_cm": 172,
+  "current_weight_kg": 74.5,
+  "sex": "female",
+  "activity_level": "moderately_active",
+  "goal": "gain_muscle"
+}
+```
+
+Example response fields include:
+
+```json
+{
+  "status": "complete",
+  "missing_fields": [],
+  "bmi": 25.2,
+  "bmi_category": "overweight",
+  "bmr_kcal_per_day": 1509,
+  "maintenance_calories_kcal_per_day": 2340,
+  "calorie_target_kcal_per_day": 2570,
+  "calorie_adjustment_kcal_per_day": 230,
+  "protein_g_per_day": 134,
+  "carbohydrate_g_per_day": 349,
+  "fat_g_per_day": 71,
+  "warnings": []
+}
+```
+
+Required calculation inputs are age or date of birth, height, weight, activity
+level and goal. If any are missing, the endpoint returns HTTP `200` with
+`status: "missing_data"`, a `missing_fields` list and null target fields.
+Missing values are not treated as zero. Sex is optional: when it is missing,
+intersex or prefer-not-to-say, BMR and maintenance are returned as ranges and
+the midpoint is used with a warning.
+
+Optional safety inputs:
+
+- `health_considerations`
+- `mobility_considerations`
+- `is_pregnant_or_breastfeeding`
+- `has_medical_condition`
+- `has_mobility_limitation`
+
+Supplied values outside supported ranges, invalid enum values, unknown fields
+and inconsistent age/date-of-birth combinations return HTTP `422`.
+
 ## Authentication boundary
 
-Phase 1 profile persistence is performed by the frontend directly against Supabase. Supabase Auth identifies the user and PostgreSQL Row Level Security restricts each user to their own rows.
+Profile persistence is performed by the frontend directly against Supabase. Supabase Auth identifies the user and PostgreSQL Row Level Security restricts each user to their own rows.
 
 The FastAPI service does not accept or store passwords and does not expose a service-role key. Authenticated backend endpoints that need user data should be added in a later phase with proper Supabase JWT verification.

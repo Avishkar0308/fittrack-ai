@@ -2,14 +2,15 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   Activity,
   Apple,
-  BarChart3,
   BrainCircuit,
+  Calculator,
   CalendarDays,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   ClipboardList,
   Dumbbell,
+  Flame,
   HeartPulse,
   Home,
   LockKeyhole,
@@ -17,6 +18,7 @@ import {
   Moon,
   Pill,
   Salad,
+  Scale,
   Settings,
   ShieldCheck,
   Sparkles,
@@ -25,6 +27,7 @@ import {
   UserRound,
 } from 'lucide-react';
 import { isSupabaseConfigured, supabase } from './lib/supabase.js';
+import { calculateFitnessTargets } from './lib/calculations.js';
 
 const DEMO_USERS_KEY = 'fittrack-demo-users-v1';
 const DEMO_SESSION_KEY = 'fittrack-demo-session-v1';
@@ -69,7 +72,6 @@ const equipmentOptions = [
 ];
 
 const upcomingModules = [
-  { icon: BarChart3, title: 'Calculation engine', phase: 'Phase 2', text: 'BMI, BMR, TDEE, calorie and macro targets with safety limits.' },
   { icon: Salad, title: 'Indian meal planner', phase: 'Phase 3', text: 'Personalised meals, substitutions, food logs and grocery lists.' },
   { icon: Dumbbell, title: 'Workout generator', phase: 'Phase 4', text: 'Routines matched to goal, experience, equipment and schedule.' },
   { icon: ClipboardList, title: 'Workout & PR tracker', phase: 'Phase 5', text: 'Sets, reps, load, consistency and personal records.' },
@@ -217,6 +219,164 @@ function SelectInput({ id, value, onChange, options }) {
         <option key={optionValue} value={optionValue}>{optionLabel}</option>
       ))}
     </select>
+  );
+}
+
+
+function formatNumber(value) {
+  return value === null || value === undefined ? '—' : Number(value).toLocaleString('en-IN');
+}
+
+function missingFieldLabel(field) {
+  return {
+    age_years_or_date_of_birth: 'age or date of birth',
+    height_cm: 'height',
+    current_weight_kg: 'current weight',
+    activity_level: 'activity level',
+    goal: 'fitness goal',
+  }[field] || label(field);
+}
+
+function TargetsPanel({ profile, mode, onCompleteAssessment }) {
+  const targets = calculateFitnessTargets(profile || {});
+
+  if (targets.status === 'missing_data') {
+    return (
+      <article className="card targets-card">
+        <div className="card-heading">
+          <Calculator aria-hidden="true" />
+          <div>
+            <h2>Your daily targets</h2>
+            <p>
+              Add {targets.missing_fields.map(missingFieldLabel).join(', ')} to calculate
+              BMI, maintenance calories, a goal calorie target and macros. Missing
+              values are never guessed.
+            </p>
+          </div>
+        </div>
+        {targets.bmi ? (
+          <p className="muted">Current BMI estimate: <strong>{targets.bmi}</strong> ({label(targets.bmi_category)}).</p>
+        ) : null}
+        <button className="primary-button compact" type="button" onClick={onCompleteAssessment}>
+          Complete assessment
+        </button>
+      </article>
+    );
+  }
+
+  const weekly = targets.estimated_weekly_weight_change_kg;
+  const adjustmentText = targets.calorie_adjustment_kcal_per_day === 0
+    ? 'set at estimated maintenance'
+    : `${Math.abs(targets.calorie_adjustment_kcal_per_day)} kcal/day ${
+      targets.calorie_adjustment_kcal_per_day < 0 ? 'below' : 'above'
+    } estimated maintenance`;
+
+  return (
+    <article className="card targets-card" aria-labelledby="targets-heading">
+      <div className="targets-heading">
+        <div>
+          <p className="eyebrow"><Calculator aria-hidden="true" /> Phase 2 calculation engine</p>
+          <h2 id="targets-heading">Your daily targets</h2>
+          <p>
+            Estimated from your saved assessment. Your calorie target is {adjustmentText}.
+            These are starting estimates, not medical measurements.
+          </p>
+        </div>
+        <span className="step-pill">{label(profile?.goal)}</span>
+      </div>
+
+      <div className="target-grid">
+        <div className="target-stat accent">
+          <Flame aria-hidden="true" />
+          <span>Calorie target</span>
+          <strong>{formatNumber(targets.calorie_target_kcal_per_day)} kcal</strong>
+          <small>Maintenance ≈ {formatNumber(targets.maintenance_calories_kcal_per_day)} kcal/day</small>
+        </div>
+        <div className="target-stat">
+          <Scale aria-hidden="true" />
+          <span>BMI estimate</span>
+          <strong>{targets.bmi}</strong>
+          <small>{label(targets.bmi_category)}</small>
+        </div>
+        <div className="target-stat">
+          <Activity aria-hidden="true" />
+          <span>BMR estimate</span>
+          <strong>{formatNumber(targets.bmr_kcal_per_day)} kcal</strong>
+          <small>
+            {targets.bmr_range_kcal_per_day[0] === targets.bmr_range_kcal_per_day[1]
+              ? 'Mifflin-St Jeor equation'
+              : `Range ${formatNumber(targets.bmr_range_kcal_per_day[0])}–${formatNumber(targets.bmr_range_kcal_per_day[1])} kcal`}
+          </small>
+        </div>
+        <div className="target-stat">
+          <Target aria-hidden="true" />
+          <span>Protein target</span>
+          <strong>{targets.protein_g_per_day} g</strong>
+          <small>{targets.carbohydrate_g_per_day} g carbs · {targets.fat_g_per_day} g fat</small>
+        </div>
+      </div>
+
+      {mode === 'beginner' ? (
+        <div className="plain-explanation">
+          <h3>What this means</h3>
+          <p>
+            Your body is estimated to maintain weight at about{' '}
+            <strong>{formatNumber(targets.maintenance_calories_kcal_per_day)} kcal/day</strong>.
+            For your goal, start near{' '}
+            <strong>{formatNumber(targets.calorie_target_kcal_per_day)} kcal/day</strong> and aim for{' '}
+            <strong>{targets.protein_g_per_day} g protein</strong>. BMI is only a screening
+            estimate and does not separate muscle from fat.
+          </p>
+        </div>
+      ) : (
+        <>
+          <dl className="detail-grid target-details">
+            <div><dt>Age used</dt><dd>{targets.inputs.age_years} years</dd></div>
+            <div><dt>Height / weight</dt><dd>{targets.inputs.height_cm} cm · {targets.inputs.current_weight_kg} kg</dd></div>
+            <div><dt>Activity multiplier</dt><dd>{targets.inputs.activity_multiplier}× ({label(targets.inputs.activity_level)})</dd></div>
+            <div><dt>TDEE / maintenance</dt><dd>{formatNumber(targets.tdee_kcal_per_day)} kcal/day</dd></div>
+            <div>
+              <dt>Maintenance range</dt>
+              <dd>{formatNumber(targets.maintenance_range_kcal_per_day[0])}–{formatNumber(targets.maintenance_range_kcal_per_day[1])} kcal/day</dd>
+            </div>
+            <div><dt>Calorie adjustment</dt><dd>{targets.calorie_adjustment_kcal_per_day > 0 ? '+' : ''}{targets.calorie_adjustment_kcal_per_day} kcal/day</dd></div>
+            <div><dt>Protein basis</dt><dd>{targets.protein_g_per_kg_reference_weight} g/kg reference weight</dd></div>
+            <div>
+              <dt>Estimated weekly change</dt>
+              <dd>{weekly.midpoint > 0 ? '+' : ''}{weekly.midpoint} kg ({weekly.range[0]} to {weekly.range[1]} kg)</dd>
+            </div>
+            <div><dt>Safety floor</dt><dd>{formatNumber(targets.safety.calorie_floor_kcal_per_day)} kcal/day</dd></div>
+          </dl>
+
+          <div className="macro-bars" aria-label="Macro calorie percentages">
+            {[
+              ['Protein', targets.protein_g_per_day, targets.macro_percentages.protein],
+              ['Carbohydrate', targets.carbohydrate_g_per_day, targets.macro_percentages.carbohydrate],
+              ['Fat', targets.fat_g_per_day, targets.macro_percentages.fat],
+            ].map(([name, grams, percent]) => (
+              <div className="macro-row" key={name}>
+                <span>{name}</span>
+                <div className="progress" aria-hidden="true"><span style={{ width: `${percent}%` }} /></div>
+                <strong>{grams} g · {percent}%</strong>
+              </div>
+            ))}
+          </div>
+          <p className="muted">{targets.bmi_limitations}</p>
+          <p className="muted">{weekly.note}</p>
+        </>
+      )}
+
+      {targets.warnings.length ? (
+        <div className="target-warnings" role="note" aria-label="Calculation safety notes">
+          <h3>Safety notes</h3>
+          <ul>
+            {targets.warnings.map((item) => (
+              <li key={item.code}><strong>{label(item.severity)}:</strong> {item.message}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+    </article>
   );
 }
 
@@ -550,11 +710,10 @@ export default function App() {
         {!user ? (
           <section className="auth-layout">
             <div className="hero-copy">
-              <p className="eyebrow"><Sparkles aria-hidden="true" /> Phase 1 foundation</p>
+              <p className="eyebrow"><Sparkles aria-hidden="true" /> Phase 2 calculation engine</p>
               <h1>Your fitness plan should start with <span>you</span>.</h1>
               <p>
-                Create your profile, complete a guided fitness assessment, and prepare
-                for personalised nutrition, workouts and progress tracking.
+                Create your profile, complete a guided fitness assessment, and see safe calorie and macro targets before personalised nutrition, workouts and progress tracking arrive.
               </p>
               <ul className="check-list">
                 <li><CheckCircle2 aria-hidden="true" /> Indian food and budget-aware planning foundation</li>
@@ -638,7 +797,7 @@ export default function App() {
                     <p>
                       {needsAssessment
                         ? 'Complete your assessment so later phases can personalise safely.'
-                        : 'Your Phase 1 profile is ready for the calculation and planning modules.'}
+                        : 'Your profile now powers BMI, BMR, TDEE, calorie and macro estimates.'}
                     </p>
                   </div>
                   <button className="primary-button compact" type="button" onClick={() => { setAssessment(profile || emptyProfile); setStep(0); setView('assessment'); }}>
@@ -675,6 +834,12 @@ export default function App() {
                   </article>
                 </div>
 
+                <TargetsPanel
+                  profile={profile}
+                  mode={mode}
+                  onCompleteAssessment={() => { setAssessment(profile || emptyProfile); setStep(0); setView('assessment'); }}
+                />
+
                 {mode === 'beginner' ? (
                   <article className="card guidance-card">
                     <h2>Your next simple step</h2>
@@ -698,7 +863,7 @@ export default function App() {
                       <div><dt>Waist</dt><dd>{profile?.waist_cm || '—'} cm</dd></div>
                       <div><dt>Units</dt><dd>{label(profile?.unit_system)}</dd></div>
                     </dl>
-                    <p className="muted">Calories, macros and charts are intentionally not shown until their calculation and tracking phases are implemented.</p>
+                    <p className="muted">Charts will arrive when tracked progress data exists; calculation targets are shown above.</p>
                   </article>
                 )}
 
@@ -714,7 +879,7 @@ export default function App() {
                       <div className="module-top"><Icon aria-hidden="true" /><span>{phase}</span></div>
                       <h3>{title}</h3>
                       <p>{text}</p>
-                      <small>Planned — not active in Phase 1</small>
+                      <small>Planned — not active yet</small>
                     </article>
                   ))}
                 </div>
@@ -841,7 +1006,7 @@ export default function App() {
                           ]} />
                         </Field>
                       </div>
-                      <p className="muted">Phase 1 records these preferences only. Meal generation begins in Phase 3.</p>
+                      <p className="muted">These preferences are recorded for the Phase 3 meal planner; Phase 2 calculates targets only.</p>
                     </fieldset>
                   ) : null}
 
@@ -940,6 +1105,11 @@ export default function App() {
                     </button>
                   </div>
                 </form>
+                <TargetsPanel
+                  profile={profile}
+                  mode={mode}
+                  onCompleteAssessment={() => { setAssessment(profile || emptyProfile); setStep(0); setView('assessment'); }}
+                />
               </section>
             ) : null}
           </>
@@ -947,7 +1117,7 @@ export default function App() {
       </main>
 
       <footer>
-        <span>FitTrack AI · Phase 1</span>
+        <span>FitTrack AI · Phase 2</span>
         <span>Health information is educational and does not replace medical advice.</span>
       </footer>
     </div>
