@@ -1,12 +1,12 @@
 # FitTrack AI
 
-FitTrack AI is an AI-powered personal fitness and nutrition platform being built phase by phase. This repository currently contains **Phase 1: Project Foundation** and **Phase 2: Calculation Engine**.
+FitTrack AI is an AI-powered personal fitness and nutrition platform being built phase by phase. This repository currently contains **Phase 1: Project Foundation**, **Phase 2: Calculation Engine** and **Phase 3: Nutrition System**.
 
-Phase 1 provides a runnable React frontend, FastAPI service, Supabase Auth integration, profile management, a guided personal fitness assessment, a dashboard foundation, and a PostgreSQL schema with Row Level Security plus foundational tables for later phases. Phase 2 adds BMI, BMR, TDEE/maintenance, safety-capped goal calories, macro targets and weekly weight-change estimates in both the API and dashboard.
+Phase 1 provides a runnable React frontend, FastAPI service, Supabase Auth integration, profile management, a guided personal fitness assessment, a dashboard foundation, and a PostgreSQL schema with Row Level Security plus foundational tables for later phases. Phase 2 adds BMI, BMR, TDEE/maintenance, safety-capped goal calories, macro targets and weekly weight-change estimates. Phase 3 adds a shared Indian food database, personalised meal plans, substitutions, daily food logging and grocery lists.
 
-> Later modules — meal planning, workout generation, PR tracking, progress analytics, supplements and the AI assistant — are planned, not implemented yet.
+> Later modules — workout generation, PR tracking, progress analytics, supplements and the AI assistant — are planned, not implemented yet.
 
-## Phase 1–2 features
+## Phase 1–3 features
 
 - Registration and login with Supabase Auth when configured
 - Clearly labelled local demo mode when Supabase environment variables are absent
@@ -29,6 +29,12 @@ Phase 1 provides a runnable React frontend, FastAPI service, Supabase Auth integ
 - Protein, carbohydrate and fat targets that approximately match target calories
 - Estimated weekly weight-change range and structured safety warnings
 - Dashboard/profile target cards in Beginner and Advanced modes, including local demo mode
+- Shared Indian food database (57 foods) used by backend, frontend and Supabase seed
+- Personalised breakfast/lunch/snack/dinner plans by target, diet, allergies, budget, goal and seed
+- Meal substitutions ranked by calorie/protein similarity
+- Daily food logging with search/filter, servings, removal and target progress bars
+- Grocery list aggregation for 1–14 days in the UI, with copy/download
+- Nutrition page in Beginner and Advanced modes, including local demo mode
 - Supabase/PostgreSQL schema with constraints, indexes, updated-at triggers and owner-only RLS policies
 
 ## Technology
@@ -46,7 +52,9 @@ Recharts is intentionally not installed yet because there is no genuine tracked 
 fittrack-ai/
 ├── frontend/
 │   ├── src/
+│   │   ├── components/NutritionPanel.jsx
 │   │   ├── lib/calculations.js
+│   │   ├── lib/nutrition.js
 │   │   ├── lib/supabase.js
 │   │   ├── App.jsx
 │   │   ├── main.jsx
@@ -58,6 +66,7 @@ fittrack-ai/
 ├── backend/
 │   ├── app/
 │   │   ├── calculations.py
+│   │   ├── nutrition.py
 │   │   ├── main.py
 │   │   └── schemas.py
 │   ├── tests/test_api.py
@@ -66,13 +75,18 @@ fittrack-ai/
 │   └── requirements-dev.txt
 ├── supabase/
 │   └── migrations/
-│       └── 202612200001_phase1_foundation.sql
+│       ├── 202612200001_phase1_foundation.sql
+│       └── 202612200002_phase3_nutrition.sql
 ├── docs/
 │   ├── API.md
 │   ├── CALCULATIONS.md
+│   ├── NUTRITION.md
 │   └── DEPLOYMENT.md
+├── scripts/
+│   └── generate_food_seed.py
 ├── shared/
-│   └── calculation-fixtures.json
+│   ├── calculation-fixtures.json
+│   └── indian-foods.json
 ├── .gitignore
 └── README.md
 ```
@@ -110,10 +124,11 @@ Open:
 
 1. Create a Supabase project.
 2. Open the Supabase **SQL Editor**.
-3. Run:
+3. Run, in order:
 
    ```text
    supabase/migrations/202612200001_phase1_foundation.sql
+   supabase/migrations/202612200002_phase3_nutrition.sql
    ```
 
 4. Copy the frontend environment example:
@@ -156,7 +171,7 @@ Security rules:
 
 ## API
 
-See [`docs/API.md`](docs/API.md).
+See [`docs/API.md`](docs/API.md) and [`docs/NUTRITION.md`](docs/NUTRITION.md).
 
 Current endpoints:
 
@@ -164,6 +179,10 @@ Current endpoints:
 - `GET /api/v1/meta`
 - `POST /api/v1/assessment/validate`
 - `POST /api/v1/calculations/fitness-targets`
+- `GET /api/v1/nutrition/foods`
+- `POST /api/v1/nutrition/meal-plan`
+- `POST /api/v1/nutrition/substitutions`
+- `POST /api/v1/nutrition/grocery-list`
 
 Authenticated profile persistence uses Supabase directly from the frontend under RLS. The backend does not handle passwords. Future authenticated backend features should verify Supabase JWTs server-side before accessing user data.
 
@@ -188,24 +207,24 @@ npm run build
 
 See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for the Vercel, Render and Supabase outline.
 
-The GitHub repository contains the Phase 1–2 source code. A Supabase project, Vercel project and Render service still require the owner's accounts, credentials and approval.
+The GitHub repository contains the Phase 1–3 source code after this phase is pushed. A Supabase project, Vercel project and Render service still require the owner's accounts, credentials and approval.
 
 ## Known limitations
 
 - Supabase mode cannot be end-to-end verified until a real Supabase project URL and anon key are supplied and the migration is applied.
 - Local demo mode is browser-only and must not be treated as production authentication or secure health-data storage.
-- The backend validates assessments and calculates targets; it does not persist profiles.
+- The backend validates assessments and calculates targets/plans; authenticated profile persistence remains frontend-to-Supabase under RLS.
 - Calculation results are estimates. Activity level, body composition, health, medication and adherence can make real needs differ.
 - Pregnancy calorie additions are not guessed; pregnancy/breastfeeding targets stay at estimated maintenance with professional-guidance warnings.
 - Imperial units can be recorded as a preference, but Phase 1 forms collect metric values.
 - Progress photos have a database table, but Supabase Storage bucket/policies and upload UI belong to a later phase.
-- No meal plans, workouts, charts, supplement content or AI responses are generated yet.
+- Meal plans are educational estimates, not medical diet prescriptions; workouts, charts, supplement content and AI responses are not generated yet.
 
 ## Roadmap
 
 1. **Phase 1 — Foundation:** auth, profile, assessment, dashboard, schema ✅
 2. **Phase 2 — Calculation engine:** BMI, BMR, TDEE, calories, macros, safety validation ✅
-3. **Phase 3 — Nutrition:** Indian food database, meal planner, logs, grocery list
+3. **Phase 3 — Nutrition:** Indian food database, meal planner, logs, grocery list ✅
 4. **Phase 4 — Workouts:** exercise library and personalised generator
 5. **Phase 5 — Tracking:** sessions, sets, PRs and strength progression
 6. **Phase 6 — Body progress:** weekly measurements and comparisons

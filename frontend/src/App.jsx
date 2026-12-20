@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { isSupabaseConfigured, supabase } from './lib/supabase.js';
 import { calculateFitnessTargets } from './lib/calculations.js';
+import NutritionPanel from './components/NutritionPanel.jsx';
 
 const DEMO_USERS_KEY = 'fittrack-demo-users-v1';
 const DEMO_SESSION_KEY = 'fittrack-demo-session-v1';
@@ -72,7 +73,6 @@ const equipmentOptions = [
 ];
 
 const upcomingModules = [
-  { icon: Salad, title: 'Indian meal planner', phase: 'Phase 3', text: 'Personalised meals, substitutions, food logs and grocery lists.' },
   { icon: Dumbbell, title: 'Workout generator', phase: 'Phase 4', text: 'Routines matched to goal, experience, equipment and schedule.' },
   { icon: ClipboardList, title: 'Workout & PR tracker', phase: 'Phase 5', text: 'Sets, reps, load, consistency and personal records.' },
   { icon: HeartPulse, title: 'Body progress', phase: 'Phase 6', text: 'Weekly measurements and rolling-average progress comparisons.' },
@@ -275,7 +275,7 @@ function TargetsPanel({ profile, mode, onCompleteAssessment }) {
     <article className="card targets-card" aria-labelledby="targets-heading">
       <div className="targets-heading">
         <div>
-          <p className="eyebrow"><Calculator aria-hidden="true" /> Phase 2 calculation engine</p>
+          <p className="eyebrow"><Calculator aria-hidden="true" /> Phase 3 nutrition system</p>
           <h2 id="targets-heading">Your daily targets</h2>
           <p>
             Estimated from your saved assessment. Your calorie target is {adjustmentText}.
@@ -710,10 +710,10 @@ export default function App() {
         {!user ? (
           <section className="auth-layout">
             <div className="hero-copy">
-              <p className="eyebrow"><Sparkles aria-hidden="true" /> Phase 2 calculation engine</p>
+              <p className="eyebrow"><Sparkles aria-hidden="true" /> Phase 3 nutrition system</p>
               <h1>Your fitness plan should start with <span>you</span>.</h1>
               <p>
-                Create your profile, complete a guided fitness assessment, and see safe calorie and macro targets before personalised nutrition, workouts and progress tracking arrive.
+                Create your profile, complete a guided fitness assessment, and get safe calorie and macro targets with a personalised Indian meal plan, food log and grocery list.
               </p>
               <ul className="check-list">
                 <li><CheckCircle2 aria-hidden="true" /> Indian food and budget-aware planning foundation</li>
@@ -780,6 +780,9 @@ export default function App() {
               <button type="button" className={view === 'dashboard' ? 'active' : ''} onClick={() => setView('dashboard')}>
                 <Home aria-hidden="true" /> Dashboard
               </button>
+              <button type="button" className={view === 'nutrition' ? 'active' : ''} onClick={() => setView('nutrition')}>
+                <Salad aria-hidden="true" /> Nutrition
+              </button>
               <button type="button" className={view === 'assessment' ? 'active' : ''} onClick={() => { setAssessment(profile || emptyProfile); setStep(0); setView('assessment'); }}>
                 <ClipboardList aria-hidden="true" /> Assessment
               </button>
@@ -797,7 +800,7 @@ export default function App() {
                     <p>
                       {needsAssessment
                         ? 'Complete your assessment so later phases can personalise safely.'
-                        : 'Your profile now powers BMI, BMR, TDEE, calorie and macro estimates.'}
+                        : 'Your profile now powers calorie/macro targets and a personalised Indian meal plan.'}
                     </p>
                   </div>
                   <button className="primary-button compact" type="button" onClick={() => { setAssessment(profile || emptyProfile); setStep(0); setView('assessment'); }}>
@@ -839,6 +842,14 @@ export default function App() {
                   mode={mode}
                   onCompleteAssessment={() => { setAssessment(profile || emptyProfile); setStep(0); setView('assessment'); }}
                 />
+
+                <article className="card guidance-card">
+                  <h2>Your Indian meal plan is ready</h2>
+                  <p>Generate breakfast, lunch, snacks and dinner from your targets, diet, allergies and budget — then swap foods, log meals and build a grocery list.</p>
+                  <button className="primary-button compact" type="button" onClick={() => setView('nutrition')}>
+                    Open nutrition
+                  </button>
+                </article>
 
                 {mode === 'beginner' ? (
                   <article className="card guidance-card">
@@ -884,6 +895,15 @@ export default function App() {
                   ))}
                 </div>
               </section>
+            ) : null}
+
+            {view === 'nutrition' ? (
+              <NutritionPanel
+                profile={profile}
+                mode={mode}
+                user={user}
+                onCompleteAssessment={() => { setAssessment(profile || emptyProfile); setStep(0); setView('assessment'); }}
+              />
             ) : null}
 
             {view === 'assessment' ? (
@@ -1006,7 +1026,7 @@ export default function App() {
                           ]} />
                         </Field>
                       </div>
-                      <p className="muted">These preferences are recorded for the Phase 3 meal planner; Phase 2 calculates targets only.</p>
+                      <p className="muted">These preferences personalise the Phase 3 Indian meal planner, substitutions and grocery list.</p>
                     </fieldset>
                   ) : null}
 
@@ -1117,7 +1137,7 @@ export default function App() {
       </main>
 
       <footer>
-        <span>FitTrack AI · Phase 2</span>
+        <span>FitTrack AI · Phase 3</span>
         <span>Health information is educational and does not replace medical advice.</span>
       </footer>
     </div>

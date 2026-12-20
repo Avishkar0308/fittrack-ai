@@ -1,4 +1,4 @@
-# FitTrack AI API — Phase 2
+# FitTrack AI API — Phase 3
 
 Base URL locally: `http://localhost:8000`
 
@@ -12,7 +12,7 @@ Returns service status, version and implemented phase.
 
 ### `GET /api/v1/meta`
 
-Returns implemented Phase 1–2 capabilities and explicitly lists later-phase modules as upcoming.
+Returns implemented Phase 1–3 capabilities and explicitly lists later-phase modules as upcoming.
 
 ### `POST /api/v1/assessment/validate`
 
@@ -115,3 +115,69 @@ and inconsistent age/date-of-birth combinations return HTTP `422`.
 Profile persistence is performed by the frontend directly against Supabase. Supabase Auth identifies the user and PostgreSQL Row Level Security restricts each user to their own rows.
 
 The FastAPI service does not accept or store passwords and does not expose a service-role key. Authenticated backend endpoints that need user data should be added in a later phase with proper Supabase JWT verification.
+
+### `GET /api/v1/nutrition/foods`
+
+Lists/searches the shared Indian food database. Optional query parameters:
+
+- `query` — text search across name, category and id
+- `category`
+- `dietary_preference` — `vegetarian`, `eggetarian`, `non_vegetarian`, `vegan`
+- `allergies` — comma-separated, for example `peanut,soy`
+- `budget_tier` — `low`, `medium`, `high`
+- `meal_type` — `breakfast`, `lunch`, `dinner`, `snack`
+- `max_cost_inr`
+
+Response: `{ "count": 57, "source_note": "...", "foods": [...] }`.
+Nutrition and cost values are rounded estimates; see
+[`NUTRITION.md`](NUTRITION.md).
+
+### `POST /api/v1/nutrition/meal-plan`
+
+Generates a deterministic personalised day plan from Phase 2 targets.
+
+```json
+{
+  "calorie_target_kcal": 2100,
+  "protein_target_g": 135,
+  "carbohydrate_target_g": 260,
+  "fat_target_g": 65,
+  "dietary_preference": "vegetarian",
+  "food_allergies": ["peanut"],
+  "food_budget_inr_per_day": 320,
+  "affordable_only": false,
+  "goal": "gain_muscle",
+  "seed": 4
+}
+```
+
+The response contains breakfast/lunch/snack/dinner meals, item portions,
+meal/day totals, estimated cost, budget mode, tolerance metadata and safety
+warnings. Tested plans land within ±8% of calorie target and at or above 90%
+of protein target. Change `seed` to regenerate alternatives. Invalid target
+ranges or enum values return HTTP `422`.
+
+### `POST /api/v1/nutrition/substitutions`
+
+Returns similar alternatives for one food, scaled to approximate its calories.
+
+```json
+{
+  "food_id": "paneer_bhurji",
+  "servings": 1,
+  "meal_type": "lunch",
+  "dietary_preference": "vegan",
+  "food_allergies": ["soy"],
+  "affordable_only": true,
+  "limit": 5
+}
+```
+
+Unknown `food_id` returns HTTP `404`.
+
+### `POST /api/v1/nutrition/grocery-list`
+
+Aggregates a generated plan into grocery quantities. The request accepts the
+`meals` array returned by the meal-plan endpoint plus `days` from 1 to 31.
+Quantities are rounded up to the nearest 10 g/ml and costs are estimates.
+Plans with no recognised foods return HTTP `422`.

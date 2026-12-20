@@ -1,0 +1,1633 @@
+{
+  "version": 1,
+  "source_note": "Plausible rounded estimates for common Indian home-style servings. Recipes, brands, oil, water content and portion sizes vary; verify labels and recipes, especially for allergies.",
+  "foods": [
+    {
+      "id": "whole_wheat_roti",
+      "name": "Whole wheat roti",
+      "category": "grains",
+      "serving_description": "1 medium roti",
+      "serving_grams": 30,
+      "calories_kcal": 105,
+      "protein_g": 3,
+      "carbohydrate_g": 20,
+      "fat_g": 2,
+      "fibre_g": 3,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "budget_tier": "low",
+      "estimated_cost_inr": 8,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "role": "carb",
+      "grocery_name": "Whole wheat atta",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "cooked_white_rice",
+      "name": "Cooked white rice",
+      "category": "grains",
+      "serving_description": "1 cup cooked",
+      "serving_grams": 150,
+      "calories_kcal": 195,
+      "protein_g": 4,
+      "carbohydrate_g": 43,
+      "fat_g": 1,
+      "fibre_g": 1,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "low",
+      "estimated_cost_inr": 12,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "role": "carb",
+      "grocery_name": "Rice",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "cooked_brown_rice",
+      "name": "Cooked brown rice",
+      "category": "grains",
+      "serving_description": "1 cup cooked",
+      "serving_grams": 150,
+      "calories_kcal": 190,
+      "protein_g": 4,
+      "carbohydrate_g": 40,
+      "fat_g": 2,
+      "fibre_g": 3,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "medium",
+      "estimated_cost_inr": 20,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "role": "carb",
+      "grocery_name": "Brown rice",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "oats",
+      "name": "Oats",
+      "category": "grains",
+      "serving_description": "40 g dry, cooked as porridge",
+      "serving_grams": 40,
+      "calories_kcal": 150,
+      "protein_g": 5,
+      "carbohydrate_g": 27,
+      "fat_g": 3,
+      "fibre_g": 4,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "medium",
+      "estimated_cost_inr": 18,
+      "meal_types": [
+        "breakfast"
+      ],
+      "role": "carb",
+      "grocery_name": "Rolled oats",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "vegetable_poha",
+      "name": "Vegetable poha",
+      "category": "breakfast",
+      "serving_description": "1 medium bowl",
+      "serving_grams": 150,
+      "calories_kcal": 185,
+      "protein_g": 4,
+      "carbohydrate_g": 36,
+      "fat_g": 3,
+      "fibre_g": 3,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [
+        "peanut"
+      ],
+      "budget_tier": "low",
+      "estimated_cost_inr": 20,
+      "meal_types": [
+        "breakfast"
+      ],
+      "role": "mixed",
+      "grocery_name": "Flattened rice (poha)",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "idli",
+      "name": "Idli",
+      "category": "breakfast",
+      "serving_description": "2 idli",
+      "serving_grams": 120,
+      "calories_kcal": 140,
+      "protein_g": 4,
+      "carbohydrate_g": 28,
+      "fat_g": 1,
+      "fibre_g": 2,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "low",
+      "estimated_cost_inr": 20,
+      "meal_types": [
+        "breakfast"
+      ],
+      "role": "carb",
+      "grocery_name": "Idli batter / rice and urad dal",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "plain_dosa",
+      "name": "Plain dosa",
+      "category": "breakfast",
+      "serving_description": "1 medium dosa",
+      "serving_grams": 90,
+      "calories_kcal": 170,
+      "protein_g": 4,
+      "carbohydrate_g": 30,
+      "fat_g": 4,
+      "fibre_g": 2,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "low",
+      "estimated_cost_inr": 25,
+      "meal_types": [
+        "breakfast"
+      ],
+      "role": "carb",
+      "grocery_name": "Dosa batter",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "vegetable_upma",
+      "name": "Vegetable upma",
+      "category": "breakfast",
+      "serving_description": "1 medium bowl",
+      "serving_grams": 150,
+      "calories_kcal": 195,
+      "protein_g": 5,
+      "carbohydrate_g": 34,
+      "fat_g": 4,
+      "fibre_g": 3,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "budget_tier": "low",
+      "estimated_cost_inr": 22,
+      "meal_types": [
+        "breakfast"
+      ],
+      "role": "mixed",
+      "grocery_name": "Semolina (rava)",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "whole_wheat_bread",
+      "name": "Whole wheat bread",
+      "category": "grains",
+      "serving_description": "2 slices",
+      "serving_grams": 60,
+      "calories_kcal": 160,
+      "protein_g": 6,
+      "carbohydrate_g": 28,
+      "fat_g": 2,
+      "fibre_g": 4,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "budget_tier": "low",
+      "estimated_cost_inr": 14,
+      "meal_types": [
+        "breakfast",
+        "snack"
+      ],
+      "role": "carb",
+      "grocery_name": "Whole wheat bread",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "cooked_quinoa",
+      "name": "Cooked quinoa",
+      "category": "grains",
+      "serving_description": "1 cup cooked",
+      "serving_grams": 150,
+      "calories_kcal": 180,
+      "protein_g": 6,
+      "carbohydrate_g": 32,
+      "fat_g": 3,
+      "fibre_g": 4,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "high",
+      "estimated_cost_inr": 55,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "role": "carb",
+      "grocery_name": "Quinoa",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "millet_khichdi",
+      "name": "Millet khichdi",
+      "category": "mixed_meals",
+      "serving_description": "1 medium bowl",
+      "serving_grams": 200,
+      "calories_kcal": 245,
+      "protein_g": 8,
+      "carbohydrate_g": 43,
+      "fat_g": 4,
+      "fibre_g": 6,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "low",
+      "estimated_cost_inr": 28,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "role": "mixed",
+      "grocery_name": "Millet and moong dal",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "aloo_paratha",
+      "name": "Aloo paratha",
+      "category": "breakfast",
+      "serving_description": "1 medium paratha",
+      "serving_grams": 90,
+      "calories_kcal": 210,
+      "protein_g": 5,
+      "carbohydrate_g": 32,
+      "fat_g": 7,
+      "fibre_g": 4,
+      "dietary_tags": [
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [
+        "wheat",
+        "gluten",
+        "milk"
+      ],
+      "budget_tier": "low",
+      "estimated_cost_inr": 25,
+      "meal_types": [
+        "breakfast"
+      ],
+      "role": "mixed",
+      "grocery_name": "Potatoes and whole wheat atta",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "dal_tadka",
+      "name": "Dal tadka",
+      "category": "pulses",
+      "serving_description": "1 bowl cooked",
+      "serving_grams": 150,
+      "calories_kcal": 175,
+      "protein_g": 9,
+      "carbohydrate_g": 27,
+      "fat_g": 3,
+      "fibre_g": 6,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "low",
+      "estimated_cost_inr": 22,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "role": "protein",
+      "grocery_name": "Toor dal",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "chana_curry",
+      "name": "Chana curry",
+      "category": "pulses",
+      "serving_description": "1 bowl cooked",
+      "serving_grams": 150,
+      "calories_kcal": 240,
+      "protein_g": 12,
+      "carbohydrate_g": 36,
+      "fat_g": 5,
+      "fibre_g": 10,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "low",
+      "estimated_cost_inr": 28,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "role": "protein",
+      "grocery_name": "Chickpeas (chana)",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "rajma_curry",
+      "name": "Rajma curry",
+      "category": "pulses",
+      "serving_description": "1 bowl cooked",
+      "serving_grams": 170,
+      "calories_kcal": 235,
+      "protein_g": 13,
+      "carbohydrate_g": 37,
+      "fat_g": 3,
+      "fibre_g": 11,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "low",
+      "estimated_cost_inr": 30,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "role": "protein",
+      "grocery_name": "Kidney beans (rajma)",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "moong_sprouts",
+      "name": "Moong sprouts",
+      "category": "pulses",
+      "serving_description": "1 cup sprouted",
+      "serving_grams": 100,
+      "calories_kcal": 105,
+      "protein_g": 7,
+      "carbohydrate_g": 18,
+      "fat_g": 1,
+      "fibre_g": 5,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "low",
+      "estimated_cost_inr": 18,
+      "meal_types": [
+        "breakfast",
+        "snack"
+      ],
+      "role": "protein",
+      "grocery_name": "Whole moong",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "masoor_dal",
+      "name": "Masoor dal",
+      "category": "pulses",
+      "serving_description": "1 bowl cooked",
+      "serving_grams": 150,
+      "calories_kcal": 180,
+      "protein_g": 12,
+      "carbohydrate_g": 28,
+      "fat_g": 1,
+      "fibre_g": 7,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "low",
+      "estimated_cost_inr": 22,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "role": "protein",
+      "grocery_name": "Masoor dal",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "soy_chunks_curry",
+      "name": "Soy chunks curry",
+      "category": "protein",
+      "serving_description": "40 g dry chunks, cooked",
+      "serving_grams": 40,
+      "calories_kcal": 150,
+      "protein_g": 21,
+      "carbohydrate_g": 13,
+      "fat_g": 2,
+      "fibre_g": 5,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [
+        "soy"
+      ],
+      "budget_tier": "low",
+      "estimated_cost_inr": 18,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "role": "protein",
+      "grocery_name": "Soy chunks",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "tofu_bhurji",
+      "name": "Tofu bhurji",
+      "category": "protein",
+      "serving_description": "100 g tofu, cooked",
+      "serving_grams": 100,
+      "calories_kcal": 110,
+      "protein_g": 10,
+      "carbohydrate_g": 5,
+      "fat_g": 6,
+      "fibre_g": 2,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [
+        "soy"
+      ],
+      "budget_tier": "medium",
+      "estimated_cost_inr": 45,
+      "meal_types": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "role": "protein",
+      "grocery_name": "Tofu",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "paneer_bhurji",
+      "name": "Paneer bhurji",
+      "category": "dairy_protein",
+      "serving_description": "100 g paneer, cooked",
+      "serving_grams": 100,
+      "calories_kcal": 280,
+      "protein_g": 18,
+      "carbohydrate_g": 6,
+      "fat_g": 21,
+      "fibre_g": 1,
+      "dietary_tags": [
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "budget_tier": "high",
+      "estimated_cost_inr": 80,
+      "meal_types": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "role": "protein",
+      "grocery_name": "Paneer",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "boiled_egg",
+      "name": "Boiled egg",
+      "category": "eggs",
+      "serving_description": "1 large egg",
+      "serving_grams": 50,
+      "calories_kcal": 72,
+      "protein_g": 6,
+      "carbohydrate_g": 0,
+      "fat_g": 5,
+      "fibre_g": 0,
+      "dietary_tags": [
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [
+        "egg"
+      ],
+      "budget_tier": "low",
+      "estimated_cost_inr": 8,
+      "meal_types": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "snack"
+      ],
+      "role": "protein",
+      "grocery_name": "Eggs",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "egg_bhurji",
+      "name": "Egg bhurji",
+      "category": "eggs",
+      "serving_description": "2 eggs, cooked",
+      "serving_grams": 110,
+      "calories_kcal": 175,
+      "protein_g": 12,
+      "carbohydrate_g": 3,
+      "fat_g": 13,
+      "fibre_g": 0,
+      "dietary_tags": [
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [
+        "egg"
+      ],
+      "budget_tier": "low",
+      "estimated_cost_inr": 22,
+      "meal_types": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "role": "protein",
+      "grocery_name": "Eggs",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "grilled_chicken_breast",
+      "name": "Grilled chicken breast",
+      "category": "meat",
+      "serving_description": "120 g cooked",
+      "serving_grams": 120,
+      "calories_kcal": 198,
+      "protein_g": 37,
+      "carbohydrate_g": 0,
+      "fat_g": 4,
+      "fibre_g": 0,
+      "dietary_tags": [
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "medium",
+      "estimated_cost_inr": 75,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "role": "protein",
+      "grocery_name": "Chicken breast",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "chicken_curry",
+      "name": "Chicken curry",
+      "category": "meat",
+      "serving_description": "1 bowl with chicken",
+      "serving_grams": 180,
+      "calories_kcal": 260,
+      "protein_g": 30,
+      "carbohydrate_g": 7,
+      "fat_g": 12,
+      "fibre_g": 1,
+      "dietary_tags": [
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "medium",
+      "estimated_cost_inr": 90,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "role": "protein",
+      "grocery_name": "Chicken",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "grilled_fish",
+      "name": "Grilled fish",
+      "category": "seafood",
+      "serving_description": "120 g cooked",
+      "serving_grams": 120,
+      "calories_kcal": 175,
+      "protein_g": 28,
+      "carbohydrate_g": 0,
+      "fat_g": 6,
+      "fibre_g": 0,
+      "dietary_tags": [
+        "non_vegetarian"
+      ],
+      "allergens": [
+        "fish"
+      ],
+      "budget_tier": "high",
+      "estimated_cost_inr": 110,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "role": "protein",
+      "grocery_name": "Fish fillets",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "fish_curry",
+      "name": "Fish curry",
+      "category": "seafood",
+      "serving_description": "1 bowl with fish",
+      "serving_grams": 180,
+      "calories_kcal": 230,
+      "protein_g": 27,
+      "carbohydrate_g": 6,
+      "fat_g": 10,
+      "fibre_g": 1,
+      "dietary_tags": [
+        "non_vegetarian"
+      ],
+      "allergens": [
+        "fish"
+      ],
+      "budget_tier": "high",
+      "estimated_cost_inr": 120,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "role": "protein",
+      "grocery_name": "Fish",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "prawn_curry",
+      "name": "Prawn curry",
+      "category": "seafood",
+      "serving_description": "100 g prawns, cooked",
+      "serving_grams": 130,
+      "calories_kcal": 155,
+      "protein_g": 22,
+      "carbohydrate_g": 5,
+      "fat_g": 5,
+      "fibre_g": 0,
+      "dietary_tags": [
+        "non_vegetarian"
+      ],
+      "allergens": [
+        "shellfish"
+      ],
+      "budget_tier": "high",
+      "estimated_cost_inr": 140,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "role": "protein",
+      "grocery_name": "Prawns",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "besan_chilla",
+      "name": "Besan chilla",
+      "category": "breakfast",
+      "serving_description": "1 medium chilla",
+      "serving_grams": 100,
+      "calories_kcal": 185,
+      "protein_g": 9,
+      "carbohydrate_g": 22,
+      "fat_g": 6,
+      "fibre_g": 4,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "low",
+      "estimated_cost_inr": 20,
+      "meal_types": [
+        "breakfast"
+      ],
+      "role": "protein",
+      "grocery_name": "Besan (gram flour)",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "sattu_drink",
+      "name": "Sattu drink",
+      "category": "drinks",
+      "serving_description": "30 g sattu in water",
+      "serving_grams": 30,
+      "calories_kcal": 115,
+      "protein_g": 7,
+      "carbohydrate_g": 18,
+      "fat_g": 1,
+      "fibre_g": 3,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "low",
+      "estimated_cost_inr": 15,
+      "meal_types": [
+        "breakfast",
+        "snack"
+      ],
+      "role": "protein",
+      "grocery_name": "Sattu flour",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "hung_curd",
+      "name": "Hung curd / Greek-style yogurt",
+      "category": "dairy",
+      "serving_description": "150 g bowl",
+      "serving_grams": 150,
+      "calories_kcal": 105,
+      "protein_g": 15,
+      "carbohydrate_g": 6,
+      "fat_g": 2,
+      "fibre_g": 0,
+      "dietary_tags": [
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "budget_tier": "medium",
+      "estimated_cost_inr": 45,
+      "meal_types": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "snack"
+      ],
+      "role": "protein",
+      "grocery_name": "Hung curd / Greek-style yogurt",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "curd",
+      "name": "Curd",
+      "category": "dairy",
+      "serving_description": "1 bowl",
+      "serving_grams": 150,
+      "calories_kcal": 95,
+      "protein_g": 5,
+      "carbohydrate_g": 7,
+      "fat_g": 5,
+      "fibre_g": 0,
+      "dietary_tags": [
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "budget_tier": "low",
+      "estimated_cost_inr": 25,
+      "meal_types": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "snack"
+      ],
+      "role": "protein",
+      "grocery_name": "Curd",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "whole_milk",
+      "name": "Whole milk",
+      "category": "dairy",
+      "serving_description": "1 glass",
+      "serving_grams": 250,
+      "calories_kcal": 155,
+      "protein_g": 8,
+      "carbohydrate_g": 12,
+      "fat_g": 8,
+      "fibre_g": 0,
+      "dietary_tags": [
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "budget_tier": "low",
+      "estimated_cost_inr": 18,
+      "meal_types": [
+        "breakfast",
+        "snack"
+      ],
+      "role": "protein",
+      "grocery_name": "Milk",
+      "grocery_unit": "ml"
+    },
+    {
+      "id": "toned_milk",
+      "name": "Toned milk",
+      "category": "dairy",
+      "serving_description": "1 glass",
+      "serving_grams": 250,
+      "calories_kcal": 115,
+      "protein_g": 8,
+      "carbohydrate_g": 12,
+      "fat_g": 4,
+      "fibre_g": 0,
+      "dietary_tags": [
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "budget_tier": "low",
+      "estimated_cost_inr": 16,
+      "meal_types": [
+        "breakfast",
+        "snack"
+      ],
+      "role": "protein",
+      "grocery_name": "Toned milk",
+      "grocery_unit": "ml"
+    },
+    {
+      "id": "buttermilk",
+      "name": "Buttermilk (chaas)",
+      "category": "drinks",
+      "serving_description": "1 glass",
+      "serving_grams": 200,
+      "calories_kcal": 60,
+      "protein_g": 3,
+      "carbohydrate_g": 7,
+      "fat_g": 2,
+      "fibre_g": 0,
+      "dietary_tags": [
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "budget_tier": "low",
+      "estimated_cost_inr": 15,
+      "meal_types": [
+        "lunch",
+        "dinner",
+        "snack"
+      ],
+      "role": "drink",
+      "grocery_name": "Buttermilk",
+      "grocery_unit": "ml"
+    },
+    {
+      "id": "mixed_vegetable_sabzi",
+      "name": "Mixed vegetable sabzi",
+      "category": "vegetables",
+      "serving_description": "1 bowl cooked",
+      "serving_grams": 150,
+      "calories_kcal": 95,
+      "protein_g": 3,
+      "carbohydrate_g": 14,
+      "fat_g": 3,
+      "fibre_g": 5,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "low",
+      "estimated_cost_inr": 25,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "role": "produce",
+      "grocery_name": "Mixed seasonal vegetables",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "palak_sabzi",
+      "name": "Palak sabzi",
+      "category": "vegetables",
+      "serving_description": "1 bowl cooked",
+      "serving_grams": 120,
+      "calories_kcal": 65,
+      "protein_g": 4,
+      "carbohydrate_g": 7,
+      "fat_g": 3,
+      "fibre_g": 4,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "low",
+      "estimated_cost_inr": 20,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "role": "produce",
+      "grocery_name": "Spinach (palak)",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "garden_salad",
+      "name": "Garden salad",
+      "category": "vegetables",
+      "serving_description": "1 large bowl",
+      "serving_grams": 150,
+      "calories_kcal": 50,
+      "protein_g": 2,
+      "carbohydrate_g": 10,
+      "fat_g": 0,
+      "fibre_g": 4,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "low",
+      "estimated_cost_inr": 25,
+      "meal_types": [
+        "lunch",
+        "dinner",
+        "snack"
+      ],
+      "role": "produce",
+      "grocery_name": "Salad vegetables",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "banana",
+      "name": "Banana",
+      "category": "fruits",
+      "serving_description": "1 medium banana",
+      "serving_grams": 120,
+      "calories_kcal": 105,
+      "protein_g": 1,
+      "carbohydrate_g": 27,
+      "fat_g": 0,
+      "fibre_g": 3,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "low",
+      "estimated_cost_inr": 10,
+      "meal_types": [
+        "breakfast",
+        "snack"
+      ],
+      "role": "produce",
+      "grocery_name": "Bananas",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "category": "fruits",
+      "serving_description": "1 medium apple",
+      "serving_grams": 150,
+      "calories_kcal": 80,
+      "protein_g": 0,
+      "carbohydrate_g": 21,
+      "fat_g": 0,
+      "fibre_g": 4,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "medium",
+      "estimated_cost_inr": 35,
+      "meal_types": [
+        "breakfast",
+        "snack"
+      ],
+      "role": "produce",
+      "grocery_name": "Apples",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "papaya",
+      "name": "Papaya",
+      "category": "fruits",
+      "serving_description": "1 bowl chopped",
+      "serving_grams": 150,
+      "calories_kcal": 65,
+      "protein_g": 1,
+      "carbohydrate_g": 16,
+      "fat_g": 0,
+      "fibre_g": 3,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "low",
+      "estimated_cost_inr": 20,
+      "meal_types": [
+        "breakfast",
+        "snack"
+      ],
+      "role": "produce",
+      "grocery_name": "Papaya",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "guava",
+      "name": "Guava",
+      "category": "fruits",
+      "serving_description": "1 medium guava",
+      "serving_grams": 150,
+      "calories_kcal": 80,
+      "protein_g": 4,
+      "carbohydrate_g": 14,
+      "fat_g": 1,
+      "fibre_g": 8,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "low",
+      "estimated_cost_inr": 20,
+      "meal_types": [
+        "breakfast",
+        "snack"
+      ],
+      "role": "produce",
+      "grocery_name": "Guava",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "orange",
+      "name": "Orange",
+      "category": "fruits",
+      "serving_description": "1 medium orange",
+      "serving_grams": 150,
+      "calories_kcal": 70,
+      "protein_g": 1,
+      "carbohydrate_g": 18,
+      "fat_g": 0,
+      "fibre_g": 4,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "medium",
+      "estimated_cost_inr": 30,
+      "meal_types": [
+        "breakfast",
+        "snack"
+      ],
+      "role": "produce",
+      "grocery_name": "Oranges",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "mango",
+      "name": "Mango",
+      "category": "fruits",
+      "serving_description": "1 bowl chopped",
+      "serving_grams": 150,
+      "calories_kcal": 95,
+      "protein_g": 1,
+      "carbohydrate_g": 23,
+      "fat_g": 1,
+      "fibre_g": 2,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "medium",
+      "estimated_cost_inr": 45,
+      "meal_types": [
+        "breakfast",
+        "snack"
+      ],
+      "role": "produce",
+      "grocery_name": "Mangoes",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "roasted_peanuts",
+      "name": "Roasted peanuts",
+      "category": "nuts_seeds",
+      "serving_description": "30 g handful",
+      "serving_grams": 30,
+      "calories_kcal": 170,
+      "protein_g": 8,
+      "carbohydrate_g": 5,
+      "fat_g": 14,
+      "fibre_g": 3,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [
+        "peanut"
+      ],
+      "budget_tier": "low",
+      "estimated_cost_inr": 15,
+      "meal_types": [
+        "snack"
+      ],
+      "role": "fat",
+      "grocery_name": "Peanuts",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "almonds",
+      "name": "Almonds",
+      "category": "nuts_seeds",
+      "serving_description": "20 g handful",
+      "serving_grams": 20,
+      "calories_kcal": 115,
+      "protein_g": 4,
+      "carbohydrate_g": 4,
+      "fat_g": 10,
+      "fibre_g": 2,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [
+        "tree_nut"
+      ],
+      "budget_tier": "high",
+      "estimated_cost_inr": 45,
+      "meal_types": [
+        "snack"
+      ],
+      "role": "fat",
+      "grocery_name": "Almonds",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "walnuts",
+      "name": "Walnuts",
+      "category": "nuts_seeds",
+      "serving_description": "20 g handful",
+      "serving_grams": 20,
+      "calories_kcal": 130,
+      "protein_g": 3,
+      "carbohydrate_g": 3,
+      "fat_g": 13,
+      "fibre_g": 1,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [
+        "tree_nut"
+      ],
+      "budget_tier": "high",
+      "estimated_cost_inr": 55,
+      "meal_types": [
+        "snack"
+      ],
+      "role": "fat",
+      "grocery_name": "Walnuts",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "mixed_seeds",
+      "name": "Mixed seeds",
+      "category": "nuts_seeds",
+      "serving_description": "20 g spoonfuls",
+      "serving_grams": 20,
+      "calories_kcal": 110,
+      "protein_g": 5,
+      "carbohydrate_g": 4,
+      "fat_g": 9,
+      "fibre_g": 2,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [
+        "sesame"
+      ],
+      "budget_tier": "medium",
+      "estimated_cost_inr": 30,
+      "meal_types": [
+        "snack"
+      ],
+      "role": "fat",
+      "grocery_name": "Mixed seeds",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "peanut_butter",
+      "name": "Peanut butter",
+      "category": "nuts_seeds",
+      "serving_description": "1 tablespoon",
+      "serving_grams": 16,
+      "calories_kcal": 95,
+      "protein_g": 4,
+      "carbohydrate_g": 3,
+      "fat_g": 8,
+      "fibre_g": 1,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [
+        "peanut"
+      ],
+      "budget_tier": "medium",
+      "estimated_cost_inr": 20,
+      "meal_types": [
+        "breakfast",
+        "snack"
+      ],
+      "role": "fat",
+      "grocery_name": "Peanut butter",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "ghee",
+      "name": "Ghee",
+      "category": "fats",
+      "serving_description": "1 teaspoon",
+      "serving_grams": 5,
+      "calories_kcal": 45,
+      "protein_g": 0,
+      "carbohydrate_g": 0,
+      "fat_g": 5,
+      "fibre_g": 0,
+      "dietary_tags": [
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "budget_tier": "medium",
+      "estimated_cost_inr": 8,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "role": "fat",
+      "grocery_name": "Ghee",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "mustard_oil",
+      "name": "Mustard oil",
+      "category": "fats",
+      "serving_description": "1 teaspoon",
+      "serving_grams": 5,
+      "calories_kcal": 45,
+      "protein_g": 0,
+      "carbohydrate_g": 0,
+      "fat_g": 5,
+      "fibre_g": 0,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [
+        "mustard"
+      ],
+      "budget_tier": "low",
+      "estimated_cost_inr": 4,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "role": "fat",
+      "grocery_name": "Mustard oil",
+      "grocery_unit": "ml"
+    },
+    {
+      "id": "coconut",
+      "name": "Fresh coconut",
+      "category": "fats",
+      "serving_description": "30 g grated",
+      "serving_grams": 30,
+      "calories_kcal": 105,
+      "protein_g": 1,
+      "carbohydrate_g": 5,
+      "fat_g": 10,
+      "fibre_g": 3,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [
+        "tree_nut"
+      ],
+      "budget_tier": "low",
+      "estimated_cost_inr": 12,
+      "meal_types": [
+        "lunch",
+        "dinner",
+        "snack"
+      ],
+      "role": "fat",
+      "grocery_name": "Fresh coconut",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "roasted_chana",
+      "name": "Roasted chana",
+      "category": "snacks",
+      "serving_description": "40 g handful",
+      "serving_grams": 40,
+      "calories_kcal": 155,
+      "protein_g": 8,
+      "carbohydrate_g": 24,
+      "fat_g": 3,
+      "fibre_g": 6,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "low",
+      "estimated_cost_inr": 15,
+      "meal_types": [
+        "snack"
+      ],
+      "role": "protein",
+      "grocery_name": "Roasted chana",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "makhana",
+      "name": "Roasted makhana",
+      "category": "snacks",
+      "serving_description": "25 g bowl",
+      "serving_grams": 25,
+      "calories_kcal": 90,
+      "protein_g": 3,
+      "carbohydrate_g": 18,
+      "fat_g": 1,
+      "fibre_g": 1,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "medium",
+      "estimated_cost_inr": 30,
+      "meal_types": [
+        "snack"
+      ],
+      "role": "carb",
+      "grocery_name": "Makhana",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "dhokla",
+      "name": "Dhokla",
+      "category": "snacks",
+      "serving_description": "2 pieces",
+      "serving_grams": 100,
+      "calories_kcal": 165,
+      "protein_g": 6,
+      "carbohydrate_g": 27,
+      "fat_g": 4,
+      "fibre_g": 3,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [
+        "mustard"
+      ],
+      "budget_tier": "low",
+      "estimated_cost_inr": 30,
+      "meal_types": [
+        "breakfast",
+        "snack"
+      ],
+      "role": "mixed",
+      "grocery_name": "Besan / dhokla mix",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "sprout_chaat",
+      "name": "Sprout chaat",
+      "category": "snacks",
+      "serving_description": "1 bowl",
+      "serving_grams": 150,
+      "calories_kcal": 155,
+      "protein_g": 9,
+      "carbohydrate_g": 25,
+      "fat_g": 2,
+      "fibre_g": 6,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "low",
+      "estimated_cost_inr": 25,
+      "meal_types": [
+        "snack"
+      ],
+      "role": "protein",
+      "grocery_name": "Mixed sprouts",
+      "grocery_unit": "g"
+    },
+    {
+      "id": "vegetable_soup",
+      "name": "Vegetable soup",
+      "category": "vegetables",
+      "serving_description": "1 bowl",
+      "serving_grams": 250,
+      "calories_kcal": 90,
+      "protein_g": 3,
+      "carbohydrate_g": 16,
+      "fat_g": 2,
+      "fibre_g": 4,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "low",
+      "estimated_cost_inr": 25,
+      "meal_types": [
+        "lunch",
+        "dinner",
+        "snack"
+      ],
+      "role": "produce",
+      "grocery_name": "Soup vegetables",
+      "grocery_unit": "ml"
+    },
+    {
+      "id": "sweet_potato",
+      "name": "Sweet potato",
+      "category": "vegetables",
+      "serving_description": "1 medium, cooked",
+      "serving_grams": 130,
+      "calories_kcal": 115,
+      "protein_g": 2,
+      "carbohydrate_g": 27,
+      "fat_g": 0,
+      "fibre_g": 4,
+      "dietary_tags": [
+        "vegan",
+        "vegetarian",
+        "eggetarian",
+        "non_vegetarian"
+      ],
+      "allergens": [],
+      "budget_tier": "low",
+      "estimated_cost_inr": 20,
+      "meal_types": [
+        "breakfast",
+        "snack"
+      ],
+      "role": "carb",
+      "grocery_name": "Sweet potatoes",
+      "grocery_unit": "g"
+    }
+  ]
+}

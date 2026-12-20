@@ -3,29 +3,44 @@ from __future__ import annotations
 import os
 
 from dotenv import load_dotenv
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
 from .calculations import CalculationInput, calculate_fitness_targets
+from .nutrition import (
+    FOOD_SOURCE_NOTE,
+    build_grocery_list,
+    filter_foods,
+    find_substitutions,
+    generate_meal_plan,
+)
 from .schemas import (
     AssessmentIn,
     AssessmentValidationOut,
     FitnessTargetsIn,
     FitnessTargetsOut,
+    FoodListOut,
+    GroceryListIn,
+    GroceryListOut,
     HealthOut,
+    MealPlanOut,
     MetaOut,
+    NutritionTargetsIn,
+    SubstitutionIn,
+    SubstitutionOut,
 )
 
 load_dotenv()
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 
 app = FastAPI(
     title="FitTrack AI API",
     version=VERSION,
     description=(
-        "Phase 2 API: health, product metadata, fitness-assessment "
-        "validation and BMI/BMR/TDEE/calorie/macro target calculations. "
+        "Phase 3 API: health, product metadata, fitness-assessment "
+        "validation, BMI/BMR/TDEE/calorie/macro targets, Indian food "
+        "database, personalised meal plans, substitutions and grocery lists. "
         "Authenticated profile persistence is handled by the "
         "frontend through Supabase Auth + Row Level Security."
     ),
@@ -50,14 +65,14 @@ app.add_middleware(
 
 @app.get("/health", response_model=HealthOut, tags=["system"])
 def health() -> HealthOut:
-    return HealthOut(status="ok", service="fittrack-ai-api", version=VERSION, phase=2)
+    return HealthOut(status="ok", service="fittrack-ai-api", version=VERSION, phase=3)
 
 
 @app.get("/api/v1/meta", response_model=MetaOut, tags=["system"])
 def meta() -> MetaOut:
     return MetaOut(
         name="FitTrack AI",
-        phase=2,
+        phase=3,
         implemented=[
             "Supabase Auth integration in the frontend",
             "Local demo mode when Supabase is not configured",
@@ -67,9 +82,12 @@ def meta() -> MetaOut:
             "Dashboard foundation",
             "BMI, BMR, TDEE, calorie and macro calculation engine",
             "Calculation safety floors, caps and warnings",
+            "Indian food database with diet, allergy and budget filters",
+            "Personalised meal-plan generator and substitutions",
+            "Daily food logging in the frontend",
+            "Weekly grocery list generation",
         ],
         upcoming=[
-            "Indian meal planner and food logging",
             "Workout generator and PR tracking",
             "Body-progress analytics",
             "Supplement centre",
@@ -158,3 +176,79 @@ def fitness_targets(payload: FitnessTargetsIn) -> FitnessTargetsOut:
         )
     )
     return FitnessTargetsOut(**result)
+
+
+@app.get("/api/v1/nutrition/foods", response_model=FoodListOut, tags=["nutrition"])
+def list_foods(
+    query: str | None = Query(default=None, max_length=120),
+    category: str | None = Query(default=None, max_length=80),
+    dietary_preference: str | None = Query(default=None, pattern="^(vegetarian|eggetarian|non_vegetarian|vegan)$"),
+    allergies: str | None = Query(default=None, max_length=500, description="Comma-separated allergies"),
+    budget_tier: str | None = Query(default=None, pattern="^(low|medium|high)$"),
+    meal_type: str | None = Query(default=None, pattern="^(breakfast|lunch|dinner|snack)$"),
+    max_cost_inr: float | None = Query(default=None, ge=0, le=100_000),
+) -> FoodListOut:
+    foods = filter_foods(
+        query=query,
+        category=category,
+        dietary_preference=dietary_preference,
+        allergies=[item.strip() for item in (allergies or "").split(",") if item.strip()],
+        budget_tier=budget_tier,
+        meal_type=meal_type,
+        max_cost_inr=max_cost_inr,
+    )
+    return FoodListOut(count=len(foods), source_note=FOOD_SOURCE_NOTE, foods=foods)
+
+
+@app.post("/api/v1/nutrition/meal-plan", response_model=MealPlanOut, tags=["nutrition"])
+def meal_plan(payload: NutritionTargetsIn) -> MealPlanOut:
+    try:
+        result = generate_meal_plan(
+            calorie_target_kcal=payload.calorie_target_kcal,
+            protein_target_g=payload.protein_target_g,
+            carbohydrate_target_g=payload.carbohydrate_target_g,
+            fat_target_g=payload.fat_target_g,
+            dietary_preference=payload.dietary_preference.value,
+            allergies=payload.food_allergies,
+            budget_inr_per_day=payload.food_budget_inr_per_day,
+            affordable_only=payload.affordable_only,
+            goal=payload.goal.value if payload.goal else None,
+            seed=payload.seed,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return MealPlanOut(**result)
+
+
+@app.post("/api/v1/nutrition/substitutions", response_model=SubstitutionOut, tags=["nutrition"])
+def substitutions(payload: SubstitutionIn) -> SubstitutionOut:
+    try:
+        alternatives = find_substitutions(
+            food_id=payload.food_id,
+            servings=payload.servings,
+            meal_type=payload.meal_type.value if payload.meal_type else None,
+            dietary_preference=payload.dietary_preference.value,
+            allergies=payload.food_allergies,
+            budget_inr_per_day=payload.food_budget_inr_per_day,
+            affordable_only=payload.affordable_only,
+            limit=payload.limit,
+        )
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=f"Unknown food_id: {payload.food_id}") from exc
+    return SubstitutionOut(
+        original_food_id=payload.food_id,
+        alternatives=alternatives,
+        source_note=FOOD_SOURCE_NOTE,
+    )
+
+
+@app.post("/api/v1/nutrition/grocery-list", response_model=GroceryListOut, tags=["nutrition"])
+def grocery_list(payload: GroceryListIn) -> GroceryListOut:
+    plan = {"meals": [meal.model_dump() for meal in payload.meals]}
+    try:
+        result = build_grocery_list(plan, days=payload.days)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    if not result["items"]:
+        raise HTTPException(status_code=422, detail="Plan contains no recognised foods.")
+    return GroceryListOut(**result)

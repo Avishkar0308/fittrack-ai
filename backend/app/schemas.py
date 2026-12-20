@@ -282,3 +282,152 @@ class FitnessTargetsOut(BaseModel):
     safety: CalculationSafetyOut
     warnings: list[CalculationWarning]
     estimate_notes: list[str]
+
+
+class MealType(StrEnum):
+    breakfast = "breakfast"
+    lunch = "lunch"
+    dinner = "dinner"
+    snack = "snack"
+
+
+class BudgetTier(StrEnum):
+    low = "low"
+    medium = "medium"
+    high = "high"
+
+
+class FoodItemOut(BaseModel):
+    id: str
+    name: str
+    category: str
+    serving_description: str
+    serving_grams: float
+    calories_kcal: float
+    protein_g: float
+    carbohydrate_g: float
+    fat_g: float
+    fibre_g: float
+    dietary_tags: list[str]
+    allergens: list[str]
+    budget_tier: str
+    estimated_cost_inr: float
+    meal_types: list[str]
+    role: str
+    grocery_name: str
+    grocery_unit: str
+
+
+class FoodListOut(BaseModel):
+    count: int
+    source_note: str
+    foods: list[FoodItemOut]
+
+
+class NutritionTargetsIn(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    calorie_target_kcal: float = Field(ge=800, le=8000)
+    protein_target_g: float = Field(ge=20, le=500)
+    carbohydrate_target_g: float | None = Field(default=None, ge=0, le=1500)
+    fat_target_g: float | None = Field(default=None, ge=0, le=500)
+    dietary_preference: DietaryPreference = DietaryPreference.vegetarian
+    food_allergies: list[Annotated[str, Field(min_length=1, max_length=80)]] = Field(
+        default_factory=list, max_length=30
+    )
+    food_budget_inr_per_day: float | None = Field(default=None, ge=0, le=100_000)
+    affordable_only: bool = False
+    goal: Goal | None = None
+    seed: int = Field(default=1, ge=0, le=1_000_000)
+
+
+class PlanItemOut(FoodItemOut):
+    food_id: str
+    servings: float
+    quantity_grams: float
+    meal_type: str | None = None
+    similarity_score: float | None = None
+
+
+class NutritionTotalsOut(BaseModel):
+    calories_kcal: float
+    protein_g: float
+    carbohydrate_g: float
+    fat_g: float
+    fibre_g: float
+    estimated_cost_inr: float
+
+
+class MealPlanMealOut(BaseModel):
+    meal_type: str
+    items: list[PlanItemOut]
+    totals: NutritionTotalsOut
+
+
+class MealPlanOut(BaseModel):
+    seed: int
+    budget_mode: str
+    targets: dict[str, float | None]
+    meals: list[MealPlanMealOut]
+    totals: NutritionTotalsOut
+    tolerance: dict[str, float]
+    warnings: list[str]
+    source_note: str
+
+
+class SubstitutionIn(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    food_id: Annotated[str, Field(min_length=1, max_length=120)]
+    servings: float = Field(default=1, gt=0, le=10)
+    meal_type: MealType | None = None
+    dietary_preference: DietaryPreference = DietaryPreference.vegetarian
+    food_allergies: list[Annotated[str, Field(min_length=1, max_length=80)]] = Field(
+        default_factory=list, max_length=30
+    )
+    food_budget_inr_per_day: float | None = Field(default=None, ge=0, le=100_000)
+    affordable_only: bool = False
+    limit: int = Field(default=5, ge=1, le=20)
+
+
+class SubstitutionOut(BaseModel):
+    original_food_id: str
+    alternatives: list[PlanItemOut]
+    source_note: str
+
+
+class GroceryPlanItemIn(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    food_id: str | None = None
+    id: str | None = None
+    servings: float = Field(default=1, gt=0, le=20)
+
+
+class GroceryMealIn(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    meal_type: str | None = None
+    items: list[GroceryPlanItemIn] = Field(default_factory=list, max_length=100)
+
+
+class GroceryListIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    meals: list[GroceryMealIn] = Field(min_length=1, max_length=20)
+    days: int = Field(default=7, ge=1, le=31)
+
+
+class GroceryItemOut(BaseModel):
+    name: str
+    unit: str
+    quantity: float
+    estimated_cost_inr: float
+    foods: list[str]
+
+
+class GroceryListOut(BaseModel):
+    days: int
+    items: list[GroceryItemOut]
+    estimated_total_cost_inr: float
+    note: str
