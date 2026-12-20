@@ -14,6 +14,13 @@ from .nutrition import (
     find_substitutions,
     generate_meal_plan,
 )
+from .workouts import (
+    EXERCISE_SOURCE_NOTE,
+    filter_exercises,
+    find_exercise_substitutions,
+    generate_workout_plan,
+    progression_recommendation,
+)
 from .schemas import (
     AssessmentIn,
     AssessmentValidationOut,
@@ -28,19 +35,28 @@ from .schemas import (
     NutritionTargetsIn,
     SubstitutionIn,
     SubstitutionOut,
+    ExerciseListOut,
+    ExerciseSubstitutionIn,
+    ExerciseSubstitutionOut,
+    ProgressionIn,
+    ProgressionOut,
+    WorkoutPlanIn,
+    WorkoutPlanOut,
 )
 
 load_dotenv()
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 
 app = FastAPI(
     title="FitTrack AI API",
     version=VERSION,
     description=(
-        "Phase 3 API: health, product metadata, fitness-assessment "
+        "Phase 4 API: health, product metadata, fitness-assessment "
         "validation, BMI/BMR/TDEE/calorie/macro targets, Indian food "
-        "database, personalised meal plans, substitutions and grocery lists. "
+        "database, personalised meal plans, substitutions, grocery lists, "
+        "exercise library, personalised workout plans, exercise "
+        "substitutions and progressive-overload guidance. "
         "Authenticated profile persistence is handled by the "
         "frontend through Supabase Auth + Row Level Security."
     ),
@@ -65,14 +81,14 @@ app.add_middleware(
 
 @app.get("/health", response_model=HealthOut, tags=["system"])
 def health() -> HealthOut:
-    return HealthOut(status="ok", service="fittrack-ai-api", version=VERSION, phase=3)
+    return HealthOut(status="ok", service="fittrack-ai-api", version=VERSION, phase=4)
 
 
 @app.get("/api/v1/meta", response_model=MetaOut, tags=["system"])
 def meta() -> MetaOut:
     return MetaOut(
         name="FitTrack AI",
-        phase=3,
+        phase=4,
         implemented=[
             "Supabase Auth integration in the frontend",
             "Local demo mode when Supabase is not configured",
@@ -86,9 +102,14 @@ def meta() -> MetaOut:
             "Personalised meal-plan generator and substitutions",
             "Daily food logging in the frontend",
             "Weekly grocery list generation",
+            "Shared exercise library with equipment/location/difficulty filters",
+            "Personalised weekly workout generator with safety modes",
+            "Exercise substitutions respecting equipment and cautions",
+            "Progressive-overload guidance from RPE, reps, recovery and pain",
+            "Workout plan saving in the frontend (local + Supabase best-effort)",
         ],
         upcoming=[
-            "Workout generator and PR tracking",
+            "Workout tracking and PR tracking",
             "Body-progress analytics",
             "Supplement centre",
             "AI fitness assistant",
@@ -252,3 +273,112 @@ def grocery_list(payload: GroceryListIn) -> GroceryListOut:
     if not result["items"]:
         raise HTTPException(status_code=422, detail="Plan contains no recognised foods.")
     return GroceryListOut(**result)
+
+
+@app.get("/api/v1/workouts/exercises", response_model=ExerciseListOut, tags=["workouts"])
+def list_exercises(
+    query: str | None = Query(default=None, max_length=120),
+    category: str | None = Query(
+        default=None,
+        pattern="^(push|pull|legs|core|cardio|mobility|balance)$",
+    ),
+    muscle: str | None = Query(default=None, max_length=60),
+    equipment: str | None = Query(default=None, max_length=60),
+    location: str | None = Query(default=None, pattern="^(gym|home|both)$"),
+    difficulty: str | None = Query(
+        default=None, pattern="^(beginner|intermediate|advanced)$"
+    ),
+    impact_level: str | None = Query(default=None, pattern="^(low|moderate|high)$"),
+    older_adult_friendly: bool | None = Query(default=None),
+    movement_pattern: str | None = Query(default=None, max_length=60),
+) -> ExerciseListOut:
+    exercises = filter_exercises(
+        query=query,
+        category=category,
+        muscle=muscle,
+        equipment=equipment,
+        location=location,
+        difficulty=difficulty,
+        impact_level=impact_level,
+        older_adult_friendly=older_adult_friendly,
+        movement_pattern=movement_pattern,
+    )
+    return ExerciseListOut(
+        count=len(exercises), source_note=EXERCISE_SOURCE_NOTE, exercises=exercises
+    )
+
+
+@app.post("/api/v1/workouts/plan", response_model=WorkoutPlanOut, tags=["workouts"])
+def workout_plan(payload: WorkoutPlanIn) -> WorkoutPlanOut:
+    try:
+        result = generate_workout_plan(
+            goal=payload.goal.value,
+            experience=payload.experience.value,
+            age_years=payload.age_years,
+            workout_location=payload.workout_location.value,
+            available_days_per_week=payload.available_days_per_week,
+            equipment=payload.equipment,
+            health_considerations=payload.health_considerations,
+            mobility_considerations=payload.mobility_considerations,
+            has_medical_condition=payload.has_medical_condition,
+            has_mobility_limitation=payload.has_mobility_limitation,
+            seed=payload.seed,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return WorkoutPlanOut(**result)
+
+
+@app.post(
+    "/api/v1/workouts/substitutions",
+    response_model=ExerciseSubstitutionOut,
+    tags=["workouts"],
+)
+def exercise_substitutions(
+    payload: ExerciseSubstitutionIn,
+) -> ExerciseSubstitutionOut:
+    try:
+        alternatives = find_exercise_substitutions(
+            exercise_id=payload.exercise_id,
+            location=payload.workout_location.value,
+            equipment=payload.equipment,
+            experience=payload.experience.value,
+            cautions=payload.caution_areas,
+            age_years=payload.age_years,
+            limit=payload.limit,
+        )
+    except KeyError as exc:
+        raise HTTPException(
+            status_code=404, detail=f"Unknown exercise_id: {payload.exercise_id}"
+        ) from exc
+    return ExerciseSubstitutionOut(
+        original_exercise_id=payload.exercise_id,
+        alternatives=alternatives,
+        source_note=EXERCISE_SOURCE_NOTE,
+    )
+
+
+@app.post(
+    "/api/v1/workouts/progression", response_model=ProgressionOut, tags=["workouts"]
+)
+def progression(payload: ProgressionIn) -> ProgressionOut:
+    try:
+        result = progression_recommendation(
+            exercise_id=payload.exercise_id,
+            current_load_kg=payload.current_load_kg,
+            target_reps=payload.target_reps,
+            completed_reps=payload.completed_reps,
+            target_sets=payload.target_sets,
+            completed_sets=payload.completed_sets,
+            rpe=payload.rpe,
+            recovery_score=payload.recovery_score,
+            pain=payload.pain,
+            pain_severity=payload.pain_severity,
+        )
+    except KeyError as exc:
+        raise HTTPException(
+            status_code=404, detail=f"Unknown exercise_id: {payload.exercise_id}"
+        ) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return ProgressionOut(**result)

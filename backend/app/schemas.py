@@ -431,3 +431,158 @@ class GroceryListOut(BaseModel):
     items: list[GroceryItemOut]
     estimated_total_cost_inr: float
     note: str
+
+
+# --- Phase 4: workout system ---
+
+class WorkoutGoal(StrEnum):
+    lose_fat = "lose_fat"
+    gain_muscle = "gain_muscle"
+    maintain = "maintain"
+    general_fitness = "general_fitness"
+    strength = "strength"
+    mobility = "mobility"
+
+
+class DemonstrationOut(BaseModel):
+    type: str
+    label: str
+    media_url: str | None = None
+    demo_cues: list[str]
+
+
+class ExerciseOut(BaseModel):
+    id: str
+    slug: str
+    name: str
+    category: str
+    primary_muscles: list[str]
+    secondary_muscles: list[str]
+    movement_pattern: str
+    equipment: list[str]
+    locations: list[str]
+    difficulty: str
+    impact_level: str
+    older_adult_friendly: bool
+    instructions: list[str]
+    form_cues: list[str]
+    common_mistakes: list[str]
+    alternatives: list[str]
+    progressions: list[str]
+    regressions: list[str]
+    default_sets: int
+    default_reps: str | None = None
+    default_duration_seconds: int | None = None
+    rest_seconds: int
+    caution_tags: list[str]
+    demonstration: DemonstrationOut
+    similarity_score: float | None = None
+
+
+class ExerciseListOut(BaseModel):
+    count: int
+    source_note: str
+    exercises: list[ExerciseOut]
+
+
+class WorkoutPlanIn(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    goal: WorkoutGoal = WorkoutGoal.general_fitness
+    experience: Experience = Experience.beginner
+    age_years: int | None = Field(default=None, ge=13, le=110)
+    workout_location: WorkoutLocation = WorkoutLocation.both
+    available_days_per_week: int = Field(default=3, ge=1, le=7)
+    equipment: list[Annotated[str, Field(min_length=1, max_length=80)]] = Field(
+        default_factory=list, max_length=30
+    )
+    health_considerations: str | None = Field(default=None, max_length=1000)
+    mobility_considerations: str | None = Field(default=None, max_length=1000)
+    has_medical_condition: bool | None = None
+    has_mobility_limitation: bool | None = None
+    seed: int = Field(default=1, ge=0, le=1_000_000)
+
+
+class PlannedExerciseOut(BaseModel):
+    slot: str
+    role: str
+    exercise: ExerciseOut
+    sets: int
+    reps: str | None = None
+    duration_seconds: int | None = None
+    rest_seconds: int
+    effort_rpe: str
+    effort_guidance: str
+    notes: str
+
+
+class WorkoutSessionOut(BaseModel):
+    day: str
+    name: str
+    session_type: str
+    focus: str
+    estimated_duration_minutes: int
+    warm_up: list[str]
+    exercises: list[PlannedExerciseOut]
+    cool_down: list[str]
+
+
+class WorkoutPlanOut(BaseModel):
+    name: str
+    seed: int
+    split: str
+    inputs: dict
+    sessions: list[WorkoutSessionOut]
+    rest_days: list[str]
+    summary: dict
+    progression_guidance: list[str]
+    warnings: list[str]
+    source_note: str
+
+
+class ExerciseSubstitutionIn(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    exercise_id: Annotated[str, Field(min_length=1, max_length=120)]
+    workout_location: WorkoutLocation = WorkoutLocation.both
+    equipment: list[Annotated[str, Field(min_length=1, max_length=80)]] = Field(
+        default_factory=list, max_length=30
+    )
+    experience: Experience = Experience.beginner
+    age_years: int | None = Field(default=None, ge=13, le=110)
+    caution_areas: list[Annotated[str, Field(min_length=1, max_length=40)]] = Field(
+        default_factory=list, max_length=20
+    )
+    limit: int = Field(default=5, ge=1, le=20)
+
+
+class ExerciseSubstitutionOut(BaseModel):
+    original_exercise_id: str
+    alternatives: list[ExerciseOut]
+    source_note: str
+
+
+class ProgressionIn(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    exercise_id: str | None = Field(default=None, max_length=120)
+    current_load_kg: float | None = Field(default=None, gt=0, le=1000)
+    target_reps: int = Field(default=10, ge=1, le=200)
+    completed_reps: list[Annotated[int, Field(ge=0, le=500)]] = Field(
+        default_factory=list, max_length=20
+    )
+    target_sets: int = Field(default=3, ge=1, le=20)
+    completed_sets: int | None = Field(default=None, ge=0, le=20)
+    rpe: float = Field(default=7, ge=1, le=10)
+    recovery_score: int = Field(default=7, ge=1, le=10)
+    pain: bool = False
+    pain_severity: int | None = Field(default=None, ge=0, le=10)
+
+
+class ProgressionOut(BaseModel):
+    action: str
+    load_change_percent: float | None = None
+    suggested_load_kg: float | None = None
+    rep_guidance: str
+    rationale: str
+    warnings: list[str]

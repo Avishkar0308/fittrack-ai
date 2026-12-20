@@ -1,4 +1,4 @@
-# FitTrack AI API — Phase 3
+# FitTrack AI API — Phase 4
 
 Base URL locally: `http://localhost:8000`
 
@@ -12,7 +12,7 @@ Returns service status, version and implemented phase.
 
 ### `GET /api/v1/meta`
 
-Returns implemented Phase 1–3 capabilities and explicitly lists later-phase modules as upcoming.
+Returns implemented Phase 1–4 capabilities and explicitly lists later-phase modules as upcoming.
 
 ### `POST /api/v1/assessment/validate`
 
@@ -181,3 +181,85 @@ Aggregates a generated plan into grocery quantities. The request accepts the
 `meals` array returned by the meal-plan endpoint plus `days` from 1 to 31.
 Quantities are rounded up to the nearest 10 g/ml and costs are estimates.
 Plans with no recognised foods return HTTP `422`.
+
+### `GET /api/v1/workouts/exercises`
+
+Lists/searches the shared exercise library (106 exercises). Optional query
+parameters:
+
+- `query` — text search across name, category, pattern, muscles, equipment
+- `category` — `push`, `pull`, `legs`, `core`, `cardio`, `mobility`, `balance`
+- `muscle`, `equipment`, `movement_pattern`
+- `location` — `gym`, `home`, `both`
+- `difficulty` — `beginner`, `intermediate`, `advanced`
+- `impact_level` — `low`, `moderate`, `high`
+- `older_adult_friendly` — boolean
+
+Response: `{ "count": 106, "source_note": "...", "exercises": [...] }`.
+Demonstration media is planned (`demonstration.type: "planned"`,
+`media_url: null`); see [`WORKOUTS.md`](WORKOUTS.md).
+
+### `POST /api/v1/workouts/plan`
+
+Generates a deterministic personalised weekly workout plan.
+
+```json
+{
+  "goal": "gain_muscle",
+  "experience": "intermediate",
+  "age_years": 29,
+  "workout_location": "home",
+  "available_days_per_week": 4,
+  "equipment": ["Dumbbells", "Resistance bands"],
+  "health_considerations": "knee pain",
+  "seed": 2
+}
+```
+
+`goal` also accepts `strength` and `mobility`. The response contains the
+split, named sessions by weekday with warm-up/cool-down, exercises with sets,
+reps/duration, rest and RPE guidance, rest days, weekly volume/muscle
+coverage, progression guidance and safety warnings. Age 60+ or
+medical/mobility flags switch on conservative low-impact mode. Invalid
+ranges or enum values return HTTP `422`.
+
+### `POST /api/v1/workouts/substitutions`
+
+Returns similar exercises respecting location, equipment, experience and
+caution areas.
+
+```json
+{
+  "exercise_id": "barbell_bench_press",
+  "workout_location": "home",
+  "equipment": ["Dumbbells"],
+  "experience": "beginner",
+  "caution_areas": ["wrist"],
+  "limit": 5
+}
+```
+
+Unknown `exercise_id` returns HTTP `404`.
+
+### `POST /api/v1/workouts/progression`
+
+Progressive-overload guidance from perceived difficulty and recovery
+(Phase 5 history tracking is not built yet). Pain always stops progression.
+
+```json
+{
+  "exercise_id": "barbell_back_squat",
+  "current_load_kg": 100,
+  "target_reps": 5,
+  "completed_reps": [5, 5, 5],
+  "target_sets": 3,
+  "rpe": 7,
+  "recovery_score": 8,
+  "pain": false
+}
+```
+
+Actions: `stop_and_seek_guidance`, `deload`,
+`consider_small_load_increase`, `consider_rep_or_variation_progression`,
+`add_reps`, `maintain`. Load changes are suggestions only, never automatic.
+Unknown `exercise_id` returns HTTP `404`; out-of-range values return `422`.

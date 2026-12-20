@@ -29,6 +29,7 @@ import {
 import { isSupabaseConfigured, supabase } from './lib/supabase.js';
 import { calculateFitnessTargets } from './lib/calculations.js';
 import NutritionPanel from './components/NutritionPanel.jsx';
+import WorkoutPanel from './components/WorkoutPanel.jsx';
 
 const DEMO_USERS_KEY = 'fittrack-demo-users-v1';
 const DEMO_SESSION_KEY = 'fittrack-demo-session-v1';
@@ -73,7 +74,6 @@ const equipmentOptions = [
 ];
 
 const upcomingModules = [
-  { icon: Dumbbell, title: 'Workout generator', phase: 'Phase 4', text: 'Routines matched to goal, experience, equipment and schedule.' },
   { icon: ClipboardList, title: 'Workout & PR tracker', phase: 'Phase 5', text: 'Sets, reps, load, consistency and personal records.' },
   { icon: HeartPulse, title: 'Body progress', phase: 'Phase 6', text: 'Weekly measurements and rolling-average progress comparisons.' },
   { icon: Pill, title: 'Supplement centre', phase: 'Phase 7', text: 'Evidence, risks, cautions and food alternatives — no automatic prescribing.' },
@@ -275,7 +275,7 @@ function TargetsPanel({ profile, mode, onCompleteAssessment }) {
     <article className="card targets-card" aria-labelledby="targets-heading">
       <div className="targets-heading">
         <div>
-          <p className="eyebrow"><Calculator aria-hidden="true" /> Phase 3 nutrition system</p>
+          <p className="eyebrow"><Calculator aria-hidden="true" /> Phase 4 workout system</p>
           <h2 id="targets-heading">Your daily targets</h2>
           <p>
             Estimated from your saved assessment. Your calorie target is {adjustmentText}.
@@ -710,7 +710,7 @@ export default function App() {
         {!user ? (
           <section className="auth-layout">
             <div className="hero-copy">
-              <p className="eyebrow"><Sparkles aria-hidden="true" /> Phase 3 nutrition system</p>
+              <p className="eyebrow"><Sparkles aria-hidden="true" /> Phase 4 workout system</p>
               <h1>Your fitness plan should start with <span>you</span>.</h1>
               <p>
                 Create your profile, complete a guided fitness assessment, and get safe calorie and macro targets with a personalised Indian meal plan, food log and grocery list.
@@ -783,6 +783,9 @@ export default function App() {
               <button type="button" className={view === 'nutrition' ? 'active' : ''} onClick={() => setView('nutrition')}>
                 <Salad aria-hidden="true" /> Nutrition
               </button>
+              <button type="button" className={view === 'workouts' ? 'active' : ''} onClick={() => setView('workouts')}>
+                <Dumbbell aria-hidden="true" /> Workouts
+              </button>
               <button type="button" className={view === 'assessment' ? 'active' : ''} onClick={() => { setAssessment(profile || emptyProfile); setStep(0); setView('assessment'); }}>
                 <ClipboardList aria-hidden="true" /> Assessment
               </button>
@@ -800,7 +803,7 @@ export default function App() {
                     <p>
                       {needsAssessment
                         ? 'Complete your assessment so later phases can personalise safely.'
-                        : 'Your profile now powers calorie/macro targets and a personalised Indian meal plan.'}
+                        : 'Your profile now powers calorie/macro targets, a personalised Indian meal plan and a weekly workout routine.'}
                     </p>
                   </div>
                   <button className="primary-button compact" type="button" onClick={() => { setAssessment(profile || emptyProfile); setStep(0); setView('assessment'); }}>
@@ -848,6 +851,14 @@ export default function App() {
                   <p>Generate breakfast, lunch, snacks and dinner from your targets, diet, allergies and budget — then swap foods, log meals and build a grocery list.</p>
                   <button className="primary-button compact" type="button" onClick={() => setView('nutrition')}>
                     Open nutrition
+                  </button>
+                </article>
+
+                <article className="card guidance-card">
+                  <h2>Your weekly workout plan is ready</h2>
+                  <p>Generate a routine matched to your goal, experience, schedule and equipment — with warm-ups, swaps, safety guidance and an exercise library.</p>
+                  <button className="primary-button compact" type="button" onClick={() => setView('workouts')}>
+                    Open workouts
                   </button>
                 </article>
 
@@ -899,6 +910,15 @@ export default function App() {
 
             {view === 'nutrition' ? (
               <NutritionPanel
+                profile={profile}
+                mode={mode}
+                user={user}
+                onCompleteAssessment={() => { setAssessment(profile || emptyProfile); setStep(0); setView('assessment'); }}
+              />
+            ) : null}
+
+            {view === 'workouts' ? (
+              <WorkoutPanel
                 profile={profile}
                 mode={mode}
                 user={user}
@@ -1137,7 +1157,7 @@ export default function App() {
       </main>
 
       <footer>
-        <span>FitTrack AI · Phase 3</span>
+        <span>FitTrack AI · Phase 4</span>
         <span>Health information is educational and does not replace medical advice.</span>
       </footer>
     </div>
